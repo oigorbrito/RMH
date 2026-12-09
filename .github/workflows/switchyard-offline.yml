@@ -1,0 +1,30 @@
+name: switchyard-offline
+on:
+  push:
+    branches: [research/offline-economic-gate]
+    paths: ['.github/workflows/switchyard-offline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upstream-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: NVIDIA-NeMo/Switchyard
+          ref: 5386e20657a9a5e43bf6e4ba1895c1db5b68ea23
+          persist-credentials: false
+      - name: Verify revision and build locked tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 5386e20657a9a5e43bf6e4ba1895c1db5b68ea23
+          rustc --version
+          cargo --version
+          cargo test --locked -p switchyard-server -p switchyard-runner -p switchyard-costs -p switchyard-translation --no-run
+      - name: Execute with loopback-only network
+        run: |
+          set -euo pipefail
+          # New network namespace has no external interfaces or routes.
+          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i HOME="$2" PATH="$3" CARGO_HOME="$2/.cargo" RUSTUP_HOME="$2/.rustup" CARGO_NET_OFFLINE=true cargo test --offline --locked -p switchyard-server -p switchyard-runner -p switchyard-costs -p switchyard-translation' _ "$(id -un)" "$HOME" "$PATH"
