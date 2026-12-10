@@ -23,12 +23,13 @@ jobs:
         run: |
           node --version
           node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
-          npm install --prefix probes/pi --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.8.0 @earendil-works/pi-ai@1.8.0 @earendil-works/pi-mcp@1.8.0
+          npm ci --prefix probes/pi --no-audit --no-fund
           node probes/pi/apply-mcp-backports.mjs
           mkdir -p "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode" "$RUNNER_TEMP/pi19-mcp"
           npm pack @earendil-works/pi-coding-agent@1.9.0 --pack-destination "$RUNNER_TEMP"
           npm pack @earendil-works/pi-codemode@1.9.0 --pack-destination "$RUNNER_TEMP"
           npm pack @earendil-works/pi-mcp@1.9.0 --pack-destination "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/probes/pi/backports.sha256")
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-mcp-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-mcp" --strip-components=1
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-coding-agent-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-host" --strip-components=1
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-codemode-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-codemode" --strip-components=1

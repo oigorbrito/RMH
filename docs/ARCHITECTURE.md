@@ -63,3 +63,5 @@ Historical decision screen (`scripts/decision_screen.py`) evaluates completed-at
 Pi fixture adapter now uses native SessionManager.create/open for a completed-turn continuation across processes; no second session implementation. ProcessRunner continuation binds task, config, opaque artifact and running status; this is protocol integrity, not OS isolation. Mini adapter still accepts clean restarts only.
 
 Ledger reservation now also refuses all subsequent reservations for a run with any previously settled per-call cap violation, even if the overall budget remains positive. The decision is derived from the persisted actual and cap, so it survives process restarts and needs no schema migration. It remains a bookkeeping gate; it cannot enforce an external provider's spend.
+
+Pi SDK fixture installation uses a committed npm lockfile; 1.9 backport archive hashes are verified before extraction. This pins the npm fixture graph and downloaded archives, not a supported upstream hybrid distribution or a full Python/environment lock.

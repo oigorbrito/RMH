@@ -46,3 +46,5 @@ MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 4848862154
 DecisionGym-Shift historical prediction audit: `python -m scripts.agentdecision_audit PATH_TO_SHIFT`; inputs and hashes in audit report. Unit tests check missing predictions, task weighting and duplicate identity. It does not test runtime switching.
 
 Ledger regression covers a settled per-call overrun while total budget remains, and verifies that reopening the database still blocks a further reservation. This does not establish a provider-enforced limit.
+
+Pi integration now installs the committed npm lock with npm ci, which verifies package integrity, and verifies SHA-256 of all three 1.9 backport archives before extraction. Local test exercised a modified archive as a negative control and ran the original backport and joint SDK probes. Python transitive dependencies and Jev probe remain separately unpinned; current CI must be checked on the new commit.
