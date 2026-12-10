@@ -42,3 +42,5 @@ MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 4848862154
 `python -m scripts.decision_screen` reproduces exploratory observed-signal historical results; `tests/test_decision_screen.py` validates matching, missing elapsed, counts and costs. Pi/mini workflow now exercises ten clean-restart/stop cases plus direct Pi diagnostics; verify new HEAD before claiming execution. Actual SDK continuation remains outside fixture scope.
 
 `python -m scripts.repeated_screen` replays pinned HarnessMark rows, using six ordered distinct repeat comparisons per task; task-cluster bootstrap is descriptive. `scripts/import_shootout.py` imports all 40 pinned public shards offline from a clone with blobs present. New Pi SDK resume test checks actual persisted session across processes; mini durable resume not implemented. ProcessRunner rejects mismatched continuation identity. Verify current CI separately.
+
+DecisionGym-Shift historical prediction audit: `python -m scripts.agentdecision_audit PATH_TO_SHIFT`; inputs and hashes in audit report. Unit tests check missing predictions, task weighting and duplicate identity. It does not test runtime switching.

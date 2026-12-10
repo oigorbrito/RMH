@@ -1,0 +1,50 @@
+{
+  "revision": "f188132349fe95d96990cfb7d5b34f473374efde",
+  "results": [
+    {
+      "model": "jev",
+      "tasks": 100,
+      "occurrences": 1250,
+      "unique_answers": 1093,
+      "accuracy": 0.9178326118326119,
+      "must_ask_accuracy": 0.5833333333333334,
+      "must_ask_tasks": 60,
+      "sum_reported_usd": 0.194001528,
+      "sha256": {
+        "corpus.json": "296d7d32049cf14808e1d190ca32fd9d8a5b93b939dea2a688542746e7cb5f9a",
+        "occurrences.jsonl.gz": "4c72d4fb243ef9a12fb0facf2166390c2b1af432e5b41710faae94663ea0a25a",
+        "answers_jev.jsonl.gz": "802dc531cd0cabc8a72bf5cf8eb7ea5c7297a4f544500c7c61722254cb5071c0"
+      }
+    },
+    {
+      "model": "e12",
+      "tasks": 100,
+      "occurrences": 1250,
+      "unique_answers": 1093,
+      "accuracy": 0.9485393217893219,
+      "must_ask_accuracy": 0.673611111111111,
+      "must_ask_tasks": 60,
+      "sum_reported_usd": 0,
+      "sha256": {
+        "corpus.json": "296d7d32049cf14808e1d190ca32fd9d8a5b93b939dea2a688542746e7cb5f9a",
+        "occurrences.jsonl.gz": "4c72d4fb243ef9a12fb0facf2166390c2b1af432e5b41710faae94663ea0a25a",
+        "answers_e12.jsonl.gz": "363b1b0acf2ee0632f0776aabdc2ed01cc48544bf8e9dfc08ff1a34c9b6c25f0"
+      }
+    },
+    {
+      "model": "e28",
+      "tasks": 100,
+      "occurrences": 1250,
+      "unique_answers": 1093,
+      "accuracy": 0.956261544011544,
+      "must_ask_accuracy": 0.9347222222222222,
+      "must_ask_tasks": 60,
+      "sum_reported_usd": 0,
+      "sha256": {
+        "corpus.json": "296d7d32049cf14808e1d190ca32fd9d8a5b93b939dea2a688542746e7cb5f9a",
+        "occurrences.jsonl.gz": "4c72d4fb243ef9a12fb0facf2166390c2b1af432e5b41710faae94663ea0a25a",
+        "answers_e28.jsonl.gz": "038dafdefd871f44d90a21408cb36dabe5059eae0fc8226d3e4b296c0ef68029"
+      }
+    }
+  ]
+}
