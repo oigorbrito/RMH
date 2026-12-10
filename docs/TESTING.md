@@ -44,3 +44,5 @@ MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 4848862154
 `python -m scripts.repeated_screen` replays pinned HarnessMark rows, using six ordered distinct repeat comparisons per task; task-cluster bootstrap is descriptive. `scripts/import_shootout.py` imports all 40 pinned public shards offline from a clone with blobs present. New Pi SDK resume test checks actual persisted session across processes; mini durable resume not implemented. ProcessRunner rejects mismatched continuation identity. Verify current CI separately.
 
 DecisionGym-Shift historical prediction audit: `python -m scripts.agentdecision_audit PATH_TO_SHIFT`; inputs and hashes in audit report. Unit tests check missing predictions, task weighting and duplicate identity. It does not test runtime switching.
+
+Ledger regression covers a settled per-call overrun while total budget remains, and verifies that reopening the database still blocks a further reservation. This does not establish a provider-enforced limit.

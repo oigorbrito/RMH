@@ -31,6 +31,8 @@ class Ledger:
             row=self.db.execute("SELECT budget FROM runs WHERE id=?",(run,)).fetchone()
             if row is None: raise ValueError("unknown run")
             calls=self.db.execute("SELECT cap,actual FROM calls WHERE run=?",(run,)).fetchall()
+            if any(actual is not None and F(actual)>F(previous_cap) for previous_cap,actual in calls):
+                raise RuntimeError("prior cap violation; run permanently blocked")
             if any(actual is None for _,actual in calls):
                 raise RuntimeError("unsettled spend; reconciliation required")
             if sum((F(actual) for _,actual in calls),F(0))+cap>F(row[0]):

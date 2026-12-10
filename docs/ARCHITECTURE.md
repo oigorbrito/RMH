@@ -61,3 +61,5 @@ MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 4848862154
 Historical decision screen (`scripts/decision_screen.py`) evaluates completed-attempt spend, elapsed and execution exception controls against fixed and externally routed arms. It does not add a runtime classifier or provider, and keeps grading labels confined to evaluation. Missing elapsed remains unknown.
 
 Pi fixture adapter now uses native SessionManager.create/open for a completed-turn continuation across processes; no second session implementation. ProcessRunner continuation binds task, config, opaque artifact and running status; this is protocol integrity, not OS isolation. Mini adapter still accepts clean restarts only.
+
+Ledger reservation now also refuses all subsequent reservations for a run with any previously settled per-call cap violation, even if the overall budget remains positive. The decision is derived from the persisted actual and cap, so it survives process restarts and needs no schema migration. It remains a bookkeeping gate; it cannot enforce an external provider's spend.

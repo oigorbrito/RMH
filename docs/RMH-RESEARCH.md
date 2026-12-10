@@ -105,3 +105,5 @@ G4/G3 update: 2d90449 CI all four green; native Pi upstream example locally exer
 Correction to repeated-trial exception screen: failure is partly defined using the same timeout/harness-error signal, so its apparent perfect specificity is tautological, not classifier evidence. See repeated-trial gate correction. Independent decision-time signals and outcomes remain necessary.
 
 G4 decision-model evidence: [AGENTDECISION-INDEPENDENT-AUDIT.md](AGENTDECISION-INDEPENDENT-AUDIT.md) reproduces three published classifiers' tool-selection metrics from pinned prediction records and independent task-plan labels. This benchmark does not label economic model/harness switching; do not substitute its accuracy for RMH action accuracy. No new inference or training.
+
+G4 learned decision policy remains pending independent action and cost evidence. G5 accounting correction: any recorded per-call overrun blocks all further reservations for that run, including after reopening the ledger even if overall funds remain. Local tests passed; new HEAD CI must be checked. Unknown spend and provider hard cap remain separate operational gaps.

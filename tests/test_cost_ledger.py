@@ -38,6 +38,18 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(RuntimeError): self.l.settle("r",0,F(4))
         self.assertEqual(self.l.totals("r"),(F(4),F(0),0))
         with self.assertRaises(RuntimeError): self.l.reserve("r",1,"runner",F(0))
+    def test_overrun_blocks_even_with_remaining_budget_after_reopen(self):
+        self.l.start("overrun",F(100))
+        self.l.reserve("overrun",0,"runner",F(1))
+        with self.assertRaises(RuntimeError):
+            self.l.settle("overrun",0,F(2))
+        other=Ledger(self.path)
+        try:
+            self.assertEqual(other.totals("overrun"),(F(2),F(0),0))
+            with self.assertRaisesRegex(RuntimeError,"prior cap violation"):
+                other.reserve("overrun",1,"runner",F(1))
+        finally: other.close()
+
     def test_duplicate_and_budget(self):
         self.l.start("r",F(2))
         self.l.reserve("r",0,"runner",F(2))
