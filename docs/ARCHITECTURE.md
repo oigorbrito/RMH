@@ -40,3 +40,5 @@ Record material architectural decisions in version control, here or in dedicated
 Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagrams and external components are not implemented architecture.
 
 A historical Jev contract probe (`probes/jev/test_contract.py`) uses upstream imports without vendoring or forking. It characterizes session identity and validates probability distributions before routing. Not an integrated runtime.
+
+Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses and costs, and selects actions from externally supplied estimates. It is not a runtime policy backend and has no network interface.
