@@ -11,12 +11,13 @@ def money(x):
 @dataclass(frozen=True)
 class Observation:
     """Signals available at the decision point; never hidden grading labels."""
-    elapsed: F
+    elapsed: F | None
     spent: F
     error: bool
     test_passed: bool | None
     def __post_init__(self):
-        money(self.elapsed)
+        if self.elapsed is not None:
+            money(self.elapsed)
         money(self.spent)
         if type(self.error) is not bool or (self.test_passed is not None and type(self.test_passed) is not bool):
             raise ValueError("invalid observable signal")
@@ -91,7 +92,7 @@ def signal_retry(action):
 def timeout_restart(action, threshold):
     money(threshold)
     # Completed-attempt elapsed signal, not mid-run timeout or saved prefix cost.
-    return lambda obs,available: action if action in available and obs.elapsed>=threshold else "stop"
+    return lambda obs,available: action if action in available and obs.elapsed is not None and obs.elapsed>=threshold else "stop"
 
 def expected_incremental_value(delta_success, incremental_cost, value_per_success):
     """Expected net value in dollars; delta may be negative from lost successes."""

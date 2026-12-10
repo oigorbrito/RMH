@@ -1,26 +1,45 @@
 import os,sys
+import pytest
 from pathlib import Path
 from fractions import Fraction as F
 from scripts.candidate_runtime import Config,Action,run_task
 from scripts.process_runner import ProcessRunner
 from scripts.cost_ledger import Ledger
 
-def test_two_actual_harnesses_joint_restart(tmp_path):
-    a=Config("fixture-cheap","mini-swe-agent@2.4.6")
-    b=Config("fixture-strong","pi@1.8.0")
+HARNESSES=("mini-swe-agent@2.4.6","pi@1.8.0")
+MODELS=("fixture-cheap","fixture-strong")
+
+@pytest.mark.parametrize("harness",HARNESSES)
+@pytest.mark.parametrize("action",("stop","retry","model","harness","joint"))
+def test_actual_harness_restart_matrix(tmp_path,harness,action):
+    a=Config(MODELS[0],harness)
+    b=None if action=="stop" else Config(
+        MODELS[1] if action in ("model","joint") else MODELS[0],
+        next(h for h in HARNESSES if h!=harness) if action in ("harness","joint") else harness)
     base=Path(__file__).resolve().parents[1]
-    commands={a:(sys.executable,str(base/"mini/adapter.py")),
-              b:(os.environ["RMH_NODE"],str(base/"pi/adapter.mjs"))}
+    commands={Config(m,h):((sys.executable,str(base/"mini/adapter.py")) if h==HARNESSES[0]
+              else (os.environ["RMH_NODE"],str(base/"pi/adapter.mjs")))
+              for h in HARNESSES for m in MODELS}
     runner=ProcessRunner(tmp_path/"work",commands,timeout=60)
     ledger=Ledger(tmp_path/"cost.db")
     try:
-        result=run_task("Create answer.txt","joint",a,runner,
-            lambda *args:(Action("joint",b),F(0)),F(1),F(1,4),ledger=ledger)
-        assert result.spent==F(1,5)
-        assert (tmp_path/"work/joint_0/answer.txt").read_text()=="wrong"
-        assert (tmp_path/"work/joint_1/answer.txt").read_text()=="correct"
-        assert result.events[1].kind=="joint"
-        assert ledger.totals("joint")== (F(1,5),F(0),0)
+        result=run_task("Create answer.txt","matrix",a,runner,
+            lambda *args:(Action(action,b),F(0)),F(1),F(1,4),ledger=ledger)
+        n=1 if action=="stop" else 2
+        assert len(result.events)==n
+        assert result.spent==F(n,10)
+        assert (tmp_path/"work/matrix_0/answer.txt").read_text()=="wrong"
+        assert (tmp_path/"work/matrix_0/trajectory.json").is_file()
+        if n==2:
+            assert result.events[1].kind==action
+            assert result.events[1].config==b
+            assert result.events[1].execution=="matrix:1"
+            assert (tmp_path/"work/matrix_1/answer.txt").read_text()==(
+                "correct" if b.model==MODELS[1] else "wrong")
+            assert (tmp_path/"work/matrix_1/trajectory.json").is_file()
+        else:
+            assert not (tmp_path/"work/matrix_1").exists()
+        assert ledger.totals("matrix")== (F(n,10),F(0),0)
     finally: ledger.close()
 
 def test_pi_adapter_direct_diagnostics(tmp_path):
