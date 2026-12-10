@@ -2,6 +2,22 @@
   "task": "Create answer.txt",
   "initial": {"model": "fixture-cheap", "harness": "mini-swe-agent@2.4.6"},
   "fallback": {"model": "fixture-strong", "harness": "pi@1.8.0"},
+  "alternatives": [
+    {"id": "retry", "model": "fixture-cheap", "harness": "mini-swe-agent@2.4.6"},
+    {"id": "model-only", "model": "fixture-strong", "harness": "mini-swe-agent@2.4.6"},
+    {"id": "harness-only", "model": "fixture-cheap", "harness": "pi@1.8.0"}
+  ],
+  "economic_policy": {
+    "mode": "economic",
+    "value_per_success": "1",
+    "decision_fee": "0",
+    "estimates": {
+      "retry": {"delta_success": "1/10", "incremental_cost": "1/10", "provenance": {"class": "synthetic", "source": "illustrative fixture-only estimate; not empirical"}},
+      "model-only": {"delta_success": "3/5", "incremental_cost": "1/5", "provenance": {"class": "synthetic", "source": "illustrative fixture-only estimate; not empirical"}},
+      "harness-only": {"delta_success": "1/4", "incremental_cost": "1/5", "provenance": {"class": "synthetic", "source": "illustrative fixture-only estimate; not empirical"}},
+      "fallback": {"delta_success": "4/5", "incremental_cost": "1/10", "provenance": {"class": "synthetic", "source": "illustrative fixture-only estimate; not empirical"}}
+    }
+  },
   "budget": "1",
   "attempt_cap": "1/4",
   "verification_cap": "1/100"

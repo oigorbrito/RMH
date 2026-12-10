@@ -2,8 +2,10 @@ import tempfile
 import unittest
 from fractions import Fraction as F
 from pathlib import Path
-from scripts.candidate_runtime import Config,Outcome,Action,Verification,run_task
+
+from scripts.candidate_runtime import Action, Config, Outcome, Verification, run_task
 from scripts.cost_ledger import Ledger
+
 
 class VerifiedRuntimeTests(unittest.TestCase):
     def setUp(self):
@@ -43,6 +45,21 @@ class VerifiedRuntimeTests(unittest.TestCase):
         self.assertEqual(self.ledger.totals("overrun"),(F(3,10),F(0),0))
         with self.assertRaises(RuntimeError):
             self.ledger.reserve("overrun",10,"runner",F(1,10))
+
+    def test_final_incorrect_verdict_is_not_success(self):
+        checks=[]
+        def runner(task,execution,config,previous,cap):
+            return Outcome(execution,F(1,10),"completed")
+        def verifier(task,execution,config,outcome,cap):
+            checks.append(execution)
+            return Verification(False,F(0))
+        def policy(config,outcome,verdict,cap):
+            return Action("retry",config),F(0)
+        run=run_task("t","wrong-final",self.a,runner,policy,F(1),F(1,4),
+                     verifier=verifier,verification_cap=F(0))
+        self.assertEqual(checks,["wrong-final:0","wrong-final:1"])
+        self.assertEqual(run.reason,"call_limit")
+        self.assertFalse(run.events[-1].verification.passed)
 
     def test_no_budget_for_verifier_is_not_success(self):
         run=run_task("t","noverify",self.a,lambda *a:Outcome("x",F(1,4),"completed"),None,

@@ -1,13 +1,29 @@
-import os,sys
-import pytest
-from pathlib import Path
+import json
+import os
+import subprocess
+import sys
 from fractions import Fraction as F
-from scripts.candidate_runtime import Config,Action,Verification,run_task
-from scripts.process_runner import ProcessRunner
+from pathlib import Path
+
+import pytest
+
+from scripts.candidate_runtime import Action, Config, Verification, run_task
 from scripts.cost_ledger import Ledger
+from scripts.process_runner import ProcessRunner
 
 HARNESSES=("mini-swe-agent@2.4.6","pi@1.8.0")
 MODELS=("fixture-cheap","fixture-strong")
+
+def fixture_environment(home,project=None):
+    env={"HOME":str(home),"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"}
+    if project is not None:
+        env["PYTHONPATH"]=str(project)
+    if os.name=="nt":
+        for name in ("COMSPEC","SystemRoot"):
+            value=os.environ.get(name)
+            if value:
+                env[name]=value
+    return env
 
 @pytest.mark.parametrize("harness",HARNESSES)
 @pytest.mark.parametrize("action",("stop","retry","model","harness","joint"))
@@ -31,6 +47,7 @@ def test_actual_harness_restart_matrix(tmp_path,harness,action):
         assert (tmp_path/"work/matrix_0/answer.txt").read_text()=="wrong"
         assert (tmp_path/"work/matrix_0/trajectory.json").is_file()
         if n==2:
+            assert b is not None
             assert result.events[1].kind==action
             assert result.events[1].config==b
             assert result.events[1].execution=="matrix:1"
@@ -43,12 +60,11 @@ def test_actual_harness_restart_matrix(tmp_path,harness,action):
     finally: ledger.close()
 
 def test_pi_adapter_direct_diagnostics(tmp_path):
-    import json, subprocess
     adapter=Path(__file__).with_name("adapter.mjs").resolve()
     request={"task":"Create answer.txt","execution":"direct:0","model":"fixture-strong","harness":"pi@1.8.0","previous":None,"cap":"1/4"}
     result=subprocess.run([os.environ["RMH_NODE"],str(adapter)],cwd=tmp_path,
-        env={"HOME":str(tmp_path),"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"},
-        input=json.dumps(request),text=True,capture_output=True,timeout=60)
+        env=fixture_environment(tmp_path),
+        input=json.dumps(request),text=True,capture_output=True,timeout=60,check=False)
     assert result.returncode==0, result.stderr[-4000:]
     assert json.loads(result.stdout)["artifact"]=="answer.txt"
     assert (tmp_path/"answer.txt").read_text()=="correct"
@@ -110,7 +126,6 @@ def test_verified_conditional_joint_cascade(tmp_path,initial_model):
 
 @pytest.mark.parametrize("initial_model",MODELS)
 def test_mvp_configured_cli_end_to_end(tmp_path,initial_model):
-    import json, subprocess
     settings={"task":"Create answer.txt",
       "initial":{"model":initial_model,"harness":HARNESSES[0]},
       "fallback":{"model":MODELS[1],"harness":HARNESSES[1]},
@@ -120,8 +135,8 @@ def test_mvp_configured_cli_end_to_end(tmp_path,initial_model):
     project=Path(__file__).resolve().parents[2]
     result=subprocess.run([sys.executable,"-m","scripts.mvp","--config",str(conf),
       "--run-id","demo","--work-dir",str(tmp_path/"mvp"),"--node",os.environ["RMH_NODE"]],
-      cwd=project,env={"PATH":"/usr/bin:/bin","HOME":str(tmp_path),"LANG":"C.UTF-8",
-                       "PYTHONPATH":str(project)},text=True,capture_output=True,timeout=120)
+      cwd=project,env=fixture_environment(tmp_path,project),text=True,capture_output=True,
+      timeout=120,check=False)
     assert result.returncode==0,result.stderr[-4000:]
     data=json.loads(result.stdout)
     assert data["verified"] is True

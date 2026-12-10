@@ -8,12 +8,35 @@ import os
 import re
 import signal
 import subprocess
-from pathlib import Path
 from fractions import Fraction as F
-from scripts.candidate_runtime import Config,Outcome
+from pathlib import Path
+
+from scripts.candidate_runtime import Config, Outcome
+
+
+def terminate_process_tree(proc):
+    if os.name=="nt":
+        system_root=os.environ.get("SYSTEMROOT")
+        taskkill=Path(system_root or "C:/Windows")/"System32"/"taskkill.exe"
+        if not taskkill.is_file():
+            raise RuntimeError("Windows taskkill.exe is unavailable")
+        result=subprocess.run([str(taskkill),"/PID",str(proc.pid),"/T","/F"],
+                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                              timeout=10,check=False,
+                              env={"SYSTEMROOT":system_root or "C:/Windows"})
+        if result.returncode!=0 and proc.poll() is None:
+            raise RuntimeError("taskkill failed to terminate process tree")
+    else:
+        os.killpg(proc.pid,signal.SIGKILL)
+    try:
+        proc.communicate(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        raise RuntimeError("process tree cleanup did not close pipes") from None
 
 class ProcessRunner:
-    def __init__(self,root,commands,timeout=10):
+    def __init__(self,root,commands,timeout: float=10):
         self.root=Path(root).resolve()
         self.root.mkdir(parents=True,exist_ok=True)
         self.commands=dict(commands)
@@ -55,10 +78,9 @@ class ProcessRunner:
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE,text=True,start_new_session=True)
         try:
-            output,err=proc.communicate(json.dumps(request),timeout=self.timeout)
+            output,_err=proc.communicate(json.dumps(request),timeout=self.timeout)
         except subprocess.TimeoutExpired:
-            os.killpg(proc.pid,signal.SIGKILL)
-            proc.communicate()
+            terminate_process_tree(proc)
             raise TimeoutError("external process timed out; spend unknown") from None
         if proc.returncode:
             raise RuntimeError("external process failed; spend unknown")

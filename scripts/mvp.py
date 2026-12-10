@@ -1,7 +1,6 @@
 """Configured offline cascade entrypoint. Only the bundled fixture adapters are enabled."""
 import argparse
 import json
-import os
 import re
 import sys
 from fractions import Fraction as F
@@ -10,6 +9,7 @@ from pathlib import Path
 from scripts.candidate_runtime import Action, Config, Verification, run_task
 from scripts.cost_ledger import Ledger
 from scripts.offline_replay import action_kind
+from scripts.policy_eval import choose_action
 from scripts.process_runner import ProcessRunner
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,14 +25,100 @@ def config_pair(value):
 
 def positive(value):
     if not isinstance(value,str):
-        raise ValueError("costs must be rational strings")
+        raise TypeError("costs must be rational strings")
     v=F(value)
-    if v<=0: raise ValueError("positive cost required")
+    if v<=0:
+        raise ValueError("positive cost required")
     return v
+
+def nonnegative(value):
+    if not isinstance(value,str):
+        raise TypeError("costs must be rational strings")
+    v=F(value)
+    if v<0:
+        raise ValueError("nonnegative cost required")
+    return v
+
+def alternative(value):
+    if not isinstance(value,dict) or set(value)-{"id","model","harness","transition"} or not {"id","model","harness"}<=set(value):
+        raise ValueError("invalid alternative")
+    if not isinstance(value["id"],str) or not value["id"].strip():
+        raise ValueError("alternative id required")
+    transition=value.get("transition")
+    if transition is not None and transition not in ("continue","retry","model","harness","joint"):
+        raise ValueError("invalid alternative transition")
+    target=config_pair({"model":value["model"],"harness":value["harness"]})
+    return value["id"],target,transition
+
+def parse_estimate(key,row,alternatives):
+    if key not in alternatives or not isinstance(row,dict) or set(row)!={"delta_success","incremental_cost","provenance"}:
+        raise ValueError("estimate must reference a configured alternative")
+    if not isinstance(row["delta_success"],str) or not isinstance(row["incremental_cost"],str):
+        raise TypeError("estimates must use rational strings")
+    delta=F(row["delta_success"])
+    if not -1<=delta<=1:
+        raise ValueError("expected success delta must be between -1 and 1")
+    cost=nonnegative(row["incremental_cost"])
+    provenance=row["provenance"]
+    classes=("synthetic","replay","operational")
+    if not isinstance(provenance,dict) or set(provenance)!={"class","source"}:
+        raise ValueError("explicit estimate provenance required")
+    if provenance["class"] not in classes or not isinstance(provenance["source"],str) or not provenance["source"].strip():
+        raise ValueError("explicit estimate provenance required")
+    return delta,cost,provenance
+
+def economic_candidates(config,outcome,verification,alternatives,estimates):
+    available={}
+    for key,(target,requested) in alternatives.items():
+        if key not in estimates:
+            continue
+        if outcome.status=="running":
+            if verification is None and requested=="continue" and target==config:
+                available[key]=("continue",target)
+            continue
+        if outcome.status!="completed" or verification is None or verification.passed or requested=="continue":
+            continue
+        kind="retry" if target==config else action_kind((config.model,config.harness),(target.model,target.harness))
+        if requested is None or requested==kind:
+            available[key]=(kind,target)
+    return available
+
+def build_economic_policy(alternatives,specification):
+    """Build fail-closed action selection from externally supplied estimates.
+
+    Estimates are conditional on a failed independent verification. They are
+    not inferred from benchmark labels or fixture outcomes; missing estimates
+    mean stop. Each estimate must state its evidence class and source.
+    """
+    fields={"mode","value_per_success","estimates","decision_fee"}
+    if not isinstance(specification,dict) or set(specification)!=fields:
+        raise ValueError("invalid economic policy")
+    if specification["mode"]!="economic":
+        raise ValueError("unsupported policy mode")
+    value=nonnegative(specification["value_per_success"])
+    fee=nonnegative(specification["decision_fee"])
+    rows=specification["estimates"]
+    if not isinstance(rows,dict):
+        raise TypeError("policy estimates must be an object")
+    parsed={key:parse_estimate(key,row,alternatives) for key,row in rows.items()}
+    normalized={key:(item if isinstance(item,tuple) else (item,None)) for key,item in alternatives.items()}
+    def policy(config,outcome,verification=None,cap=None):
+        if cap is None:
+            verification=None
+        available=economic_candidates(config,outcome,verification,normalized,parsed)
+        scores={key:(parsed[key][0],parsed[key][1]+fee) for key in available}
+        choice=choose_action(scores,value)
+        if choice=="stop":
+            return Action("stop"),fee
+        kind,target=available[choice]
+        return Action(kind,target),fee
+    return policy,parsed,fee
 
 def execute(settings, run_id, root, node=None):
     """Exercise existing SDKs with deterministic models and fixture file check."""
-    if not isinstance(settings,dict) or set(settings)!={"task","initial","fallback","budget","attempt_cap","verification_cap"}:
+    required={"task","initial","fallback","budget","attempt_cap","verification_cap"}
+    optional={"alternatives","economic_policy"}
+    if not isinstance(settings,dict) or not required<=set(settings) or set(settings)-required-optional:
         raise ValueError("invalid settings")
     task=settings["task"]
     if task!="Create answer.txt":
@@ -40,32 +126,55 @@ def execute(settings, run_id, root, node=None):
     initial=config_pair(settings["initial"])
     fallback=config_pair(settings["fallback"])
     budget,attempt_cap,verification_cap=(positive(settings[k]) for k in ("budget","attempt_cap","verification_cap"))
+    alternatives: dict[str,tuple[Config,str|None]]={"fallback":(fallback,None)}
+    for entry in settings.get("alternatives",[]):
+        key,target,transition=alternative(entry)
+        if key in alternatives:
+            raise ValueError("duplicate alternative id")
+        if transition=="continue":
+            raise ValueError("fixture adapters support clean restart only")
+        alternatives[key]=(target,transition)
+    policy_spec=settings.get("economic_policy")
+    economic=None
+    if policy_spec is not None:
+        economic=build_economic_policy(alternatives,policy_spec)
     if not isinstance(run_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]+",run_id):
         raise ValueError("invalid run id")
     root=Path(root).resolve()
     root.mkdir(parents=True,exist_ok=True)
-    if any(HARNESSES[c.harness]=="pi" for c in (initial,fallback)):
-        if not node or not Path(node).is_absolute():
-            raise ValueError("absolute Node executable required for Pi")
+    if any(HARNESSES[c.harness]=="pi" for c in (initial,*(target for target,_ in alternatives.values()))) and (not node or not Path(node).is_absolute()):
+        raise ValueError("absolute Node executable required for Pi")
     cmds={}
-    for c in (initial,fallback):
+    for c in {initial,*(target for target,_ in alternatives.values())}:
         cmds[c]=(sys.executable,str(ROOT/"probes/mini/adapter.py")) if HARNESSES[c.harness]=="mini" else (node,str(ROOT/"probes/pi/adapter.mjs"))
     runner=ProcessRunner(root/"work",cmds,timeout=60)
     ledger=Ledger(root/"ledger.sqlite")
     def verify(task_id, execution, config, outcome, cap):
-        if outcome.artifact!="answer.txt": raise ValueError("unexpected artifact")
+        if outcome.artifact!="answer.txt":
+            raise ValueError("unexpected artifact")
         file=root/"work"/execution.replace(":","_")/"answer.txt"
-        if file.is_symlink() or not file.is_file(): raise ValueError("missing regular artifact")
+        if file.is_symlink() or not file.is_file():
+            raise ValueError("missing regular artifact")
         return Verification(file.read_text(encoding="utf-8")=="correct",F(0))
-    def policy(config,outcome,verdict,cap):
-        if verdict is None or verdict.passed:
-            return Action("stop"),F(0)
-        return Action(action_kind((config.model,config.harness),(fallback.model,fallback.harness)),fallback),F(0)
+    if economic is None:
+        def fixed_policy(config,outcome,verification,cap):
+            if verification is None or verification.passed:
+                return Action("stop"),F(0)
+            return Action(action_kind((config.model,config.harness),(fallback.model,fallback.harness)),fallback),F(0)
+        selected_policy=fixed_policy
+        decision_cap=F(0)
+    else:
+        selected_policy,_,decision_cap=economic
     try:
-        result=run_task(task,run_id,initial,runner,policy,budget,attempt_cap,ledger=ledger,
-                        verifier=verify,verification_cap=verification_cap)
+        result=run_task(task,run_id,initial,runner,selected_policy,budget,attempt_cap,ledger=ledger,
+                        verifier=verify,verification_cap=verification_cap,decision_cap=decision_cap)
         totals=ledger.totals(run_id)
         return {"run_id":run_id,"reason":result.reason,"spent":str(result.spent),
+                "policy":"economic" if economic is not None else "fixed_fallback",
+                "estimate_classes":sorted({row[2]["class"] for row in economic[1].values()}) if economic is not None else [],
+                "estimates":[{"alternative":key,"delta_success":str(row[0]),
+                              "incremental_cost":str(row[1]),"provenance":row[2]}
+                             for key,row in sorted(economic[1].items())] if economic is not None else [],
                 "verified":result.events[-1].verification.passed if result.events and result.events[-1].verification is not None else None,
                 "attempts":[{"execution":e.execution,"action":e.kind,"model":e.config.model,"harness":e.config.harness,
                              "cost":str(e.outcome.cost),"verified":e.verification.passed if e.verification else None}

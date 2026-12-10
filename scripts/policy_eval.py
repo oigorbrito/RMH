@@ -1,7 +1,9 @@
 """Provider-free decision-policy evaluation. No oracle labels are exposed to policy."""
 from dataclasses import dataclass
 from fractions import Fraction as F
-from scripts.offline_replay import Trial, Result
+
+from scripts.offline_replay import Result, Trial
+
 
 def money(x):
     if type(x) is not F or x < 0:
@@ -33,7 +35,7 @@ class Case:
         if not isinstance(self.task,str) or not self.task.strip():
             raise ValueError("missing task identity")
         if not isinstance(self.first,Trial) or not isinstance(self.observation,Observation):
-            raise ValueError("invalid first trial")
+            raise TypeError("invalid first trial")
         if self.observation.spent != self.first.cost:
             raise ValueError("only completed-attempt restart supported")
         if not isinstance(self.alternatives,dict) or any(
@@ -51,6 +53,7 @@ class Evaluation:
     tn: int
     recovered: int
     lost: int
+    decision_cost: F
 
 def evaluate(cases, policy):
     """Policy receives only observation and available action IDs.
@@ -64,15 +67,19 @@ def evaluate(cases, policy):
         raise ValueError("duplicate task")
     successes=escalations=tp=fp=fn=tn=recovered=lost=0
     cost=F(0)
+    decision_cost=F(0)
     for c in cases:
         action=policy(c.observation,tuple(sorted(c.alternatives)))
         if action!="stop" and action not in c.alternatives:
             raise ValueError("unknown policy action")
         cost+=c.first.cost+c.decision_cost
+        decision_cost+=c.decision_cost
         if action=="stop":
             successes+=c.first.success
-            if c.first.success: tn+=1
-            else: fn+=1
+            if c.first.success:
+                tn+=1
+            else:
+                fn+=1
         else:
             second=c.alternatives[action]
             escalations+=1
@@ -84,7 +91,7 @@ def evaluate(cases, policy):
             else:
                 tp+=1
                 recovered+=second.success
-    return Evaluation(Result(len(cases),successes,cost,escalations),tp,fp,fn,tn,recovered,lost)
+    return Evaluation(Result(len(cases),successes,cost,escalations),tp,fp,fn,tn,recovered,lost,decision_cost)
 
 def signal_retry(action):
     return lambda obs,available: action if action in available and (obs.error or obs.test_passed is False) else "stop"

@@ -18,4 +18,18 @@ Choose one provider with two current model IDs and two current harness releases 
 
 Historical candidate interfaces: FrontierHarness v1.1 adapters/command_agent.py blob 363ca4be3564eb3fe707461dacf4fea8d9ee7c97 uses Harbor BaseInstalledAgent, version pin, scripts, isolated environment, no migration. Reuse Harbor for benchmark environments where appropriate; do not replace it with ProcessRunner. Pi 1.9.0 published release now confirmed; mini-SWE-agent 2.4.6 and Codex 0.175.0 likewise. See ../data/current-candidate-versions.json. Current mini SDK offline probe added, pending CI. All operational preflight requirements remain. No winner selected.
 
-User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1.9 backports tracked in PI-BASELINE.md. Native/external routing decision deferred. Current mini probe green (48469105228); Pi joint probe pending.
+User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1.9 backports tracked in PI-BASELINE.md. Native/external routing decision deferred.
+
+## Current operational decision
+
+**NO-GO for provider-backed use or claims of real economic benefit.** Offline policy wiring and fixture checks do not authorize or validate external execution. The adaptive replay estimates are synthetic code-path inputs; historical replay and fixture charges are not operational measurements.
+
+Unclosed preflight items:
+- Provider and endpoint are not selected; current model IDs, snapshots, tariff categories and billing rules are not frozen.
+- No provider credentials are authorized or configured. No independent provider-side financial cap, retry ceiling or concurrency limit has been established; the local ledger cannot guarantee a hard spend cap, especially for unknown billing.
+- No task-isolation sandbox, network allowlist, artifact-custody control or independently evidenced process-kill boundary exists. `ProcessRunner` only manages local child processes and is not a sandbox.
+- The current verifier checks a known fixture answer, not an independent evaluator validated against representative real tasks. Evaluator error rates and adjudication procedure remain unmeasured.
+- No preregistered economic validation protocol exists for task sampling, fixed/retry/model-only/harness-only/joint/adaptive matched-budget comparisons, independent repeats, confidence intervals, and success definition. No real recovery probabilities or decision-cost estimates are established.
+- Cost reconciliation, logs and unknown-billing treatment need validation against provider invoices before any economic conclusion.
+
+Human authorization is required before selecting a provider/endpoint, supplying credentials, approving models and tariffs, setting an independent total-spend cap and concurrency/timeout limits, or running any paid inference. Select and commit a project license only with maintainer authorization. No merge is authorized by this status. Reassess the economic gate after operational controls and a preregistered validation protocol have evidence; do not promote synthetic estimates to measured evidence.

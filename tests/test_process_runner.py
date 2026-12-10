@@ -1,10 +1,13 @@
+import ctypes
 import os
 import sys
 import tempfile
+import time
 import unittest
-from pathlib import Path
 from fractions import Fraction as F
-from scripts.candidate_runtime import Config,Action,run_task
+from pathlib import Path
+
+from scripts.candidate_runtime import Action, Config, run_task
 from scripts.cost_ledger import Ledger
 from scripts.process_runner import ProcessRunner
 
@@ -52,12 +55,36 @@ class ProcessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner(args[0],"cont:0",args[1],args[2],F(1))
 
-    @unittest.skipIf(os.name=="nt","Windows process-tree timeout cleanup is not implemented")
     def test_timeout_preserves_reservation(self):
         runner=ProcessRunner(self.root/"work",{self.a:(sys.executable,"-c","import time; time.sleep(5)")},.1)
         with self.assertRaises(TimeoutError):
             run_task("task","slow",self.a,runner,None,F(1),F(1,4),ledger=self.ledger)
         self.assertEqual(self.ledger.totals("slow"),(F(0),F(1,4),1))
+
+    @unittest.skipUnless(os.name=="nt","Windows taskkill tree behavior only")
+    def test_timeout_kills_descendants_on_windows(self):
+        script=("import subprocess,sys,time; "
+                "child=subprocess.Popen([sys.executable,'-c','import time; time.sleep(30)']); "
+                "open('child.pid','w').write(str(child.pid)); time.sleep(30)")
+        runner=ProcessRunner(self.root/"work",{self.a:(sys.executable,"-c",script)},.5)
+        with self.assertRaises(TimeoutError):
+            runner("task","tree:0",self.a,None,F(1,4))
+        child_pid=int((self.root/"work/tree_0/child.pid").read_text())
+        kernel32=ctypes.WinDLL("kernel32",use_last_error=True)
+        kernel32.OpenProcess.argtypes=[ctypes.c_uint32,ctypes.c_int,ctypes.c_uint32]
+        kernel32.OpenProcess.restype=ctypes.c_void_p
+        kernel32.CloseHandle.argtypes=[ctypes.c_void_p]
+        for _ in range(30):
+            handle=kernel32.OpenProcess(0x1000,False,child_pid)
+            if not handle:
+                if ctypes.get_last_error()==87:
+                    break
+                self.fail(f"could not inspect descendant process: WinError {ctypes.get_last_error()}")
+            kernel32.CloseHandle(handle)
+            time.sleep(.1)
+        else:
+            self.fail("descendant process survived timeout cleanup")
+
     def test_bad_output(self):
         runner=ProcessRunner(self.root/"work",{self.a:(sys.executable,"-c","print('not json')")})
         with self.assertRaises(RuntimeError):

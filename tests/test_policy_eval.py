@@ -1,7 +1,16 @@
 import unittest
 from fractions import Fraction as F
+
 from scripts.offline_replay import Trial
-from scripts.policy_eval import Case,Observation,evaluate,signal_retry,timeout_restart,choose_action
+from scripts.policy_eval import (
+    Case,
+    Observation,
+    choose_action,
+    evaluate,
+    signal_retry,
+    timeout_restart,
+)
+
 
 class PolicyTests(unittest.TestCase):
     def cases(self):
@@ -17,6 +26,7 @@ class PolicyTests(unittest.TestCase):
         r=evaluate(self.cases(),signal_retry("retry"))
         self.assertEqual((r.tp,r.fp,r.fn,r.tn,r.recovered,r.lost),(1,1,1,0,1,1))
         self.assertEqual((r.result.successes,r.result.cost,r.result.escalations),(1,F(73,10),2))
+        self.assertEqual(r.decision_cost,F(3,10))
     def test_completed_elapsed_policy(self):
         r=evaluate(self.cases(),timeout_restart("retry",F(5)))
         self.assertEqual((r.result.successes,r.result.cost,r.result.escalations),(2,F(53,10),1))

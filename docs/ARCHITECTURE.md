@@ -41,13 +41,13 @@ Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagra
 
 A historical Jev contract probe (`probes/jev/test_contract.py`) uses upstream imports without vendoring or forking. It characterizes session identity and validates probability distributions before routing. Not an integrated runtime.
 
-Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses and costs, and selects actions from externally supplied estimates. It is not a runtime policy backend and has no network interface.
+Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses/costs and selects actions from externally supplied estimates. `scripts/mvp.py` adapts that existing selector to `candidate_runtime.py` for the fixture-only configured policy; estimate provenance is required and absent estimates stop. This is not a learned model or provider-facing policy service.
 
 Candidate orchestration `scripts/candidate_runtime.py` injects a runner and policy, reserves per-call caps, executes sequential transitions, records outcomes and fees, and uses fresh execution IDs for clean restart. External spend caps are contractual assumptions, not enforceable by this module alone. No external adapter or production guarantee.
 
 Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls before invocation and settles known actual spend. Unsettled calls prohibit further reservation; no automatic reconciliation. The historical Jev composition probe connects actual upstream rule routing to mock agent restart; no provider or external coding-agent adapter yet.
 
-External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. Requires external sandbox; not a production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
+External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. POSIX timeout cleanup uses process groups; Windows timeout cleanup uses bounded `taskkill /T /F`. This is cancellation plumbing, not an OS sandbox or production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
 
 Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls the upstream agent loop with its own deterministic test model and local environment, via ProcessRunner. Only fixture models and fixed commands accepted; no real provider adapter or multi-harness execution claim.
 
@@ -70,4 +70,4 @@ Mini and Jev offline probes share hash-verified Python wheel locks in requiremen
 
 Candidate runtime optionally invokes an injected independent verifier on every completed attempt, including the last; its boolean verdict and cost are recorded on the event. The decision policy receives that verdict and may stop or request a transition. The ledger reserves and settles verifier fees separately. A verifier exception leaves unknown spend pending; inadequate verification budget returns an explicit unverified result. Verifier trust, isolation and provider-side hard caps remain external responsibilities.
 
-Configured offline entry point scripts/mvp.py composes the existing SDK fixture adapters, ledger, runtime and independent fixture file verifier; a single restart is chosen deterministically after failed verification. It explicitly rejects nonfixture tasks and model IDs. It is not a live provider integration.
+Configured offline entry point `scripts/mvp.py` composes the existing SDK fixture adapters, ledger, runtime and independent fixture file verifier. It accepts explicit expected-success deltas and incremental costs with provenance and can choose among same-config retry, model-only, harness-only or joint restart; the bundled values are synthetic placeholders. It explicitly rejects nonfixture tasks and model IDs. The fixture verifier exposes only its verdict to the runtime policy; it is not a hidden benchmark label. The fixture adapters do not support continuation or live provider integration.
