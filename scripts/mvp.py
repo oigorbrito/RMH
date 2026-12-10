@@ -1,4 +1,4 @@
-"""Configured offline cascade entrypoint. Only the bundled fixture adapters are enabled."""
+"""Offline cascade entrypoint: fixtures plus an explicitly loopback-only provider simulator."""
 import argparse
 import json
 import re
@@ -9,6 +9,12 @@ from pathlib import Path
 from scripts.candidate_runtime import Action, Config, Verification, run_task
 from scripts.cost_ledger import Ledger
 from scripts.offline_replay import action_kind
+from scripts.openrouter_config import (
+    PROFILES,
+    SIMULATOR_MODE,
+    model_profile,
+    simulator_url,
+)
 from scripts.policy_eval import choose_action
 from scripts.process_runner import ProcessRunner
 
@@ -16,12 +22,14 @@ ROOT=Path(__file__).resolve().parents[1]
 HARNESSES={"mini-swe-agent@2.4.6":"mini","pi@1.8.0":"pi"}
 MODELS={"fixture-cheap","fixture-strong"}
 
-def config_pair(value):
+def config_pair(value, simulator_enabled=False):
     if not isinstance(value,dict) or set(value)!={"model","harness"}:
         raise ValueError("invalid configuration")
-    if value["model"] not in MODELS or value["harness"] not in HARNESSES:
-        raise ValueError("only offline fixture configurations enabled")
-    return Config(value["model"],value["harness"])
+    model=value["model"]
+    allowed=(model in PROFILES if simulator_enabled else model in MODELS)
+    if not allowed or value["harness"] not in HARNESSES:
+        raise ValueError("only offline fixtures or approved loopback simulator profiles enabled")
+    return Config(model,value["harness"])
 
 def positive(value):
     if not isinstance(value,str):
@@ -39,7 +47,7 @@ def nonnegative(value):
         raise ValueError("nonnegative cost required")
     return v
 
-def alternative(value):
+def alternative(value, simulator_enabled=False):
     if not isinstance(value,dict) or set(value)-{"id","model","harness","transition"} or not {"id","model","harness"}<=set(value):
         raise ValueError("invalid alternative")
     if not isinstance(value["id"],str) or not value["id"].strip():
@@ -47,7 +55,7 @@ def alternative(value):
     transition=value.get("transition")
     if transition is not None and transition not in ("continue","retry","model","harness","joint"):
         raise ValueError("invalid alternative transition")
-    target=config_pair({"model":value["model"],"harness":value["harness"]})
+    target=config_pair({"model":value["model"],"harness":value["harness"]},simulator_enabled)
     return value["id"],target,transition
 
 def parse_estimate(key,row,alternatives):
@@ -115,20 +123,28 @@ def build_economic_policy(alternatives,specification):
     return policy,parsed,fee
 
 def execute(settings, run_id, root, node=None):
-    """Exercise existing SDKs with deterministic models and fixture file check."""
+    """Run fixture adapters or original SDKs against an explicitly loopback-only simulator."""
     required={"task","initial","fallback","budget","attempt_cap","verification_cap"}
-    optional={"alternatives","economic_policy"}
+    optional={"alternatives","economic_policy","provider_simulation"}
     if not isinstance(settings,dict) or not required<=set(settings) or set(settings)-required-optional:
         raise ValueError("invalid settings")
     task=settings["task"]
     if task!="Create answer.txt":
         raise ValueError("only the bundled fixture task is supported")
-    initial=config_pair(settings["initial"])
-    fallback=config_pair(settings["fallback"])
+    simulation=settings.get("provider_simulation")
+    if simulation is not None:
+        if (not isinstance(simulation,dict) or set(simulation)!={"mode","base_url"}
+                or simulation["mode"]!=SIMULATOR_MODE):
+            raise ValueError("invalid provider simulation")
+        base_url=simulator_url(simulation["base_url"])
+    else:
+        base_url=None
+    initial=config_pair(settings["initial"],simulator_enabled=base_url is not None)
+    fallback=config_pair(settings["fallback"],simulator_enabled=base_url is not None)
     budget,attempt_cap,verification_cap=(positive(settings[k]) for k in ("budget","attempt_cap","verification_cap"))
     alternatives: dict[str,tuple[Config,str|None]]={"fallback":(fallback,None)}
     for entry in settings.get("alternatives",[]):
-        key,target,transition=alternative(entry)
+        key,target,transition=alternative(entry,simulator_enabled=base_url is not None)
         if key in alternatives:
             raise ValueError("duplicate alternative id")
         if transition=="continue":
@@ -146,7 +162,14 @@ def execute(settings, run_id, root, node=None):
         raise ValueError("absolute Node executable required for Pi")
     cmds={}
     for c in {initial,*(target for target,_ in alternatives.values())}:
-        cmds[c]=(sys.executable,str(ROOT/"probes/mini/adapter.py")) if HARNESSES[c.harness]=="mini" else (node,str(ROOT/"probes/pi/adapter.mjs"))
+        if HARNESSES[c.harness]=="mini":
+            command=(sys.executable,str(ROOT/"probes/mini/adapter.py"))
+        else:
+            command=(node,str(ROOT/"probes/pi/adapter.mjs"))
+        if base_url is not None:
+            profile=model_profile(c.model)
+            command+= ("--openrouter-simulator",base_url,"--upstream",profile["upstream"])
+        cmds[c]=command
     runner=ProcessRunner(root/"work",cmds,timeout=60)
     ledger=Ledger(root/"ledger.sqlite")
     def verify(task_id, execution, config, outcome, cap):
@@ -170,6 +193,7 @@ def execute(settings, run_id, root, node=None):
                         verifier=verify,verification_cap=verification_cap,decision_cap=decision_cap)
         totals=ledger.totals(run_id)
         return {"run_id":run_id,"reason":result.reason,"spent":str(result.spent),
+                "provider_mode":SIMULATOR_MODE if base_url is not None else "fixtures",
                 "policy":"economic" if economic is not None else "fixed_fallback",
                 "estimate_classes":sorted({row[2]["class"] for row in economic[1].values()}) if economic is not None else [],
                 "estimates":[{"alternative":key,"delta_success":str(row[0]),
@@ -177,7 +201,8 @@ def execute(settings, run_id, root, node=None):
                              for key,row in sorted(economic[1].items())] if economic is not None else [],
                 "verified":result.events[-1].verification.passed if result.events and result.events[-1].verification is not None else None,
                 "attempts":[{"execution":e.execution,"action":e.kind,"model":e.config.model,"harness":e.config.harness,
-                             "cost":str(e.outcome.cost),"verified":e.verification.passed if e.verification else None}
+                             "cost":str(e.outcome.cost),"usage":e.outcome.usage,
+                             "verified":e.verification.passed if e.verification else None}
                             for e in result.events],
                 "ledger":{"settled":str(totals[0]),"unsettled":str(totals[1]),"pending":totals[2]}}
     finally:

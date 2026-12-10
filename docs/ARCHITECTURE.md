@@ -10,7 +10,7 @@ Research and offline economic evaluation of model/harness decision strategies.
 
 ## System boundary
 
-Current repository contains research records, arithmetic tests and repository verification infrastructure. A provider-free candidate orchestration module exists; no production router, coding-agent runtime, provider integration or migration mechanism is established.
+Current repository contains research records, offline economic evaluation, and verification infrastructure. A local OpenRouter-compatible simulator path exercises the pinned Pi 1.8.0 and mini-SWE-agent 2.4.6 SDK adapters. It accepts only numeric-loopback HTTP and a fixed public profile list; no real endpoint, credential, production router, or session migration is enabled. See [OPENROUTER-SIMULATOR-VALIDATION.md](OPENROUTER-SIMULATOR-VALIDATION.md).
 
 ## Components
 
@@ -18,7 +18,7 @@ Repository verification scripts, synthetic economic tests, research ledger and a
 
 ## External interfaces
 
-None established yet.
+The only provider-shaped interface is an OpenAI-compatible HTTP simulator bound to numeric loopback. The runtime rejects public/DNS endpoints and installs only a synthetic key in child processes. No real provider endpoint or credential interface is enabled.
 
 ## Data flow
 
@@ -26,7 +26,7 @@ Offline evaluation module `scripts/offline_replay.py`: validated task-keyed bina
 
 ## Security-relevant trust boundaries
 
-Not yet established.
+The local simulator URL validator and adapter request guards enforce the tested loopback-only contract; `ProcessRunner` strips inherited environment values and keeps unknown spend unsettled. Neither is an OS sandbox or provider-side financial cap. Harbor 0.28.0 was exercised on one local Docker Desktop backend with allowlist/no-network probes; that evidence does not generalize to other backends. Real provider credentials and endpoints remain unavailable to the current MVP.
 
 ## Invariants
 
@@ -41,17 +41,17 @@ Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagra
 
 A historical Jev contract probe (`probes/jev/test_contract.py`) uses upstream imports without vendoring or forking. It characterizes session identity and validates probability distributions before routing. Not an integrated runtime.
 
-Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses/costs and selects actions from externally supplied estimates. `scripts/mvp.py` adapts that existing selector to `candidate_runtime.py` for the fixture-only configured policy; estimate provenance is required and absent estimates stop. This is not a learned model or provider-facing policy service.
+Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses/costs and selects actions from externally supplied estimates. `scripts/mvp.py` adapts that selector to `candidate_runtime.py`; fixture estimates remain synthetic, and simulator requests test SDK transport/accounting without making the selector or estimates operational. This is not a learned model or live provider-facing policy service.
 
 Candidate orchestration `scripts/candidate_runtime.py` injects a runner and policy, reserves per-call caps, executes sequential transitions, records outcomes and fees, and uses fresh execution IDs for clean restart. External spend caps are contractual assumptions, not enforceable by this module alone. No external adapter or production guarantee.
 
-Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls before invocation and settles known actual spend. Unsettled calls prohibit further reservation; no automatic reconciliation. The historical Jev composition probe connects actual upstream rule routing to mock agent restart; no provider or external coding-agent adapter yet.
+Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls before invocation and settles known actual spend. Unsettled calls prohibit further reservation; no automatic reconciliation. The historical Jev composition probe connects upstream rule routing to mock agent restart. The newer Pi/Mini OpenRouter adapters are loopback-simulator-only; no real provider adapter or external billing reconciliation is established.
 
 External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. POSIX timeout cleanup uses process groups; Windows timeout cleanup uses bounded `taskkill /T /F`. This is cancellation plumbing, not an OS sandbox or production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
 
-Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls the upstream agent loop with its own deterministic test model and local environment, via ProcessRunner. Only fixture models and fixed commands accepted; no real provider adapter or multi-harness execution claim.
+Mini-SWE-agent 2.4.6 adapter (`probes/mini/adapter.py`) supports fixture mode and a loopback-only OpenRouter simulator mode using the upstream `OpenRouterModel`; it does not accept a real URL or credential. The local agent environment is not a sandbox.
 
-Pi 1.8.0 SDK offline adapter is a second candidate agent; its built-in faux provider supplies scripted responses, real write tool executes in per-attempt workspace. Native routing policy not selected. Joint restart probe connects two upstream agents with no shared state.
+Pi 1.8.0 adapter (`probes/pi/adapter.mjs`) supports fixture mode and the same loopback-only simulator contract using Pi's built-in OpenRouter model/runtime, in addition to its faux-provider fixture. It sends explicit single-upstream/no-fallback routing and checks provider-reported usage in simulation. These paths establish SDK request compatibility against a local server only; no live routing or economic result is claimed. Joint restart probes remain fixture-only.
 
 Pi 1.8 joint integration verified on 28cd9fd. Selective MCP dependency patches applied at CI install time; no new MCP subsystem or change to router. See PI-BASELINE.md; MCP not enabled by agent fixture.
 
@@ -70,4 +70,4 @@ Mini and Jev offline probes share hash-verified Python wheel locks in requiremen
 
 Candidate runtime optionally invokes an injected independent verifier on every completed attempt, including the last; its boolean verdict and cost are recorded on the event. The decision policy receives that verdict and may stop or request a transition. The ledger reserves and settles verifier fees separately. A verifier exception leaves unknown spend pending; inadequate verification budget returns an explicit unverified result. Verifier trust, isolation and provider-side hard caps remain external responsibilities.
 
-Configured offline entry point `scripts/mvp.py` composes the existing SDK fixture adapters, ledger, runtime and independent fixture file verifier. It accepts explicit expected-success deltas and incremental costs with provenance and can choose among same-config retry, model-only, harness-only or joint restart; the bundled values are synthetic placeholders. It explicitly rejects nonfixture tasks and model IDs. The fixture verifier exposes only its verdict to the runtime policy; it is not a hidden benchmark label. The fixture adapters do not support continuation or live provider integration.
+Configured entry point `scripts/mvp.py` composes the candidate runtime, ledger, mini/Pi adapters and independent fixture file verifier. Fixture mode remains unchanged; optional `provider_simulation` accepts only the local numeric-loopback simulator and two versioned public model profiles. Real URLs, credentials, unknown provider fields and unapproved profiles are rejected before workspace creation. Policy estimates remain synthetic placeholders; no live provider-facing policy service or production router exists. The fixture verifier exposes only its verdict to the runtime policy; it is not a hidden benchmark label. Simulator adapters support clean starts only, and the local ledger is not a provider hard cap.

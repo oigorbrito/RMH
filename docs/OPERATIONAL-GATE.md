@@ -22,17 +22,17 @@ User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1
 
 ## Current operational decision
 
-**NO-GO for provider-backed use or claims of real economic benefit.** Offline policy wiring, fixture checks and public task-grader controls do not authorize external execution. The adaptive replay estimates remain synthetic code-path inputs; historical replay and fixture charges are not operational measurements.
+**NO-GO for provider-backed use or claims of real economic benefit.** Offline policy wiring, loopback simulator tests, local Harbor trials and public grader controls do not authorize external execution. The adaptive replay estimates remain synthetic code-path inputs; simulated cost, historical replay and fixture charges are not operational measurements.
 
-The offline close and reproducible task-grader control results are recorded in [OFFLINE-ECONOMIC-VALIDATION.md](OFFLINE-ECONOMIC-VALIDATION.md). `examples/operational-preflight.template.json` is a human checklist only; it is not loaded by the MVP and does not enable execution.
+The offline close, public verifier controls and current simulator-only OpenRouter/Harbor evidence are recorded in [OFFLINE-ECONOMIC-VALIDATION.md](OFFLINE-ECONOMIC-VALIDATION.md) and [OPENROUTER-SIMULATOR-VALIDATION.md](OPENROUTER-SIMULATOR-VALIDATION.md). The two model profiles are dated public candidates for simulation only, not approved live selections or an economic winner. `examples/operational-preflight.template.json` is a human checklist only; it is not loaded by the MVP and does not enable execution.
 
 Unclosed preflight items:
 
-- Provider and endpoint are not selected; current model IDs, snapshots, tariff categories and billing rules are not frozen.
-- No provider credentials are authorized or configured. No independent provider-side financial cap, retry ceiling or concurrency limit has been established; the local ledger cannot guarantee a hard spend cap, especially for unknown billing.
-- Official task verifier workers passed the selected public-task controls, but no whole-agent deployment sandbox, network allowlist, artifact-custody control or end-to-end process-kill boundary is established. `ProcessRunner` only manages local child processes and is not a sandbox. Harbor features were reviewed statically; Harbor Trial was not integrated or executed.
+- No real provider/endpoint, credential, live model snapshot or tariff is approved. Public OpenRouter catalog and Artificial Analysis snapshots are recorded for simulator tests only.
+- No provider credentials are authorized or configured. No key limit, credit balance, provider-side total cap, concurrency setting or invoice reconciliation was inspected. OpenRouter's documented workspace in-flight behavior can overrun a configured budget; the local ledger is not a hard cap. Mini sends no explicit output-token field, and Pi 1.8 defaults to `max_completion_tokens=128000`; no real per-call token limit is approved.
+- Harbor 0.28.0 was exercised locally with the simulator and the two selected public task graders. Agent and verifier HTTPS probes were blocked and timeout cleanup was observed on that Docker Desktop backend; this does not prove all egress paths or another backend. Harbor is not an RMH dependency or ledger integration. `ProcessRunner` itself is not a sandbox, and production artifact custody/egress remain GAPs.
 - The selected verifiers passed reference-solution and untouched-starter controls. Their population error rates, representativeness and independent adjudication procedure remain unmeasured; the fixture verifier is not a real-task evaluator.
 - An offline matched-budget protocol now exists, but no specific task sample, approved spend budget, provider configuration, confirmatory preregistration or operational recovery estimate exists.
-- Cost reconciliation, logs and unknown-billing treatment need validation against provider invoices before any economic conclusion.
+- Cost reconciliation against real provider invoices remains unverified. Harbor's result JSON records simulated cost/usage but is not wired to the RMH ledger; token-category semantics differ. Unknown or incomplete billing still blocks further attempts.
 
 Human authorization is required before selecting a provider/endpoint, supplying credentials, approving models and tariffs, setting an independent total-spend cap and concurrency/timeout limits, approving task subset, sandbox and verifier, or running any paid inference. Select and commit a project license only with maintainer authorization. No merge is authorized by this status. Reassess the economic gate after operational controls and a preregistered validation protocol have evidence; do not promote synthetic estimates to measured evidence.

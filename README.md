@@ -4,7 +4,7 @@ Research project to minimize total cost per correctly resolved programming task,
 
 ## Current direction
 
-[Research plan and evidence index](docs/RMH-RESEARCH.md) is the sole current research direction. [Economic elimination gate](docs/ECONOMIC-ELIMINATION-GATE.md) records paired calculations and decision inequalities. Historical evidence is not an implementation mandate.
+[Research plan and evidence index](docs/RMH-RESEARCH.md) is the sole current research direction. [Economic elimination gate](docs/ECONOMIC-ELIMINATION-GATE.md) records paired calculations and decision inequalities. [OpenRouter simulator validation](docs/OPENROUTER-SIMULATOR-VALIDATION.md) records loopback-only SDK and Harbor tests; it does not establish live provider access, a hard spend cap, or operational readiness. Historical evidence is not an implementation mandate.
 
 ## Release status
 

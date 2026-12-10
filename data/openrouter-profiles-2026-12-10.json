@@ -1,0 +1,59 @@
+{
+  "catalog_observed_at_utc": "2026-12-10T15:09:17Z",
+  "catalog_url": "https://openrouter.ai/api/v1/models",
+  "catalog_snapshot_sha256": "9860321f5167ce347db9132ba495cc062c6a206ff4e41509fef8c1003ffdb496",
+  "models": {
+    "upstage/solar-mini-4-5": {
+      "display_name": "Upstage: Solar Mini 4.5",
+      "canonical_slug": "upstage/solar-mini-4-5-20261125",
+      "endpoint_url": "https://openrouter.ai/api/v1/models/upstage/solar-mini-4-5-20261125/endpoints",
+      "endpoint_observed_at_utc": "2026-12-10T15:09:17Z",
+      "upstream": "Upstage",
+      "upstream_tag": "upstage/zdr",
+      "pricing_usd_per_token": {
+        "prompt": "0.00000001",
+        "completion": "0.00000004",
+        "input_cache_read": "0.000000001"
+      },
+      "context_length": 524288,
+      "supports_tools": true,
+      "artificial_analysis_intelligence_index": 24,
+      "artificial_analysis_coding_index": null,
+      "artificial_analysis_rank": "18/43",
+      "artificial_analysis_source_url": "https://artificialanalysis.ai/models/solar-mini-4-5",
+      "artificial_analysis_observed_at_utc": "2026-12-10T16:49:25Z",
+      "artificial_analysis_snapshot_sha256": "300cc811d06a4a8298af543273efe4e459e2b5a1dea6a6515ab5ed19bed46a24",
+      "endpoint_snapshot_sha256": "0bf05ca895e3633a52c4d2bfa2b03fd1ec26c6a60a1925a104130f9c8151ba47"
+    },
+    "openai/gpt-6.2-astra": {
+      "display_name": "OpenAI: GPT-6.2 Astra",
+      "canonical_slug": "openai/gpt-6.2-astra-20261117",
+      "endpoint_url": "https://openrouter.ai/api/v1/models/openai/gpt-6.2-astra/endpoints",
+      "endpoint_observed_at_utc": "2026-12-10T15:09:18Z",
+      "upstream": "OpenAI",
+      "upstream_tag": "openai",
+      "pricing_usd_per_token": {
+        "prompt": "0.000008",
+        "completion": "0.00004",
+        "input_cache_read": "0.0000004",
+        "input_cache_write": "0.00001"
+      },
+      "long_context_price_override": {
+        "prompt_tokens_at_least": 272000,
+        "prompt_usd_per_token": "0.000016",
+        "completion_usd_per_token": "0.00006",
+        "input_cache_read_usd_per_token": "0.0000008",
+        "input_cache_write_usd_per_token": "0.00002"
+      },
+      "context_length": 1050000,
+      "supports_tools": true,
+      "artificial_analysis_intelligence_index": 62,
+      "artificial_analysis_coding_index": null,
+      "artificial_analysis_rank": "3/105",
+      "artificial_analysis_source_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "artificial_analysis_observed_at_utc": "2026-12-10T16:49:25Z",
+      "artificial_analysis_snapshot_sha256": "db212f9a8f1de052219f17185c1433bb617e0f20a7f8e69970a987d188d6c393",
+      "endpoint_snapshot_sha256": "82e1567ddb61e6172495ba1a168b0610ef4c7f1cd0e94d6743a970211c2be8c9"
+    }
+  }
+}

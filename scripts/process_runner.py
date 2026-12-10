@@ -86,9 +86,10 @@ class ProcessRunner:
             raise RuntimeError("external process failed; spend unknown")
         try:
             reply=json.loads(output)
-            if set(reply)!={"artifact","cost","status"} or not isinstance(reply["cost"],str):
+            if (not isinstance(reply,dict) or set(reply)-{"artifact","cost","status","usage"}
+                    or not {"artifact","cost","status"}<=set(reply) or not isinstance(reply["cost"],str)):
                 raise ValueError("invalid response")
-            result=Outcome(reply["artifact"],F(reply["cost"]),reply["status"])
+            result=Outcome(reply["artifact"],F(reply["cost"]),reply["status"],reply.get("usage"))
         except (ValueError,TypeError,KeyError,ZeroDivisionError) as e:
             raise RuntimeError("invalid external outcome; spend unknown") from e
         # Persist only the opaque handle; no claim that task artifacts are isolated.

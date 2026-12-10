@@ -20,12 +20,26 @@ class Outcome:
     artifact: str
     cost: F
     status: str
+    usage: dict | None = None
     def __post_init__(self):
         money(self.cost)
         if not isinstance(self.artifact,str):
             raise ValueError("invalid artifact handle")
         if self.status not in ("running","completed","failed"):
             raise ValueError("invalid status")
+        if self.usage is not None:
+            keys={"input_tokens","output_tokens","cache_read_tokens","cache_write_tokens","reasoning_tokens","reported_cost_usd"}
+            if not isinstance(self.usage,dict) or set(self.usage)!=keys:
+                raise ValueError("invalid provider usage")
+            counts=("input_tokens","output_tokens","cache_read_tokens","cache_write_tokens","reasoning_tokens")
+            if any(type(self.usage[k]) is not int or self.usage[k]<0 for k in counts):
+                raise ValueError("invalid provider token usage")
+            if not isinstance(self.usage["reported_cost_usd"],str):
+                raise ValueError("provider-reported cost required")
+            reported=F(self.usage["reported_cost_usd"])
+            money(reported)
+            if reported!=self.cost:
+                raise ValueError("provider usage cost mismatch")
 
 @dataclass(frozen=True)
 class Action:
