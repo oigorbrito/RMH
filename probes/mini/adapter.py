@@ -27,7 +27,9 @@ def main():
         raise ValueError("insufficient cap")
     # Independent test in parent checks the file, not the agent submission.
     answer="wrong" if request["model"]=="fixture-cheap" else "correct"
-    commands=[f"printf '%s' {answer} > answer.txt","echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"]
+    write_command=(f'echo|set /p="{answer}" > answer.txt' if os.name=="nt"
+                   else f"printf '%s' {answer} > answer.txt")
+    commands=[write_command,"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"]
     outputs=[make_output("scripted", [{"command":c}],cost=.05) for c in commands]
     agent=DefaultAgent(DeterministicModel(outputs=outputs,cost_per_call=.05),
                        LocalEnvironment(cwd=str(Path.cwd()),timeout=5),

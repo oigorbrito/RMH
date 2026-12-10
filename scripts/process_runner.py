@@ -44,6 +44,13 @@ class ProcessRunner:
         request={"task":task,"execution":execution,"model":config.model,
                  "harness":config.harness,"previous":previous,"cap":str(cap)}
         env={"PATH":"/usr/bin:/bin","HOME":str(workspace),"LANG":"C.UTF-8"}
+        # Keep the child environment minimal, but Windows shell discovery requires these
+        # two OS-provided variables when SDK fixtures execute local commands.
+        if os.name == "nt":
+            for name in ("COMSPEC", "SystemRoot"):
+                value=os.environ.get(name)
+                if value:
+                    env[name]=value
         proc=subprocess.Popen(self.commands[config],cwd=workspace,env=env,
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE,text=True,start_new_session=True)
