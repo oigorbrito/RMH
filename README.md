@@ -6,6 +6,10 @@ Research project to minimize total cost per correctly resolved programming task,
 
 [Research plan and evidence index](docs/RMH-RESEARCH.md) is the sole current research direction. [Economic elimination gate](docs/ECONOMIC-ELIMINATION-GATE.md) records paired calculations and decision inequalities. Historical evidence is not an implementation mandate.
 
+## Release status
+
+**STATUS: NOT_RELEASED** — research only; no operational user instructions yet.
+
 ## Verification
 
 ```bash
