@@ -22,7 +22,7 @@ None established yet.
 
 ## Data flow
 
-Not yet established.
+Offline evaluation module `scripts/offline_replay.py`: validated task-keyed binary verdicts and rational costs -> fixed and oracle restart totals -> CPA/resolution point frontier. No network or provider calls. Caller must establish source/task/attempt comparability; no live routing.
 
 ## Security-relevant trust boundaries
 

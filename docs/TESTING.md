@@ -17,3 +17,5 @@ The repository tests its verification harness and synthetic economic arithmetic 
 - OSPS Level 3: documentation must explain when/how tests run, and material changes must add or update tests according to documented policy.
 
 The harness does not claim that a repository is at Level 2/3 merely because this file exists.
+
+Offline replay tests (`tests/test_offline_replay.py`) exercise cost accounting, oracle semantics, invalid input, action classification and point dominance. Synthetic fixtures are not empirical results. Version freshness applies to current integration tests, not historical arithmetic fixtures.

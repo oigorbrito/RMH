@@ -42,9 +42,22 @@ Use historical list prices for observed costs, and separately reprice input/cach
 - [VERIFICATION-MEMORY-DISCOVERY](VERIFICATION-MEMORY-DISCOVERY.md)
 - [VERIFIER-ECONOMIC-GATE](VERIFIER-ECONOMIC-GATE.md)
 
-## Next actions
+## Execution plan — active, 2026-12-10
 
-Recover matched repeated trials from any eligible public source; compare retry vs switch with identical budgets; estimate actionable recovery probability, false escalation, overhead and destination quality. Prioritize model-only and same-model recovery evidence, keep harness-only and joint alternatives contingent on gain. Audit upstream interfaces only for economically viable candidates. No benchmark source is mandatory. Report blockers without stopping independent fronts. No implementation winner or production readiness.
+Stop open-ended discovery. Only collect evidence that changes a decision below. Advance independent gates without waiting for a specific dataset. No paid inference, training, operational benchmark or merge without explicit authorization.
+
+| Gate | Work and deliverable | Exit criterion |
+|---|---|---|
+| G0 Evidence | Freeze source revisions, units, task/attempt keys, scoring, costs, missingness; collect actual repeat records and decision signals where available | Reproducible ledger with source hashes and explicit exclusions; unmatched data never used as paired evidence |
+| G1 Offline comparison | Implement a small provider-free replay evaluator; compare fixed, identical retry, timeout, model-only, harness-only and joint restart policies; distinguish oracle from executable policies | Deterministic reports of resolution, total cost, CPA, escalation, Pareto frontier; reject missing cost, duplicate keys, mismatched tasks; uncertainty grouped by task |
+| G2 Shortlist | Select non-dominated candidates within comparable pools, tariff sensitivity, retry advantage, decision overhead and integration burden | Candidate matrix with evidence grade, exact release/interface/version, LOC/dependencies/maintenance and remaining unknowns; no mandatory Pi or provider |
+| G3 Integration | Reuse the smallest existing runner/proxy/decision interfaces that pass G2; inspect Harbor command adapter, Jev and Switchyard as candidates, not commitments | Current stable version manifest; offline contract tests for launch, isolation, cancellation, tool calls, accounting, retry and replacement/retention |
+| G4 Decision policy | Compare deterministic retry/timeout/budget, verifier-gated and available learned policies using only observable signals | Held-out or external measured decision evidence where available; false escalation, failure recall, conditional recovery, policy cost and regret vs simple controls |
+| G5 Operational readiness | Assemble minimal candidate stack, reproducible configuration and mock end-to-end smoke; document cost cap and real-test matrix | CI green and local verification, no secret or paid call; explicit provider/model/endpoint/budget authorization before any real inference |
+
+Required data per historical trial: source/version, benchmark/task/attempt, model snapshot, harness version, effort, provider, binary verdict, cost and scope, token categories when available, runtime/timeout, errors, and decision signals when available. Missing tokens prevent normalized repricing, not historical-price replay; missing costs prevent CPA; missing repetition prevents retry comparison. Keep separate eligibility flags. Never replace unknown with zero.
+
+Initial action: implement G1 offline evaluator using exact arithmetic, independent restart semantics and fail-closed matched task keys; test fixed/retry/switch/joint action classification and synthetic fixtures. This is evaluation tooling, not a deployed router or an approval of any architecture. Add task-cluster uncertainty and empirical importers in subsequent work. G0/G2/G4 can proceed in parallel. Report only substantive results or authorization gates.
 
 Previous plan is preserved in Git history at commit c3601c29c922b305c260550a8bb0a368ee7746c3 (Pi mandatory baseline and old integration sequence are superseded). Dated CI results in evidence records apply only to their exact commits; check PR #1 head for current CI.
 
