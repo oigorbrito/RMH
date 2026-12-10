@@ -25,3 +25,5 @@ Historical Jev probe is separate from canonical unittest discovery. CI `jev-offl
 `tests/test_policy_eval.py` checks observable-signal restart, false escalation, lost successes, exact accounting and economic action selection. Historical Jev contract run 48467528419 passed 51 tests on 54e930b; no current model compatibility or real economic benefit implied.
 
 `tests/test_candidate_runtime.py` runs synthetic five-action orchestration, budget reservation, stop, invalid transitions, overrun and unknown-spend failures. G4 canonical CI 48467839528 passed 26 tests; Jev 48467839689 passed on 531f3fd. New runtime tests must be observed on their exact commit.
+
+Ledger tests cover persistence, duplicate identities, unknown spend and recorded overrun. Jev composition probe runs real upstream rule router with mock agent outcomes under loopback-only CI. Prior canonical run 48468179150 passed 32 tests; new smoke must pass its own CI.

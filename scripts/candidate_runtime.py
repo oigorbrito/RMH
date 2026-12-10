@@ -59,7 +59,7 @@ class Run:
     artifact: str
 
 def run_task(task, run_id, initial, runner, policy, budget, attempt_cap,
-             max_calls=2, decision_cap=F(0)):
+             max_calls=2, decision_cap=F(0), ledger=None):
     """Sequential bounded execution. Each policy returns (Action, actual cost).
     This prototype expects a cap-enforcing runner and policy; the orchestrator
     cannot retroactively enforce third-party spend. No network, no global budget.
@@ -69,6 +69,8 @@ def run_task(task, run_id, initial, runner, policy, budget, attempt_cap,
         raise ValueError("explicit task and run identity required")
     if not isinstance(initial,Config) or type(max_calls) is not int or max_calls<1 or attempt_cap<=0:
         raise ValueError("invalid execution configuration")
+    if ledger is not None:
+        ledger.start(run_id,budget)
     spent=F(0)
     events=[]
     config=initial
@@ -81,7 +83,11 @@ def run_task(task, run_id, initial, runner, policy, budget, attempt_cap,
         if remaining<attempt_cap:
             return Run(tuple(events),spent,"budget",artifact)
         # Reserve whole call cap, not expected cost; no partial-call overspend.
+        if ledger is not None:
+            ledger.reserve(run_id,2*i,"runner",attempt_cap)
         result=runner(task,execution,config,previous,attempt_cap)
+        if isinstance(result,Outcome) and ledger is not None:
+            ledger.settle(run_id,2*i,result.cost)
         if not isinstance(result,Outcome) or result.cost>attempt_cap:
             raise RuntimeError("runner violated cost/outcome contract; stop")
         spent+=result.cost
@@ -91,8 +97,12 @@ def run_task(task, run_id, initial, runner, policy, budget, attempt_cap,
             return Run(tuple(events),spent,"call_limit",artifact)
         if budget-spent<decision_cap:
             return Run(tuple(events),spent,"budget",artifact)
+        if ledger is not None:
+            ledger.reserve(run_id,2*i+1,"decision",decision_cap)
         action,fee=policy(config,result,decision_cap)
         money(fee)
+        if ledger is not None:
+            ledger.settle(run_id,2*i+1,fee)
         if fee>decision_cap or not isinstance(action,Action):
             raise RuntimeError("policy violated cost/action contract; stop")
         spent+=fee

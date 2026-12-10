@@ -4,6 +4,10 @@ on:
     paths:
       - '.github/workflows/jev-offline-contract.yml'
       - 'probes/jev/**'
+      - 'scripts/candidate_runtime.py'
+      - 'scripts/cost_ledger.py'
+      - 'scripts/policy_eval.py'
+      - 'scripts/offline_replay.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,4 +36,4 @@ jobs:
           "$RUNNER_TEMP/jev-env/bin/python" -m pip freeze
       - name: Run upstream and RMH probes with loopback only
         run: |
-          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1/upstream-jev/src" "$4" -m pytest -q upstream-jev/tests/test_decision.py upstream-jev/tests/test_modes.py upstream-jev/tests/test_openai_responses.py probes/jev/test_contract.py' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/jev-env/bin/python"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1:$1/upstream-jev/src" "$4" -m pytest -q upstream-jev/tests/test_decision.py upstream-jev/tests/test_modes.py upstream-jev/tests/test_openai_responses.py probes/jev/test_contract.py probes/jev/test_runtime_smoke.py' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/jev-env/bin/python"
