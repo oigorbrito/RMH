@@ -28,7 +28,7 @@ class MVPValidationTests(unittest.TestCase):
     def test_selects_best_of_multiple_estimated_alternatives(self):
         current=Config("fixture-cheap","mini-swe-agent@2.4.6")
         choices={"retry":current,"model":Config("fixture-strong","mini-swe-agent@2.4.6"),
-                 "harness":Config("fixture-cheap","pi@1.8.0"),"joint":Config("fixture-strong","pi@1.8.0")}
+                 "harness":Config("fixture-cheap","pi@1.9.0"),"joint":Config("fixture-strong","pi@1.9.0")}
         spec={"mode":"economic","value_per_success":"1","decision_fee":"0","estimates":{
             "retry":{"delta_success":"1/10","incremental_cost":"1/10","provenance":{"class":"synthetic","source":"fixture"}},
             "model":{"delta_success":"1/2","incremental_cost":"1/10","provenance":{"class":"synthetic","source":"fixture"}},
@@ -71,8 +71,8 @@ class MVPValidationTests(unittest.TestCase):
         policy(current,outcome,verification,F(0))
 
     def test_reject_unapproved_model_and_unknown_fields(self):
-        settings={"task":"Create answer.txt","initial":{"model":"real","harness":"pi@1.8.0"},
-          "fallback":{"model":"fixture-strong","harness":"pi@1.8.0"},"budget":"1","attempt_cap":"1/4","verification_cap":"1/100"}
+        settings={"task":"Create answer.txt","initial":{"model":"real","harness":"pi@1.9.0"},
+          "fallback":{"model":"fixture-strong","harness":"pi@1.9.0"},"budget":"1","attempt_cap":"1/4","verification_cap":"1/100"}
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError,"offline fixture"):
                 execute(settings,"r",str(Path(tmp)/"workspace"))
@@ -82,8 +82,8 @@ class MVPValidationTests(unittest.TestCase):
                 execute(settings,"r",str(Path(tmp)/"workspace"))
 
     def test_reject_external_provider_config_before_workspace_creation(self):
-        settings={"task":"Create answer.txt","initial":{"model":"fixture-cheap","harness":"pi@1.8.0"},
-          "fallback":{"model":"fixture-strong","harness":"pi@1.8.0"},"budget":"1","attempt_cap":"1/4","verification_cap":"1/100",
+        settings={"task":"Create answer.txt","initial":{"model":"fixture-cheap","harness":"pi@1.9.0"},
+          "fallback":{"model":"fixture-strong","harness":"pi@1.9.0"},"budget":"1","attempt_cap":"1/4","verification_cap":"1/100",
           "provider":"external","endpoint":"https://provider.invalid","credential_env_var":"RMH_TEST_KEY"}
         with tempfile.TemporaryDirectory() as tmp:
             workspace=Path(tmp)/"workspace"

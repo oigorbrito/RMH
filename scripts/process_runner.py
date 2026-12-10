@@ -36,7 +36,7 @@ def terminate_process_tree(proc):
         raise RuntimeError("process tree cleanup did not close pipes") from None
 
 class ProcessRunner:
-    def __init__(self,root,commands,timeout: float=10):
+    def __init__(self,root,commands,timeout: float=10,request_limits=None):
         self.root=Path(root).resolve()
         self.root.mkdir(parents=True,exist_ok=True)
         self.commands=dict(commands)
@@ -47,6 +47,9 @@ class ProcessRunner:
         if not isinstance(timeout,(int,float)) or not 0<timeout<=300:
             raise ValueError("invalid timeout")
         self.timeout=timeout
+        if request_limits is not None and not isinstance(request_limits,dict):
+            raise TypeError("request limits must be an object")
+        self.request_limits=request_limits
 
     def __call__(self,task,execution,config,previous,cap):
         if config not in self.commands:
@@ -66,6 +69,8 @@ class ProcessRunner:
                 raise ValueError("continuation identity mismatch")
         request={"task":task,"execution":execution,"model":config.model,
                  "harness":config.harness,"previous":previous,"cap":str(cap)}
+        if self.request_limits is not None:
+            request["request_limits"]=self.request_limits
         env={"PATH":"/usr/bin:/bin","HOME":str(workspace),"LANG":"C.UTF-8"}
         # Keep the child environment minimal, but Windows shell discovery requires these
         # two OS-provided variables when SDK fixtures execute local commands.

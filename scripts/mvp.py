@@ -19,7 +19,7 @@ from scripts.policy_eval import choose_action
 from scripts.process_runner import ProcessRunner
 
 ROOT=Path(__file__).resolve().parents[1]
-HARNESSES={"mini-swe-agent@2.4.6":"mini","pi@1.8.0":"pi"}
+HARNESSES={"mini-swe-agent@2.4.6":"mini","pi@1.9.0":"pi"}
 MODELS={"fixture-cheap","fixture-strong"}
 
 def config_pair(value, simulator_enabled=False):
@@ -30,6 +30,22 @@ def config_pair(value, simulator_enabled=False):
     if not allowed or value["harness"] not in HARNESSES:
         raise ValueError("only offline fixtures or approved loopback simulator profiles enabled")
     return Config(model,value["harness"])
+
+def parse_request_limits(value):
+    fields={"max_input_tokens_per_call","max_output_tokens_per_call","max_calls_per_attempt",
+            "max_attempts_per_task","max_concurrency","request_reserve_usd","timeout_seconds"}
+    if not isinstance(value,dict) or set(value)!=fields:
+        raise ValueError("explicit request limits required for simulator mode")
+    limits=dict(value)
+    bounds={"max_input_tokens_per_call":(128,65536),"max_output_tokens_per_call":(1,4096),
+            "max_calls_per_attempt":(1,16),"max_attempts_per_task":(1,8),"max_concurrency":(1,1),
+            "timeout_seconds":(1,300)}
+    for key,(minimum,maximum) in bounds.items():
+        if type(limits[key]) is not int or not minimum<=limits[key]<=maximum:
+            raise ValueError(f"invalid {key}")
+    limits["request_reserve_usd"]=str(positive(limits["request_reserve_usd"]))
+    return limits
+
 
 def positive(value):
     if not isinstance(value,str):
@@ -125,7 +141,7 @@ def build_economic_policy(alternatives,specification):
 def execute(settings, run_id, root, node=None):
     """Run fixture adapters or original SDKs against an explicitly loopback-only simulator."""
     required={"task","initial","fallback","budget","attempt_cap","verification_cap"}
-    optional={"alternatives","economic_policy","provider_simulation"}
+    optional={"alternatives","economic_policy","provider_simulation","execution_limits"}
     if not isinstance(settings,dict) or not required<=set(settings) or set(settings)-required-optional:
         raise ValueError("invalid settings")
     task=settings["task"]
@@ -137,11 +153,17 @@ def execute(settings, run_id, root, node=None):
                 or simulation["mode"]!=SIMULATOR_MODE):
             raise ValueError("invalid provider simulation")
         base_url=simulator_url(simulation["base_url"])
+        request_limits=parse_request_limits(settings.get("execution_limits"))
     else:
+        if "execution_limits" in settings:
+            raise ValueError("request limits require simulator mode")
         base_url=None
+        request_limits=None
     initial=config_pair(settings["initial"],simulator_enabled=base_url is not None)
     fallback=config_pair(settings["fallback"],simulator_enabled=base_url is not None)
     budget,attempt_cap,verification_cap=(positive(settings[k]) for k in ("budget","attempt_cap","verification_cap"))
+    if request_limits is not None and F(request_limits["request_reserve_usd"])*request_limits["max_calls_per_attempt"]>attempt_cap:
+        raise ValueError("attempt cap does not cover every configured request reservation")
     alternatives: dict[str,tuple[Config,str|None]]={"fallback":(fallback,None)}
     for entry in settings.get("alternatives",[]):
         key,target,transition=alternative(entry,simulator_enabled=base_url is not None)
@@ -170,7 +192,9 @@ def execute(settings, run_id, root, node=None):
             profile=model_profile(c.model)
             command+= ("--openrouter-simulator",base_url,"--upstream",profile["upstream"])
         cmds[c]=command
-    runner=ProcessRunner(root/"work",cmds,timeout=60)
+    runner=ProcessRunner(root/"work",cmds,
+        timeout=request_limits["timeout_seconds"] if request_limits is not None else 60,
+        request_limits=request_limits)
     ledger=Ledger(root/"ledger.sqlite")
     def verify(task_id, execution, config, outcome, cap):
         if outcome.artifact!="answer.txt":
@@ -189,8 +213,12 @@ def execute(settings, run_id, root, node=None):
     else:
         selected_policy,_,decision_cap=economic
     try:
-        result=run_task(task,run_id,initial,runner,selected_policy,budget,attempt_cap,ledger=ledger,
-                        verifier=verify,verification_cap=verification_cap,decision_cap=decision_cap)
+        result=run_task(task,run_id,initial,runner,selected_policy,budget,attempt_cap,
+                        max_calls=request_limits["max_attempts_per_task"] if request_limits is not None else 2,
+                        ledger=ledger,verifier=verify,verification_cap=verification_cap,
+                        decision_cap=decision_cap,
+                        request_cap=F(request_limits["request_reserve_usd"]) if request_limits is not None else None,
+                        max_request_calls=request_limits["max_calls_per_attempt"] if request_limits is not None else None)
         totals=ledger.totals(run_id)
         return {"run_id":run_id,"reason":result.reason,"spent":str(result.spent),
                 "provider_mode":SIMULATOR_MODE if base_url is not None else "fixtures",

@@ -1,11 +1,11 @@
 {
   "task": "Create answer.txt",
   "initial": {"model": "fixture-cheap", "harness": "mini-swe-agent@2.4.6"},
-  "fallback": {"model": "fixture-strong", "harness": "pi@1.8.0"},
+  "fallback": {"model": "fixture-strong", "harness": "pi@1.9.0"},
   "alternatives": [
     {"id": "retry", "model": "fixture-cheap", "harness": "mini-swe-agent@2.4.6"},
     {"id": "model-only", "model": "fixture-strong", "harness": "mini-swe-agent@2.4.6"},
-    {"id": "harness-only", "model": "fixture-cheap", "harness": "pi@1.8.0"}
+    {"id": "harness-only", "model": "fixture-cheap", "harness": "pi@1.9.0"}
   ],
   "economic_policy": {
     "mode": "economic",

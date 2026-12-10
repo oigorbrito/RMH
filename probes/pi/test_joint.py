@@ -11,7 +11,7 @@ from scripts.candidate_runtime import Action, Config, Verification, run_task
 from scripts.cost_ledger import Ledger
 from scripts.process_runner import ProcessRunner
 
-HARNESSES=("mini-swe-agent@2.4.6","pi@1.8.0")
+HARNESSES=("mini-swe-agent@2.4.6","pi@1.9.0")
 MODELS=("fixture-cheap","fixture-strong")
 
 def fixture_environment(home,project=None):
@@ -57,11 +57,12 @@ def test_actual_harness_restart_matrix(tmp_path,harness,action):
         else:
             assert not (tmp_path/"work/matrix_1").exists()
         assert ledger.totals("matrix")== (F(n,10),F(0),0)
-    finally: ledger.close()
+    finally:
+        ledger.close()
 
 def test_pi_adapter_direct_diagnostics(tmp_path):
     adapter=Path(__file__).with_name("adapter.mjs").resolve()
-    request={"task":"Create answer.txt","execution":"direct:0","model":"fixture-strong","harness":"pi@1.8.0","previous":None,"cap":"1/4"}
+    request={"task":"Create answer.txt","execution":"direct:0","model":"fixture-strong","harness":"pi@1.9.0","previous":None,"cap":"1/4"}
     result=subprocess.run([os.environ["RMH_NODE"],str(adapter)],cwd=tmp_path,
         env=fixture_environment(tmp_path),
         input=json.dumps(request),text=True,capture_output=True,timeout=60,check=False)
@@ -89,7 +90,8 @@ def test_pi_native_session_resume(tmp_path):
         assert sum(m["role"]=="user" for m in msgs)==2
         assert ledger.totals("resume")== (F(1,5),F(0),0)
         assert len(list((tmp_path/"work").iterdir()))==1
-    finally: ledger.close()
+    finally:
+        ledger.close()
 
 @pytest.mark.parametrize("initial_model",[MODELS[0],MODELS[1]])
 def test_verified_conditional_joint_cascade(tmp_path,initial_model):
