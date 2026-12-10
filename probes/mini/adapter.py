@@ -83,7 +83,7 @@ def run_openrouter(request,base_url,upstream):
     from minisweagent.models.openrouter_model import OpenRouterModel
     # mini-SWE-agent's native OpenRouter model has a fixed public URL; redirect only
     # this adapter instance to an explicitly validated numeric loopback simulator.
-    model=OpenRouterModel(model_name=request["model"],
+    model=OpenRouterModel(model_name=profile["canonical_slug"],
         model_kwargs={"provider":provider_routing(upstream)},max_consecutive_format_errors=1)
     model._api_url=endpoint
     agent=DefaultAgent(model,LocalEnvironment(cwd=str(Path.cwd()),timeout=5),

@@ -172,7 +172,7 @@ class OpenRouterSimulatorTests(unittest.TestCase):
     def test_runtime_executes_original_sdk_simulation_for_each_model_and_harness(self):
         for model in PROFILES:
             for harness in (MINI,PI):
-                with self.subTest(model=model,harness=harness),OpenRouterSimulator(actions_for(model,harness)) as sim, tempfile.TemporaryDirectory() as tmp:
+                with self.subTest(model=model,harness=harness),OpenRouterSimulator(actions_for(PROFILES[model]["canonical_slug"],harness)) as sim, tempfile.TemporaryDirectory() as tmp:
                     settings={"task":"Create answer.txt","initial":{"model":model,"harness":harness},
                         "fallback":{"model":model,"harness":harness},"budget":"1/100",
                         "attempt_cap":"1/10000","verification_cap":"1/10000",
@@ -182,6 +182,7 @@ class OpenRouterSimulatorTests(unittest.TestCase):
                     self.assertEqual(result["provider_mode"],"openrouter-simulator")
                     self.assertEqual(result["ledger"]["pending"],0)
                     self.assertEqual(result["attempts"][0]["cost"],"1/500000")
+                    self.assertEqual(result["attempts"][0]["model_snapshot"],PROFILES[model]["canonical_slug"])
                     observed_usage=result["attempts"][0]["usage"]
                     self.assertEqual({key:value for key,value in observed_usage.items() if key!="reported_cost_usd"},{
                         "input_tokens":216,"output_tokens":28,"cache_read_tokens":20,
@@ -192,7 +193,7 @@ class OpenRouterSimulatorTests(unittest.TestCase):
                         self.assertEqual(request["path"],"/api/v1/chat/completions")
                         self.assertEqual(request["authorization"],DUMMY_AUTH)
                         body=request["body"]
-                        self.assertEqual(body["model"],model)
+                        self.assertEqual(body["model"],PROFILES[model]["canonical_slug"])
                         self.assertEqual(body["provider"],provider_routing(PROFILES[model]["upstream"]))
                         self.assertNotIn("plugins",body)
                         self.assertNotIn("models",body)
@@ -237,7 +238,7 @@ class OpenRouterSimulatorTests(unittest.TestCase):
     @unittest.skipUnless(NODE and Path(NODE).is_absolute(),"absolute Node executable required")
     def test_streamed_provider_rate_limit_is_not_retried(self):
         model=next(iter(PROFILES))
-        with OpenRouterSimulator([sse_error_response(model)]) as sim,tempfile.TemporaryDirectory() as tmp:
+        with OpenRouterSimulator([sse_error_response(PROFILES[model]["canonical_slug"])]) as sim,tempfile.TemporaryDirectory() as tmp:
             settings={"task":"Create answer.txt","initial":{"model":model,"harness":PI},
                 "fallback":{"model":model,"harness":PI},"budget":"1/100",
                 "attempt_cap":"1/10000","verification_cap":"1/10000",
@@ -256,16 +257,17 @@ class OpenRouterSimulatorTests(unittest.TestCase):
     @unittest.skipUnless(NODE and Path(NODE).is_absolute(),"absolute Node executable required")
     def test_missing_billing_and_incomplete_response_never_verify(self):
         model=next(iter(PROFILES))
+        request_model=PROFILES[model]["canonical_slug"]
         for harness in (MINI,PI):
             for case in ("missing_cost","incomplete"):
-                response=(chat_response(model,("bash",{"command":"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"}),include_usage=False)
+                response=(chat_response(request_model,("bash",{"command":"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"}),include_usage=False)
                     if harness==MINI and case=="missing_cost" else None)
                 if harness==PI and case=="missing_cost":
-                    response=sse_response(model,("write",{"path":"answer.txt","content":"correct"}),include_usage=False)
+                    response=sse_response(request_model,("write",{"path":"answer.txt","content":"correct"}),include_usage=False)
                 if harness==MINI and case=="incomplete":
-                    response=chat_response(model,text="truncated",incomplete=True)
+                    response=chat_response(request_model,text="truncated",incomplete=True)
                 if harness==PI and case=="incomplete":
-                    response=sse_response(model,text="truncated",include_usage=False,incomplete=True)
+                    response=sse_response(request_model,text="truncated",include_usage=False,incomplete=True)
                 with self.subTest(harness=harness,case=case),OpenRouterSimulator([response]) as sim,tempfile.TemporaryDirectory() as tmp:
                     settings={"task":"Create answer.txt","initial":{"model":model,"harness":harness},
                         "fallback":{"model":model,"harness":harness},"budget":"1/100",
@@ -284,7 +286,7 @@ class OpenRouterSimulatorTests(unittest.TestCase):
     def test_process_timeout_kills_simulated_agent_and_leaves_spend_unknown(self):
         model=next(iter(PROFILES))
         for harness in (MINI,PI):
-            with self.subTest(harness=harness),OpenRouterSimulator(actions_for(model,harness),delay_seconds=8) as sim,tempfile.TemporaryDirectory() as tmp:
+            with self.subTest(harness=harness),OpenRouterSimulator(actions_for(PROFILES[model]["canonical_slug"],harness),delay_seconds=8) as sim,tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp)
                 command=((sys.executable,str(ROOT/"probes/mini/adapter.py")) if harness==MINI else
                          (NODE,str(ROOT/"probes/pi/adapter.mjs")))+("--openrouter-simulator",sim.base_url,"--upstream",PROFILES[model]["upstream"])

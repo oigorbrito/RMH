@@ -79,7 +79,7 @@ async function runOpenRouter(){
  if(!base)throw new Error("Pi 1.8 SDK OpenRouter catalog model unavailable");
  await runtime.setRuntimeApiKey("openrouter","rmh-local-simulator-no-secret");
  await runtime.refresh({allowNetwork:false});
- const routed={...base,baseUrl:endpoint.toString().replace(/\/$/,""),compat:{...base.compat,openRouterRouting:{order:[profile.upstream],only:[profile.upstream],allow_fallbacks:false,require_parameters:true,data_collection:"deny"}}};
+ const routed={...base,id:profile.canonical_slug,baseUrl:endpoint.toString().replace(/\/$/,""),compat:{...base.compat,openRouterRouting:{order:[profile.upstream],only:[profile.upstream],allow_fallbacks:false,require_parameters:true,data_collection:"deny"}}};
  let providerFailed=false;
  const requireReportedCost=message=>{
   if(message?.usage?.cost?.totalFromProvider!==true){providerFailed=true;throw new Error("provider-reported usage missing; spend unknown");}

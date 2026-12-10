@@ -200,8 +200,9 @@ def execute(settings, run_id, root, node=None):
                               "incremental_cost":str(row[1]),"provenance":row[2]}
                              for key,row in sorted(economic[1].items())] if economic is not None else [],
                 "verified":result.events[-1].verification.passed if result.events and result.events[-1].verification is not None else None,
-                "attempts":[{"execution":e.execution,"action":e.kind,"model":e.config.model,"harness":e.config.harness,
-                             "cost":str(e.outcome.cost),"usage":e.outcome.usage,
+                "attempts":[{"execution":e.execution,"action":e.kind,"model":e.config.model,
+                             "model_snapshot":model_profile(e.config.model)["canonical_slug"] if base_url is not None else None,
+                             "harness":e.config.harness,"cost":str(e.outcome.cost),"usage":e.outcome.usage,
                              "verified":e.verification.passed if e.verification else None}
                             for e in result.events],
                 "ledger":{"settled":str(totals[0]),"unsettled":str(totals[1]),"pending":totals[2]}}
