@@ -1,5 +1,6 @@
 """mini-SWE-agent 2.4.6 adapter: fixtures or OpenRouter simulation to numeric loopback only."""
 import argparse
+import importlib
 import json
 import os
 import sys
@@ -21,12 +22,23 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 
 
+def _mini(module: str, name: str | None = None) -> Any:
+    """Lazily load the lock-pinned mini-SWE-agent (requirements/mini.lock).
+
+    Loaded at call time so checkers on the global interpreter do not need the package.
+    """
+    loaded=importlib.import_module(module)
+    return getattr(loaded,name) if name else loaded
+
+
 def load_minisweagent():
-    from minisweagent import __version__
-    from minisweagent.agents.default import DefaultAgent
-    from minisweagent.environments.local import LocalEnvironment
-    from minisweagent.models.test_models import DeterministicModel, make_output
-    return __version__,DefaultAgent,LocalEnvironment,DeterministicModel,make_output
+    version=_mini("minisweagent").__version__
+    DefaultAgent=_mini("minisweagent.agents.default","DefaultAgent")
+    LocalEnvironment=_mini("minisweagent.environments.local","LocalEnvironment")
+    test_models="minisweagent.models.test_models"
+    DeterministicModel=_mini(test_models,"DeterministicModel")
+    make_output=_mini(test_models,"make_output")
+    return version,DefaultAgent,LocalEnvironment,DeterministicModel,make_output
 
 
 def parse_args():
@@ -104,8 +116,8 @@ def run_openrouter(request,base_url,upstream):
     from scripts.openrouter_config import model_profile, provider_routing, simulator_url
     from scripts.request_limits import RequestBudget, RequestLimitError
     _,DefaultAgent,LocalEnvironment,_,_=load_minisweagent()
-    from minisweagent.models.openrouter_model import OpenRouterModel
-    from minisweagent.models.utils.actions_toolcall import BASH_TOOL
+    OpenRouterModel=_mini("minisweagent.models.openrouter_model","OpenRouterModel")
+    BASH_TOOL=_mini("minisweagent.models.utils.actions_toolcall","BASH_TOOL")
     profile=model_profile(request["model"])
     if upstream!=profile["upstream"]:
         raise ValueError("simulator upstream does not match approved profile")
@@ -153,7 +165,10 @@ def main():
     if load_minisweagent()[0]!="2.4.6":
         raise RuntimeError("unexpected upstream version")
     args=parse_args()
-    request=json.load(sys.stdin)
+    try:
+        request=json.load(sys.stdin)
+    except json.JSONDecodeError as error:
+        raise ValueError("invalid request JSON; spend unknown") from error
     if request["harness"]!="mini-swe-agent@2.4.6" or request["previous"] is not None:
         raise ValueError("clean restart only")
     if args.openrouter_simulator:

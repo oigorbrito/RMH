@@ -26,6 +26,8 @@ User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1
 
 The offline close, public verifier controls and current simulator-only OpenRouter/Harbor evidence are recorded in [OFFLINE-ECONOMIC-VALIDATION.md](OFFLINE-ECONOMIC-VALIDATION.md) and [OPENROUTER-SIMULATOR-VALIDATION.md](OPENROUTER-SIMULATOR-VALIDATION.md). The two model profiles are dated public candidates for simulation only, not approved live selections or an economic winner. `examples/operational-preflight.template.json` is a human checklist only; it is not loaded by the MVP and does not enable execution.
 
+Control-by-control status with the test evidence for each item is in [OPERATIONAL-CONTROLS.md](OPERATIONAL-CONTROLS.md). Harbor re-execution with exact pins and provider-side cap remain GAP; the items below stay open.
+
 Unclosed preflight items:
 
 - No real provider/endpoint, credential, live model snapshot or tariff is approved. Public OpenRouter catalog and Artificial Analysis snapshots are recorded for simulator tests only.
