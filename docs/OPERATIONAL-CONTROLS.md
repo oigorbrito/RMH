@@ -18,6 +18,19 @@ All checks ran offline with the locked Mini/Pi dependencies, loopback only, dumm
 | 10 | Provider-enforced total cap | **GAP** | Documented as absent in `docs/OPERATIONAL-GATE.md`. The local ledger is explicitly not a provider cap. | Human action: provider or key limit must be configured and inspected. |
 | 11 | Unauthorized operational manifest | PASS (local) | `scripts/operational_preflight.py` classifies `examples/operational-preflight.template.json` as `NOT_AUTHORIZED` and exits 2 (`tests/test_operational_preflight.py`). The MVP rejects manifest fields passed as settings (`ManifestNotLoadedTests`). A complete placeholder manifest yields `COMPLETE_NOT_EXECUTED`, which still does not execute. | Human authorization record, approver, and real values are not provided. Execution path for a real provider does not exist in this repository. |
 
+## Hosted CI evidence (HEAD `b6dcb55`, branch `research/offline-economic-gate`, PR #1 draft)
+
+| Workflow | Run | Result | What actually executed (from the job log) |
+|---|---|---|---|
+| repository-harness (push) | 48658825833 | success | `Ran 103 tests`, `OK (skipped=1)`; the skip is the Windows-only `taskkill` test. Includes canary, reconciliation and manifest tests. |
+| repository-harness (pull_request) | 48658825833 | success | Same job, PR event. |
+| pi18-multi-harness-offline / probe (Ubuntu, `unshare --net`) | 48658835382 | success | Pi 1.9 MCP regressions passed (OAuth callback and the `/proc` stdio branch); Codemode regressions passed; native Jev policy PASS; `16 passed` joint probe; MVP JSON assertion step. |
+| pi18-multi-harness-offline / windows-mvp | 48658835382 | success | `Ran 103 tests`, `OK`; MVP smoke `verified`, spent `1/5`, `pi@1.9.0`. |
+| mini-upstream-offline | 48658835204 | success | `1 passed` (real mini-SWE-agent loop, offline). |
+| jev-offline-contract | 48658834996 | success | `52 passed` (upstream Jev and RMH probes, loopback only). |
+
+What this does not establish: the stdio regression was not shown to fail on pristine 1.8.0 under Linux (only the OAuth part was run against pristine 1.8.0, and it fails there). On Windows the `/proc` check passes vacuously, so the stdio fix is supported only by the Linux CI run. Docs-only follow-up commits do not match the path filters of the pi18, mini and jev workflows, so those workflows show no run for them; their code evidence is the run list above.
+
 ## Limitations that remain outside this repository
 
 - Real provider, endpoint, credential, live model snapshot and tariff are not approved or inspected.

@@ -30,6 +30,9 @@ The two regression scripts are kept as tests of upstream behaviour, not as patch
 - After migration and corrections: unittest 70 OK; joint 16 passed; `test-mcp-backports.mjs`, `test-codemode-backport.mjs`, `test_native_router.mjs` pass; `scripts.mvp` on `examples/offline-cascade.json` yields `verified=true`, spent `1/5`, two attempts (`mini-swe-agent@2.4.6`, `pi@1.9.0`), pending 0; `npm ci` from the lock succeeds with 1.9.0.
 - Harness: `LOCAL_GAPS=1` (OSPS-LE-03.01 license, pre-existing, unrelated).
 
+### Hosted CI on HEAD b6dcb55
+pi18-multi-harness-offline 48658835382 (probe and windows-mvp), repository-harness 48658825833, mini-upstream-offline 48658835204, jev-offline-contract 48658834996: all success. Details and the stdio caveat are in [OPERATIONAL-CONTROLS.md](OPERATIONAL-CONTROLS.md).
+
 ### Not verified here
 - Hosted GitHub Actions (`pi18-multi-harness-offline`, `verify`) not run; no push performed. Linux-only checks (`unshare --net`, `/proc` stdio test) only in CI.
 - Lint/type tools flag `probes/mini/adapter.py` imports as unresolved because they use the global Python, which lacks `minisweagent`. The import lines are unchanged from HEAD and the locked venv resolves them. No checker config was added.

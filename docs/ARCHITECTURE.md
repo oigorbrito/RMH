@@ -53,7 +53,7 @@ Mini-SWE-agent 2.4.6 adapter (`probes/mini/adapter.py`) supports fixture mode an
 
 Pi 1.9.0 adapter (`probes/pi/adapter.mjs`) supports fixture mode and the same loopback-only simulator contract using Pi's built-in OpenRouter model/runtime, in addition to its faux-provider fixture. It sends explicit single-upstream/no-fallback routing and checks provider-reported usage in simulation. These paths establish SDK request compatibility against a local server only; no live routing or economic result is claimed. Joint restart probes remain fixture-only.
 
-Pi 1.8 joint integration verified on 28cd9fd. Selective MCP dependency patches applied at CI install time; no new MCP subsystem or change to router. See PI-BASELINE.md; MCP not enabled by agent fixture.
+Pi 1.9.0 is the integration baseline (migrated from 1.8.0). The 1.8 CI-time MCP patches and Codemode replacement are superseded by upstream 1.9.0 and were removed; no MCP subsystem or router change. See PI-BASELINE.md; MCP not enabled by agent fixture.
 
 ### Codemode selective replacement
 MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 48488621548 all green. Adopt published 1.9 Codemode library and matched Codemode/Tool Search host modules in place of 1.8 counterparts; patch outputSchema and inlineBudget only in 1.8 core. No independent discovery implementation or router. Probe enables upstream SDK extension and invokes api() then a real nested fixture tool with scripted model. Pending CI. MCP host extension compatibility, bundled CLI, published-package integrity lock and live token/cost effect are not established; MCP remains disabled in fixture. Mixed package versions intentional, not a supported upstream release.
