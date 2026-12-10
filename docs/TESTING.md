@@ -29,3 +29,5 @@ Historical Jev probe is separate from canonical unittest discovery. CI `jev-offl
 Ledger tests cover persistence, duplicate identities, unknown spend and recorded overrun. Jev composition probe runs real upstream rule router with mock agent outcomes under loopback-only CI. Prior canonical run 48468179150 passed 32 tests; new smoke must pass its own CI.
 
 `tests/test_process_runner.py` validates local child-process protocol, restart workspace, continuation, timeout and ledger integration; no model or agent binary used. Prior 7a5864c CI 36 canonical and 52 Jev tests passed. Verify new CI separately.
+
+`mini-upstream-offline` workflow installs exact published mini-SWE-agent 2.4.6, logs dependencies and executes the actual agent loop using deterministic model responses inside a network namespace. Checks independent file result, trajectory and ledger. Verify workflow before claiming executed.

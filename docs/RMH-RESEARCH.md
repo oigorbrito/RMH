@@ -78,3 +78,6 @@ CI 48468179150 (32 tests) and Jev 48468179206 green on 1ba81a9. Added SQLite per
 
 ### G5 external process boundary
 Prior CI 48468391526 (36 tests) and 48468391524 (52 tests) green at 7a5864c. Added POSIX external-process protocol adapter and tests for clean restart, continuation, timeout, invalid output and durable accounting. This is mock executable plumbing, not a coding-agent integration or sandbox. Real-test authorization checklist and matrix: [OPERATIONAL-GATE.md](OPERATIONAL-GATE.md). No operational readiness claim.
+
+### Current release integration probe
+Prior 41cf212 CI 48468805581 and 48468805733 green. Published latest GitHub releases on 2026-12-10: Pi 1.9.0, mini-SWE-agent 2.4.6, Codex 0.175.0; see data/current-candidate-versions.json. Added actual upstream mini-SWE-agent SDK loop with its deterministic model, LocalEnvironment, trajectory, independent fixture grader and RMH external process/ledger composition. No paid inference, no model quality claim, no second actual harness yet. CI must establish execution; no hard provider cap or production sandbox claim.

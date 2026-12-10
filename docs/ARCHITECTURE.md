@@ -48,3 +48,5 @@ Candidate orchestration `scripts/candidate_runtime.py` injects a runner and poli
 Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls before invocation and settles known actual spend. Unsettled calls prohibit further reservation; no automatic reconciliation. The historical Jev composition probe connects actual upstream rule routing to mock agent restart; no provider or external coding-agent adapter yet.
 
 External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. Requires external sandbox; not a production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
+
+Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls the upstream agent loop with its own deterministic test model and local environment, via ProcessRunner. Only fixture models and fixed commands accepted; no real provider adapter or multi-harness execution claim.
