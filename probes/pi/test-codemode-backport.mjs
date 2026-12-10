@@ -33,6 +33,10 @@ try{
  assert.ok(output.includes("fixture_echo"),output);
  assert.ok(output.includes("RMH_CODEMODE_OK"),output);
  assert.equal(faux.state.callCount,2);
- assert.ok(session.systemPrompt.includes("fixture"));
+ const sections=session.messages.filter(m=>m.role==="system"&&m.sections&&Object.hasOwn(m.sections,"codemode"));
+ assert.ok(sections.length>0,"Codemode prompt section missing from transcript");
+ assert.match(sections.at(-1).sections.codemode,/fixture: Fixture tools/);
+ assert.match(sections.at(-1).sections.codemode,/api\(/);
+ assert.ok(!sections.at(-1).sections.codemode.includes("Echo a fixture value."),"zero-budget prompt must not inline the fixture declaration");
  console.log("Pi 1.9 shared discovery and nested tool execution passed on 1.8 SDK");
 }finally{session.dispose();rmSync(cwd,{recursive:true,force:true});}
