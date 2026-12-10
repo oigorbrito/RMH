@@ -17,3 +17,5 @@ Choose one provider with two current model IDs and two current harness releases 
 - No paid tests, new training or merge until authorization.
 
 Historical candidate interfaces: FrontierHarness v1.1 adapters/command_agent.py blob 363ca4be3564eb3fe707461dacf4fea8d9ee7c97 uses Harbor BaseInstalledAgent, version pin, scripts, isolated environment, no migration. Reuse Harbor for benchmark environments where appropriate; do not replace it with ProcessRunner. Pi 1.9.0 published release now confirmed; mini-SWE-agent 2.4.6 and Codex 0.175.0 likewise. See ../data/current-candidate-versions.json. Current mini SDK offline probe added, pending CI. All operational preflight requirements remain. No winner selected.
+
+User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1.9 backports tracked in PI-BASELINE.md. Native/external routing decision deferred. Current mini probe green (48469105228); Pi joint probe pending.

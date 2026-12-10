@@ -50,3 +50,5 @@ Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls bef
 External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. Requires external sandbox; not a production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
 
 Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls the upstream agent loop with its own deterministic test model and local environment, via ProcessRunner. Only fixture models and fixed commands accepted; no real provider adapter or multi-harness execution claim.
+
+Pi 1.8.0 SDK offline adapter is a second candidate agent; its built-in faux provider supplies scripted responses, real write tool executes in per-attempt workspace. Native routing policy not selected. Joint restart probe connects two upstream agents with no shared state.

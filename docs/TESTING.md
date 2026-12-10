@@ -31,3 +31,5 @@ Ledger tests cover persistence, duplicate identities, unknown spend and recorded
 `tests/test_process_runner.py` validates local child-process protocol, restart workspace, continuation, timeout and ledger integration; no model or agent binary used. Prior 7a5864c CI 36 canonical and 52 Jev tests passed. Verify new CI separately.
 
 `mini-upstream-offline` workflow installs exact published mini-SWE-agent 2.4.6, logs dependencies and executes the actual agent loop using deterministic model responses inside a network namespace. Checks independent file result, trajectory and ledger. Verify workflow before claiming executed.
+
+`pi18-multi-harness-offline` installs exact Pi 1.8.0 and mini 2.4.6 and tests joint restart with actual tool execution under loopback-only namespace. Verify CI before claiming execution.

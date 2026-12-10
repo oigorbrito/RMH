@@ -8,7 +8,9 @@
       "historical": "1.4.0",
       "release": "https://github.com/earendil-works/pi/releases/tag/v1.9.0",
       "manifest_blob": "cb3276fdf47093d0e46c7487040d5820cef7a7ae",
-      "status": "release verified; no binary probe"
+      "status": "release verified; no binary probe",
+      "integration_baseline": "1.8.0",
+      "baseline_manifest_blob": "78fda0b03a2ae3a51fdaa6b9d861989aff52f2af"
     },
     {
       "name": "mini-SWE-agent",
