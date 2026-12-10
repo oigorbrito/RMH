@@ -85,7 +85,7 @@ Prior CI 48468391526 (36 tests) and 48468391524 (52 tests) green at 7a5864c. Add
 Prior 41cf212 CI 48468805581 and 48468805733 green. Published latest GitHub releases on 2026-12-10: Pi 1.9.0, mini-SWE-agent 2.4.6, Codex 0.175.0; see data/current-candidate-versions.json. Added actual upstream mini-SWE-agent SDK loop with its deterministic model, LocalEnvironment, trajectory, independent fixture grader and RMH external process/ledger composition. No paid inference, no model quality claim, no second actual harness yet. CI must establish execution; no hard provider cap or production sandbox claim.
 
 ### User-directed Pi 1.8 baseline
-Pi 1.8.0 is the integration baseline, 1.9.0 remains current release reference. See [PI-BASELINE.md](PI-BASELINE.md) for selective backport dispositions; native vs external routing deferred. Previous c9ae4aa CI 48469104938, 48469105228, 48469104923 green. Added actual Pi SDK faux-provider tool execution and joint clean restart from mini-SWE to Pi; pending CI. No source backport yet, no paid inference or merge.
+Pi 1.9.0 is the integration baseline (migrated from 1.8.0 after contract audit; the 1.8.0 backports are superseded by upstream). See [PI-BASELINE.md](PI-BASELINE.md); native vs external routing deferred. Previous c9ae4aa CI 48469104938, 48469105228, 48469104923 green. Added actual Pi SDK faux-provider tool execution and joint clean restart from mini-SWE to Pi; pending CI. No source backport yet, no paid inference or merge.
 
 
 ### First selective source backports

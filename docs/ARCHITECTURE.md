@@ -51,7 +51,7 @@ External-process boundary `scripts/process_runner.py` invokes trusted registered
 
 Mini-SWE-agent 2.4.6 adapter (`probes/mini/adapter.py`) supports fixture mode and a loopback-only OpenRouter simulator mode using the upstream `OpenRouterModel`; it does not accept a real URL or credential. The local agent environment is not a sandbox.
 
-Pi 1.8.0 adapter (`probes/pi/adapter.mjs`) supports fixture mode and the same loopback-only simulator contract using Pi's built-in OpenRouter model/runtime, in addition to its faux-provider fixture. It sends explicit single-upstream/no-fallback routing and checks provider-reported usage in simulation. These paths establish SDK request compatibility against a local server only; no live routing or economic result is claimed. Joint restart probes remain fixture-only.
+Pi 1.9.0 adapter (`probes/pi/adapter.mjs`) supports fixture mode and the same loopback-only simulator contract using Pi's built-in OpenRouter model/runtime, in addition to its faux-provider fixture. It sends explicit single-upstream/no-fallback routing and checks provider-reported usage in simulation. These paths establish SDK request compatibility against a local server only; no live routing or economic result is claimed. Joint restart probes remain fixture-only.
 
 Pi 1.8 joint integration verified on 28cd9fd. Selective MCP dependency patches applied at CI install time; no new MCP subsystem or change to router. See PI-BASELINE.md; MCP not enabled by agent fixture.
 

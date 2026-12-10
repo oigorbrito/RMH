@@ -2,7 +2,7 @@
 
 A single entry point accepts a configuration, runs the original mini-SWE and Pi fixture adapters, independently checks each completed answer and decides whether to stop or restart once. It prints JSON with attempt identities, model/harness, verification, observed fixture costs and ledger totals. `examples/offline-cascade.json` configures fixed, retry, model-only, harness-only and joint alternatives and uses `choose_action` / `expected_incremental_value` with explicitly synthetic, fixture-only estimates. The policy sees only the completed attempt and its independent verification; it does not read the benchmark's hidden final label. Missing estimates conservatively mean stop. An already-correct first attempt stops.
 
-After installing the exact locked SDK dependencies and Pi backports as in .github/workflows/pi18-multi-harness-offline.yml:
+After installing the exact locked SDK dependencies (Pi 1.9.0, no source patches) as in .github/workflows/pi18-multi-harness-offline.yml:
 
 ```bash
 PYTHONPATH="$PWD" python -m scripts.mvp --config examples/offline-cascade.json --run-id demo1 --work-dir /tmp/rmh-demo --node "$(command -v node)"

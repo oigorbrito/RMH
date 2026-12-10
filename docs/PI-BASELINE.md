@@ -1,5 +1,44 @@
 # Pi baseline and selective backport decision
 
+## Current baseline: Pi 1.9.0 (migrated from 1.8.0)
+
+Migration performed after auditing the published 1.9.0 packages against the 1.8.0 baseline. Only the probe in `probes/pi` changed; the globally installed Pi was not touched.
+
+### Evidence
+- npm `dist-tags.latest` = `1.9.0`; highest published `1.9.x` = `1.9.0`.
+- `npm pack` tarball SHA-256 (1.9.0): coding-agent `1e73d83e8bf69887893a3beafc0e5facf2f254772f971cd34ea8767b192f6bdd`, codemode `1dae315fb38f97209772bf3dd2ea0c9a0e6c251291530a98b36160655ba7d7f6`, mcp `63d5fc287c34fc2137ef0ae2e6c718dec08d281c9536718fdb88e322c6d4c066`, ai `dc9c4beb852d9b97cc99a53c9950d6f7d353e30cb2bc55de8690180af66b0b5c`.
+- `probes/pi/package.json` pins exactly `pi-coding-agent`, `pi-ai`, `pi-mcp` at 1.9.0. `package-lock.json` changes only 8 `@earendil-works/*` entries (1.8.0 -> 1.9.0); no package added or removed. `protobufjs` postinstall was already present in 1.8.
+- Contract audit (1.8.0 vs 1.9.0 dist): the SDK symbols used by `adapter.mjs` (`createAgentSession`, `ModelRuntime`, `SessionManager.create/open/inMemory`, `registerNativeProvider`, `refresh`, `getModel`, `getSessionFile`, `dispose`) are present. `sdk.ts`, `virtual-models.ts`, `session-manager.ts` and the `jev-router.ts` example are unchanged, so the offline native Jev policy test is unchanged. Changes that matter: `ProviderModelConfig` now exports `rank`/`label`; `getAllTools()` reports `outputSchema`; Codemode `api()`; `codemode.inlineBudget` default 0.
+
+### Backport dispositions (1.9 upstream now equivalent)
+- MCP OAuth callback non-URL request -> 400: present upstream. Removed `apply-mcp-backports.mjs`. Check: pristine 1.8.0 fails `test-mcp-backports.mjs` (`ERR_INVALID_URL`); 1.9.0 passes unpatched.
+- MCP stdio cleanup of wrapper/helper after spontaneous exit: present upstream (`killProcessTree` on unexpected close). The regression check uses `/proc` and only verifies the helper's death on Linux; on Windows it passes vacuously (ENOENT branch). Authoritative verification is the Ubuntu CI job.
+- Codemode library, matched host modules, MCP input-schema validator, `outputSchema` and `inlineBudget: 0`: present upstream. Removed `apply-codemode-backport.mjs` and `backports.sha256`. Check: pristine 1.8.0 fails `test-codemode-backport.mjs` (`isMcpInputSchemaDeclarable` missing); 1.9.0 passes unpatched.
+- `ProviderModelConfig` typing: fixed upstream; no local copy existed.
+- Native Jev routing: unchanged; still not activated by RMH.
+
+The two regression scripts are kept as tests of upstream behaviour, not as patches.
+
+### Defects corrected during migration (in uncommitted work already in the tree)
+- `probes/pi/adapter.mjs`: `Number(req.cap)` returns NaN for fraction strings such as `1/1000`, so every Pi simulator run was rejected. Now `rationalNumber(req.cap)`.
+- `probes/mini/adapter.py`: environment scrub compared mixed-case `SystemRoot` against upper-case Windows keys, deleting `SYSTEMROOT`; Winsock then failed with `WinError 10106`. Comparison is now case-insensitive.
+- `tests/test_openrouter_simulator.py`: the timeout test ran without `request_limits` and with an attempt cap below the reservation (`1/10000` x 4 calls); the Pi `tool_calls` expectation `[1,1]` contradicted its scripted text-only second turn (`[1,0]`).
+
+### Results (local, Windows, locked venv `requirements/mini-windows.lock`, Node 26.10.0)
+- HEAD (`git archive`, baseline before this work): unittest 70 OK; `probes/pi/test_joint.py` 16 passed.
+- Working tree before corrections: 17 simulator failures/errors; joint 16 passed.
+- After migration and corrections: unittest 70 OK; joint 16 passed; `test-mcp-backports.mjs`, `test-codemode-backport.mjs`, `test_native_router.mjs` pass; `scripts.mvp` on `examples/offline-cascade.json` yields `verified=true`, spent `1/5`, two attempts (`mini-swe-agent@2.4.6`, `pi@1.9.0`), pending 0; `npm ci` from the lock succeeds with 1.9.0.
+- Harness: `LOCAL_GAPS=1` (OSPS-LE-03.01 license, pre-existing, unrelated).
+
+### Not verified here
+- Hosted GitHub Actions (`pi18-multi-harness-offline`, `verify`) not run; no push performed. Linux-only checks (`unshare --net`, `/proc` stdio test) only in CI.
+- Lint/type tools flag `probes/mini/adapter.py` imports as unresolved because they use the global Python, which lacks `minisweagent`. The import lines are unchanged from HEAD and the locked venv resolves them. No checker config was added.
+- No live inference, paid call, merge or fork. `npm audit` not run.
+
+---
+
+## Historical record: Pi 1.8.0 baseline (superseded)
+
 User directive 2026-12-10: integrate Pi 1.8, selectively adopt compatible 1.9 changes only where they do not duplicate RMH. Native versus external routing remains undecided.
 
 ## Evidence

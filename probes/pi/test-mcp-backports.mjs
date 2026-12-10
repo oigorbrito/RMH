@@ -38,4 +38,4 @@ try{
  if(pid)try{process.kill(pid,"SIGKILL");}catch{}
  rmSync(dir,{recursive:true,force:true});
 }
-console.log("MCP 1.9 backport regressions passed");
+console.log("MCP 1.9 regressions passed");

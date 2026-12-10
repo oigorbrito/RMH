@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 process.env.PI_OFFLINE="1";
@@ -38,5 +38,5 @@ try{
  assert.match(sections.at(-1).sections.codemode,/fixture: Fixture tools/);
  assert.match(sections.at(-1).sections.codemode,/api\(/);
  assert.ok(!sections.at(-1).sections.codemode.includes("Echo a fixture value."),"zero-budget prompt must not inline the fixture declaration");
- console.log("Pi 1.9 shared discovery and nested tool execution passed on 1.8 SDK");
+ console.log("Pi 1.9 shared discovery and nested tool execution passed on Pi 1.9 SDK");
 }finally{session.dispose();rmSync(cwd,{recursive:true,force:true});}
