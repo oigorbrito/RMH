@@ -1,0 +1,62 @@
+"""External-process protocol for offline contract validation only.
+Trusted local executable, no shell, no inherited environment, fresh workspace.
+Not an OS sandbox: run inside an externally isolated environment.
+No paid-provider adapter or cap enforcement is implied.
+"""
+import json
+import os
+import re
+import signal
+import subprocess
+from pathlib import Path
+from fractions import Fraction as F
+from scripts.candidate_runtime import Config,Outcome
+
+class ProcessRunner:
+    def __init__(self,root,commands,timeout=10):
+        self.root=Path(root).resolve()
+        self.root.mkdir(parents=True,exist_ok=True)
+        self.commands=dict(commands)
+        if not self.commands or any(not isinstance(k,Config) or not isinstance(v,tuple)
+            or not v or any(not isinstance(a,str) or not a for a in v)
+            or not Path(v[0]).is_absolute() for k,v in self.commands.items()):
+            raise ValueError("trusted absolute executable and exact config required")
+        if not isinstance(timeout,(int,float)) or not 0<timeout<=300:
+            raise ValueError("invalid timeout")
+        self.timeout=timeout
+
+    def __call__(self,task,execution,config,previous,cap):
+        if config not in self.commands:
+            raise ValueError("unregistered configuration")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+:[0-9]+",execution):
+            raise ValueError("invalid execution identity")
+        workspace=self.root/execution.replace(":","_")
+        if previous is None:
+            workspace.mkdir(mode=0o700,exist_ok=False)
+        else:
+            if not workspace.is_dir() or not (workspace/"state.json").is_file():
+                raise ValueError("missing continuation state")
+        request={"task":task,"execution":execution,"model":config.model,
+                 "harness":config.harness,"previous":previous,"cap":str(cap)}
+        env={"PATH":"/usr/bin:/bin","HOME":str(workspace),"LANG":"C.UTF-8"}
+        proc=subprocess.Popen(self.commands[config],cwd=workspace,env=env,
+                              stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE,text=True,start_new_session=True)
+        try:
+            output,err=proc.communicate(json.dumps(request),timeout=self.timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid,signal.SIGKILL)
+            proc.communicate()
+            raise TimeoutError("external process timed out; spend unknown") from None
+        if proc.returncode:
+            raise RuntimeError("external process failed; spend unknown")
+        try:
+            reply=json.loads(output)
+            if set(reply)!={"artifact","cost","status"} or not isinstance(reply["cost"],str):
+                raise ValueError("invalid response")
+            result=Outcome(reply["artifact"],F(reply["cost"]),reply["status"])
+        except (ValueError,TypeError,KeyError,ZeroDivisionError) as e:
+            raise RuntimeError("invalid external outcome; spend unknown") from e
+        # Persist only the opaque handle; no claim that task artifacts are isolated.
+        (workspace/"state.json").write_text(json.dumps({"artifact":result.artifact}))
+        return result

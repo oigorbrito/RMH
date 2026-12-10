@@ -75,3 +75,6 @@ G4 canonical CI 48467839528 (26 passed) and Jev CI 48467839689 green on 531f3fd.
 
 ### G5 durable accounting and upstream composition
 CI 48468179150 (32 tests) and Jev 48468179206 green on 1ba81a9. Added SQLite per-run reservation/settlement journal, persists unknown spend, rejects duplicate run/call identities and records actual overruns. Runtime optionally uses journal before runner and decision calls. Integrated smoke invokes actual pinned Jev RulesBackend/Router, then RMH clean model restart and durable accounting with mocked agent outputs. No actual coding-agent runner, current release compatibility, global budget or provider hard cap proven. Historical probe only. External adapter remains required. No paid inference or merge.
+
+### G5 external process boundary
+Prior CI 48468391526 (36 tests) and 48468391524 (52 tests) green at 7a5864c. Added POSIX external-process protocol adapter and tests for clean restart, continuation, timeout, invalid output and durable accounting. This is mock executable plumbing, not a coding-agent integration or sandbox. Real-test authorization checklist and matrix: [OPERATIONAL-GATE.md](OPERATIONAL-GATE.md). No operational readiness claim.

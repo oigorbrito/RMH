@@ -46,3 +46,5 @@ Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals 
 Candidate orchestration `scripts/candidate_runtime.py` injects a runner and policy, reserves per-call caps, executes sequential transitions, records outcomes and fees, and uses fresh execution IDs for clean restart. External spend caps are contractual assumptions, not enforceable by this module alone. No external adapter or production guarantee.
 
 Optional SQLite reservation journal (`scripts/cost_ledger.py`) records calls before invocation and settles known actual spend. Unsettled calls prohibit further reservation; no automatic reconciliation. The historical Jev composition probe connects actual upstream rule routing to mock agent restart; no provider or external coding-agent adapter yet.
+
+External-process boundary `scripts/process_runner.py` invokes trusted registered executables without shell, passes JSON stdin/stdout, creates per-execution workspaces and strips inherited environment. Requires external sandbox; not a production agent adapter. Timeout or malformed output leaves unknown spend unsettled.
