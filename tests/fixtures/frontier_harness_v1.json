@@ -1,0 +1,799 @@
+{
+  "source": "https://github.com/KonghaYao/frontier-harness-eval/blob/main/results/eval-data.json",
+  "source_blob": "00ce29e31de583bfdaf7d1e222f9ca30802b66f4",
+  "generated_at": "2026-08-22T16:04:57.538734+00:00",
+  "model": "k3",
+  "cost_field": "cost_first_cold_usd",
+  "configurations": {
+    "codex": [
+      {
+        "task": "terminal-bench/regex-log",
+        "success": true,
+        "cost": "0.0561543"
+      },
+      {
+        "task": "terminal-bench/openssl-selfsigned-cert",
+        "success": true,
+        "cost": "0.058530000000000006"
+      },
+      {
+        "task": "terminal-bench/polyglot-c-py",
+        "success": true,
+        "cost": "0.2606442"
+      },
+      {
+        "task": "terminal-bench/sqlite-db-truncate",
+        "success": true,
+        "cost": "0.125907"
+      },
+      {
+        "task": "terminal-bench/git-leak-recovery",
+        "success": true,
+        "cost": "0.0940716"
+      },
+      {
+        "task": "terminal-bench/log-summary-date-ranges",
+        "success": true,
+        "cost": "0.0547452"
+      },
+      {
+        "task": "terminal-bench/constraints-scheduling",
+        "success": true,
+        "cost": "0.0711366"
+      },
+      {
+        "task": "terminal-bench/gcode-to-text",
+        "success": false,
+        "cost": "0.24642599999999998"
+      },
+      {
+        "task": "terminal-bench/dna-insert",
+        "success": false,
+        "cost": "0.12831120000000001"
+      },
+      {
+        "task": "terminal-bench/largest-eigenval",
+        "success": false,
+        "cost": "0.3013353"
+      },
+      {
+        "task": "terminal-bench/merge-diff-arc-agi-task",
+        "success": true,
+        "cost": "0.1490787"
+      },
+      {
+        "task": "terminal-bench/vulnerable-secret",
+        "success": true,
+        "cost": "0.104964"
+      },
+      {
+        "task": "terminal-bench/extract-elf",
+        "success": false,
+        "cost": "0.1740654"
+      },
+      {
+        "task": "terminal-bench/build-cython-ext",
+        "success": true,
+        "cost": "0.41905529999999996"
+      },
+      {
+        "task": "terminal-bench/kv-store-grpc",
+        "success": false,
+        "cost": "1.4705378999999998"
+      },
+      {
+        "task": "terminal-bench/chess-best-move",
+        "success": false,
+        "cost": "0.6023883000000001"
+      },
+      {
+        "task": "terminal-bench/db-wal-recovery",
+        "success": true,
+        "cost": "0.1226019"
+      },
+      {
+        "task": "terminal-bench/code-from-image",
+        "success": true,
+        "cost": "0.0756762"
+      },
+      {
+        "task": "terminal-bench/modernize-scientific-stack",
+        "success": true,
+        "cost": "0.0619221"
+      },
+      {
+        "task": "terminal-bench/multi-source-data-merger",
+        "success": true,
+        "cost": "0.0662118"
+      },
+      {
+        "task": "terminal-bench/sanitize-git-repo",
+        "success": true,
+        "cost": "0.21461580000000002"
+      },
+      {
+        "task": "datacurve/anko-typed-variable-bindings",
+        "success": true,
+        "cost": "3.2826804"
+      },
+      {
+        "task": "datacurve/arktype-json-schema-refs-dependencies",
+        "success": true,
+        "cost": "9.9867321"
+      },
+      {
+        "task": "datacurve/fastapi-deprecation-response-headers",
+        "success": false,
+        "cost": "5.300454"
+      },
+      {
+        "task": "datacurve/httpx-multipart-response-parsing",
+        "success": true,
+        "cost": "1.3304382"
+      },
+      {
+        "task": "datacurve/expr-try-catch-errors",
+        "success": true,
+        "cost": "13.058473799999998"
+      },
+      {
+        "task": "datacurve/python-statemachine-state-data-scoping",
+        "success": true,
+        "cost": "5.9728335"
+      },
+      {
+        "task": "datacurve/katex-multicolumn-array-spans",
+        "success": false,
+        "cost": "11.628816"
+      },
+      {
+        "task": "datacurve/scc-bounded-memory-spilling",
+        "success": false,
+        "cost": "3.3220016999999995"
+      },
+      {
+        "task": "datacurve/meriyah-explicit-resource-declarations",
+        "success": false,
+        "cost": "10.625118"
+      }
+    ],
+    "pi-responses": [
+      {
+        "task": "terminal-bench/regex-log",
+        "success": true,
+        "cost": "0.07090439999999999"
+      },
+      {
+        "task": "terminal-bench/openssl-selfsigned-cert",
+        "success": true,
+        "cost": "0.0356616"
+      },
+      {
+        "task": "terminal-bench/polyglot-c-py",
+        "success": true,
+        "cost": "0.0618912"
+      },
+      {
+        "task": "terminal-bench/sqlite-db-truncate",
+        "success": true,
+        "cost": "0.1371084"
+      },
+      {
+        "task": "terminal-bench/git-leak-recovery",
+        "success": true,
+        "cost": "0.0287046"
+      },
+      {
+        "task": "terminal-bench/log-summary-date-ranges",
+        "success": true,
+        "cost": "0.030349200000000003"
+      },
+      {
+        "task": "terminal-bench/constraints-scheduling",
+        "success": true,
+        "cost": "0.046926"
+      },
+      {
+        "task": "terminal-bench/gcode-to-text",
+        "success": false,
+        "cost": "0.3038232"
+      },
+      {
+        "task": "terminal-bench/dna-insert",
+        "success": true,
+        "cost": "0.10955699999999999"
+      },
+      {
+        "task": "terminal-bench/largest-eigenval",
+        "success": false,
+        "cost": "0.3967293"
+      },
+      {
+        "task": "terminal-bench/merge-diff-arc-agi-task",
+        "success": true,
+        "cost": "0.0708651"
+      },
+      {
+        "task": "terminal-bench/vulnerable-secret",
+        "success": true,
+        "cost": "0.08718719999999999"
+      },
+      {
+        "task": "terminal-bench/extract-elf",
+        "success": true,
+        "cost": "0.3197268"
+      },
+      {
+        "task": "terminal-bench/build-cython-ext",
+        "success": true,
+        "cost": "0.5402478000000001"
+      },
+      {
+        "task": "terminal-bench/kv-store-grpc",
+        "success": false,
+        "cost": "0.5391171"
+      },
+      {
+        "task": "terminal-bench/chess-best-move",
+        "success": false,
+        "cost": "0.1655253"
+      },
+      {
+        "task": "terminal-bench/db-wal-recovery",
+        "success": true,
+        "cost": "0.0504192"
+      },
+      {
+        "task": "terminal-bench/code-from-image",
+        "success": false,
+        "cost": "2.263617"
+      },
+      {
+        "task": "terminal-bench/modernize-scientific-stack",
+        "success": true,
+        "cost": "0.035186699999999994"
+      },
+      {
+        "task": "terminal-bench/multi-source-data-merger",
+        "success": true,
+        "cost": "0.0426156"
+      },
+      {
+        "task": "terminal-bench/sanitize-git-repo",
+        "success": true,
+        "cost": "0.1237824"
+      },
+      {
+        "task": "datacurve/anko-typed-variable-bindings",
+        "success": true,
+        "cost": "2.1483075"
+      },
+      {
+        "task": "datacurve/arktype-json-schema-refs-dependencies",
+        "success": false,
+        "cost": "10.4290962"
+      },
+      {
+        "task": "datacurve/fastapi-deprecation-response-headers",
+        "success": false,
+        "cost": "2.9887040999999996"
+      },
+      {
+        "task": "datacurve/httpx-multipart-response-parsing",
+        "success": false,
+        "cost": "0.7210892999999999"
+      },
+      {
+        "task": "datacurve/expr-try-catch-errors",
+        "success": false,
+        "cost": "0.5579430000000001"
+      },
+      {
+        "task": "datacurve/python-statemachine-state-data-scoping",
+        "success": true,
+        "cost": "2.5032462"
+      },
+      {
+        "task": "datacurve/katex-multicolumn-array-spans",
+        "success": false,
+        "cost": "6.5588067"
+      },
+      {
+        "task": "datacurve/scc-bounded-memory-spilling",
+        "success": false,
+        "cost": "3.2807807999999996"
+      },
+      {
+        "task": "datacurve/meriyah-explicit-resource-declarations",
+        "success": false,
+        "cost": "9.1454601"
+      }
+    ],
+    "oh-my-pi": [
+      {
+        "task": "terminal-bench/regex-log",
+        "success": true,
+        "cost": "0.11500200000000001"
+      },
+      {
+        "task": "terminal-bench/openssl-selfsigned-cert",
+        "success": true,
+        "cost": "0.09894420000000001"
+      },
+      {
+        "task": "terminal-bench/polyglot-c-py",
+        "success": true,
+        "cost": "0.1353654"
+      },
+      {
+        "task": "terminal-bench/sqlite-db-truncate",
+        "success": true,
+        "cost": "0.1448508"
+      },
+      {
+        "task": "terminal-bench/git-leak-recovery",
+        "success": true,
+        "cost": "0.10875119999999999"
+      },
+      {
+        "task": "terminal-bench/log-summary-date-ranges",
+        "success": true,
+        "cost": "0.08977740000000001"
+      },
+      {
+        "task": "terminal-bench/constraints-scheduling",
+        "success": true,
+        "cost": "0.1321614"
+      },
+      {
+        "task": "terminal-bench/gcode-to-text",
+        "success": true,
+        "cost": "0.3566412"
+      },
+      {
+        "task": "terminal-bench/dna-insert",
+        "success": false,
+        "cost": "0.15804240000000003"
+      },
+      {
+        "task": "terminal-bench/largest-eigenval",
+        "success": false,
+        "cost": "0.9679485"
+      },
+      {
+        "task": "terminal-bench/merge-diff-arc-agi-task",
+        "success": true,
+        "cost": "0.2284299"
+      },
+      {
+        "task": "terminal-bench/vulnerable-secret",
+        "success": true,
+        "cost": "0.2095908"
+      },
+      {
+        "task": "terminal-bench/extract-elf",
+        "success": false,
+        "cost": "0.25006079999999997"
+      },
+      {
+        "task": "terminal-bench/build-cython-ext",
+        "success": true,
+        "cost": "0.8500073999999999"
+      },
+      {
+        "task": "terminal-bench/kv-store-grpc",
+        "success": false,
+        "cost": "0.5728812"
+      },
+      {
+        "task": "terminal-bench/chess-best-move",
+        "success": true,
+        "cost": "0.212634"
+      },
+      {
+        "task": "terminal-bench/db-wal-recovery",
+        "success": true,
+        "cost": "0.2159874"
+      },
+      {
+        "task": "terminal-bench/code-from-image",
+        "success": true,
+        "cost": "0.1273947"
+      },
+      {
+        "task": "terminal-bench/modernize-scientific-stack",
+        "success": true,
+        "cost": "0.09800880000000001"
+      },
+      {
+        "task": "terminal-bench/multi-source-data-merger",
+        "success": true,
+        "cost": "0.113283"
+      },
+      {
+        "task": "terminal-bench/sanitize-git-repo",
+        "success": false,
+        "cost": "0.2570226"
+      },
+      {
+        "task": "datacurve/anko-typed-variable-bindings",
+        "success": false,
+        "cost": "2.1883542"
+      },
+      {
+        "task": "datacurve/arktype-json-schema-refs-dependencies",
+        "success": true,
+        "cost": "10.6755771"
+      },
+      {
+        "task": "datacurve/fastapi-deprecation-response-headers",
+        "success": false,
+        "cost": "8.499726899999999"
+      },
+      {
+        "task": "datacurve/httpx-multipart-response-parsing",
+        "success": false,
+        "cost": "3.4049085"
+      },
+      {
+        "task": "datacurve/expr-try-catch-errors",
+        "success": false,
+        "cost": "9.762501899999998"
+      },
+      {
+        "task": "datacurve/python-statemachine-state-data-scoping",
+        "success": false,
+        "cost": "2.7089568"
+      },
+      {
+        "task": "datacurve/katex-multicolumn-array-spans",
+        "success": false,
+        "cost": "3.4433733"
+      },
+      {
+        "task": "datacurve/scc-bounded-memory-spilling",
+        "success": false,
+        "cost": "13.081106400000001"
+      },
+      {
+        "task": "datacurve/meriyah-explicit-resource-declarations",
+        "success": false,
+        "cost": "21.4669278"
+      }
+    ],
+    "kimi-code": [
+      {
+        "task": "terminal-bench/regex-log",
+        "success": true,
+        "cost": "0.18175319999999998"
+      },
+      {
+        "task": "terminal-bench/openssl-selfsigned-cert",
+        "success": true,
+        "cost": "0.1243242"
+      },
+      {
+        "task": "terminal-bench/polyglot-c-py",
+        "success": true,
+        "cost": "0.1985076"
+      },
+      {
+        "task": "terminal-bench/sqlite-db-truncate",
+        "success": true,
+        "cost": "0.15203760000000002"
+      },
+      {
+        "task": "terminal-bench/git-leak-recovery",
+        "success": true,
+        "cost": "0.1316664"
+      },
+      {
+        "task": "terminal-bench/log-summary-date-ranges",
+        "success": true,
+        "cost": "0.10736880000000001"
+      },
+      {
+        "task": "terminal-bench/constraints-scheduling",
+        "success": true,
+        "cost": "0.1205136"
+      },
+      {
+        "task": "terminal-bench/gcode-to-text",
+        "success": false,
+        "cost": "0.2439444"
+      },
+      {
+        "task": "terminal-bench/dna-insert",
+        "success": false,
+        "cost": "0.1719462"
+      },
+      {
+        "task": "terminal-bench/largest-eigenval",
+        "success": false,
+        "cost": "1.5818799"
+      },
+      {
+        "task": "terminal-bench/merge-diff-arc-agi-task",
+        "success": true,
+        "cost": "0.1898352"
+      },
+      {
+        "task": "terminal-bench/vulnerable-secret",
+        "success": true,
+        "cost": "0.19904400000000003"
+      },
+      {
+        "task": "terminal-bench/extract-elf",
+        "success": false,
+        "cost": "0.2838405"
+      },
+      {
+        "task": "terminal-bench/build-cython-ext",
+        "success": true,
+        "cost": "0.711273"
+      },
+      {
+        "task": "terminal-bench/kv-store-grpc",
+        "success": false,
+        "cost": "0.420819"
+      },
+      {
+        "task": "terminal-bench/chess-best-move",
+        "success": false,
+        "cost": "0.2176368"
+      },
+      {
+        "task": "terminal-bench/db-wal-recovery",
+        "success": true,
+        "cost": "0.1737879"
+      },
+      {
+        "task": "terminal-bench/code-from-image",
+        "success": false,
+        "cost": "3.6536916"
+      },
+      {
+        "task": "terminal-bench/modernize-scientific-stack",
+        "success": true,
+        "cost": "0.10039799999999999"
+      },
+      {
+        "task": "terminal-bench/multi-source-data-merger",
+        "success": true,
+        "cost": "0.15870420000000002"
+      },
+      {
+        "task": "terminal-bench/sanitize-git-repo",
+        "success": true,
+        "cost": "0.2687964"
+      },
+      {
+        "task": "datacurve/anko-typed-variable-bindings",
+        "success": false,
+        "cost": "2.3534477999999996"
+      },
+      {
+        "task": "datacurve/arktype-json-schema-refs-dependencies",
+        "success": false,
+        "cost": "4.807935"
+      },
+      {
+        "task": "datacurve/fastapi-deprecation-response-headers",
+        "success": true,
+        "cost": "2.8207434"
+      },
+      {
+        "task": "datacurve/httpx-multipart-response-parsing",
+        "success": false,
+        "cost": "1.7338854"
+      },
+      {
+        "task": "datacurve/expr-try-catch-errors",
+        "success": false,
+        "cost": "16.1651922"
+      },
+      {
+        "task": "datacurve/python-statemachine-state-data-scoping",
+        "success": true,
+        "cost": "9.234883199999999"
+      },
+      {
+        "task": "datacurve/katex-multicolumn-array-spans",
+        "success": false,
+        "cost": "5.5781022"
+      },
+      {
+        "task": "datacurve/scc-bounded-memory-spilling",
+        "success": false,
+        "cost": "2.0399613"
+      },
+      {
+        "task": "datacurve/meriyah-explicit-resource-declarations",
+        "success": true,
+        "cost": "7.874561099999999"
+      }
+    ],
+    "exo": [
+      {
+        "task": "terminal-bench/regex-log",
+        "success": true,
+        "cost": "0.0640638"
+      },
+      {
+        "task": "terminal-bench/openssl-selfsigned-cert",
+        "success": true,
+        "cost": "0.0382104"
+      },
+      {
+        "task": "terminal-bench/polyglot-c-py",
+        "success": true,
+        "cost": "0.08556180000000001"
+      },
+      {
+        "task": "terminal-bench/sqlite-db-truncate",
+        "success": true,
+        "cost": "0.12669"
+      },
+      {
+        "task": "terminal-bench/git-leak-recovery",
+        "success": true,
+        "cost": "0.036357"
+      },
+      {
+        "task": "terminal-bench/log-summary-date-ranges",
+        "success": true,
+        "cost": "0.05619"
+      },
+      {
+        "task": "terminal-bench/constraints-scheduling",
+        "success": true,
+        "cost": "0.0552138"
+      },
+      {
+        "task": "terminal-bench/gcode-to-text",
+        "success": true,
+        "cost": "0.16711620000000002"
+      },
+      {
+        "task": "terminal-bench/dna-insert",
+        "success": false,
+        "cost": "0.0940788"
+      },
+      {
+        "task": "terminal-bench/largest-eigenval",
+        "success": false,
+        "cost": "0.6953436"
+      },
+      {
+        "task": "terminal-bench/merge-diff-arc-agi-task",
+        "success": true,
+        "cost": "0.1779351"
+      },
+      {
+        "task": "terminal-bench/vulnerable-secret",
+        "success": true,
+        "cost": "0.1669494"
+      },
+      {
+        "task": "terminal-bench/extract-elf",
+        "success": false,
+        "cost": "0.1815405"
+      },
+      {
+        "task": "terminal-bench/build-cython-ext",
+        "success": true,
+        "cost": "1.8345993"
+      },
+      {
+        "task": "terminal-bench/kv-store-grpc",
+        "success": false,
+        "cost": "0.7547739"
+      },
+      {
+        "task": "terminal-bench/chess-best-move",
+        "success": true,
+        "cost": "0.4468065"
+      },
+      {
+        "task": "terminal-bench/db-wal-recovery",
+        "success": true,
+        "cost": "0.0556587"
+      },
+      {
+        "task": "terminal-bench/code-from-image",
+        "success": false,
+        "cost": "0.6736188000000001"
+      },
+      {
+        "task": "terminal-bench/modernize-scientific-stack",
+        "success": true,
+        "cost": "0.039792"
+      },
+      {
+        "task": "terminal-bench/multi-source-data-merger",
+        "success": true,
+        "cost": "0.053781"
+      },
+      {
+        "task": "terminal-bench/sanitize-git-repo",
+        "success": true,
+        "cost": "0.620724"
+      },
+      {
+        "task": "datacurve/anko-typed-variable-bindings",
+        "success": false,
+        "cost": "1.5780666"
+      },
+      {
+        "task": "datacurve/arktype-json-schema-refs-dependencies",
+        "success": false,
+        "cost": "0.7602618000000001"
+      },
+      {
+        "task": "datacurve/fastapi-deprecation-response-headers",
+        "success": false,
+        "cost": "0.9321957"
+      },
+      {
+        "task": "datacurve/httpx-multipart-response-parsing",
+        "success": false,
+        "cost": "0.9154883999999999"
+      },
+      {
+        "task": "datacurve/expr-try-catch-errors",
+        "success": false,
+        "cost": "1.6453358999999999"
+      },
+      {
+        "task": "datacurve/python-statemachine-state-data-scoping",
+        "success": false,
+        "cost": "1.4576319"
+      },
+      {
+        "task": "datacurve/katex-multicolumn-array-spans",
+        "success": false,
+        "cost": "0.7664088"
+      },
+      {
+        "task": "datacurve/scc-bounded-memory-spilling",
+        "success": false,
+        "cost": "1.3749165"
+      },
+      {
+        "task": "datacurve/meriyah-explicit-resource-declarations",
+        "success": false,
+        "cost": "0.8674275"
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "name": "dsh-creator",
+      "missing": 3
+    },
+    {
+      "name": "claude-code",
+      "missing": 1
+    },
+    {
+      "name": "dsh-ptc",
+      "missing": 3
+    },
+    {
+      "name": "dsh-standard",
+      "missing": 3
+    },
+    {
+      "name": "dsh-minimal",
+      "missing": 4
+    },
+    {
+      "name": "opencode",
+      "missing": 1
+    },
+    {
+      "name": "hermes",
+      "missing": 2
+    }
+  ]
+}
