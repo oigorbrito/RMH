@@ -10,7 +10,7 @@ Research and offline economic evaluation of model/harness decision strategies.
 
 ## System boundary
 
-Current repository contains research records, arithmetic tests and repository verification infrastructure. No production router, agent runtime, provider integration or migration mechanism is established.
+Current repository contains research records, arithmetic tests and repository verification infrastructure. A provider-free candidate orchestration module exists; no production router, coding-agent runtime, provider integration or migration mechanism is established.
 
 ## Components
 
@@ -42,3 +42,5 @@ Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagra
 A historical Jev contract probe (`probes/jev/test_contract.py`) uses upstream imports without vendoring or forking. It characterizes session identity and validates probability distributions before routing. Not an integrated runtime.
 
 Offline policy evaluation (`scripts/policy_eval.py`) separates observed signals from hidden grading, measures replacement-policy losses and costs, and selects actions from externally supplied estimates. It is not a runtime policy backend and has no network interface.
+
+Candidate orchestration `scripts/candidate_runtime.py` injects a runner and policy, reserves per-call caps, executes sequential transitions, records outcomes and fees, and uses fresh execution IDs for clean restart. External spend caps are contractual assumptions, not enforceable by this module alone. No external adapter or production guarantee.

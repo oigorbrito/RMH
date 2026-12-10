@@ -1,0 +1,114 @@
+"""Single-task offline candidate orchestration; no provider implementation.
+A runner must enforce each reserved cap before any billable work.
+Unknown costs/errors stop the run; no automatic retry after unknown spend.
+"""
+from dataclasses import dataclass
+from fractions import Fraction as F
+from typing import Protocol
+from scripts.policy_eval import money
+from scripts.offline_replay import action_kind
+
+@dataclass(frozen=True)
+class Config:
+    model: str
+    harness: str
+    def __post_init__(self):
+        action_kind((self.model,self.harness),(self.model,self.harness))
+
+@dataclass(frozen=True)
+class Outcome:
+    artifact: str
+    cost: F
+    status: str
+    def __post_init__(self):
+        money(self.cost)
+        if not isinstance(self.artifact,str):
+            raise ValueError("invalid artifact handle")
+        if self.status not in ("running","completed","failed"):
+            raise ValueError("invalid status")
+
+@dataclass(frozen=True)
+class Action:
+    kind: str
+    target: Config | None = None
+    def __post_init__(self):
+        if self.kind not in ("stop","continue","retry","model","harness","joint"):
+            raise ValueError("unknown action")
+        if (self.kind=="stop") != (self.target is None):
+            raise ValueError("target required except stop")
+        if self.target is not None and not isinstance(self.target,Config):
+            raise ValueError("invalid target")
+
+class Runner(Protocol):
+    def __call__(self, task: str, execution: str, config: Config,
+                 previous: str | None, cap: F) -> Outcome: ...
+
+@dataclass(frozen=True)
+class Event:
+    kind: str
+    execution: str
+    config: Config
+    reserved: F
+    outcome: Outcome
+
+@dataclass(frozen=True)
+class Run:
+    events: tuple[Event,...]
+    spent: F
+    reason: str
+    artifact: str
+
+def run_task(task, run_id, initial, runner, policy, budget, attempt_cap,
+             max_calls=2, decision_cap=F(0)):
+    """Sequential bounded execution. Each policy returns (Action, actual cost).
+    This prototype expects a cap-enforcing runner and policy; the orchestrator
+    cannot retroactively enforce third-party spend. No network, no global budget.
+    """
+    for x in (budget,attempt_cap,decision_cap): money(x)
+    if not isinstance(task,str) or not task.strip() or not isinstance(run_id,str) or not run_id.strip():
+        raise ValueError("explicit task and run identity required")
+    if not isinstance(initial,Config) or type(max_calls) is not int or max_calls<1 or attempt_cap<=0:
+        raise ValueError("invalid execution configuration")
+    spent=F(0)
+    events=[]
+    config=initial
+    kind="initial"
+    artifact=""
+    previous=None
+    execution=f"{run_id}:0"
+    for i in range(max_calls):
+        remaining=budget-spent
+        if remaining<attempt_cap:
+            return Run(tuple(events),spent,"budget",artifact)
+        # Reserve whole call cap, not expected cost; no partial-call overspend.
+        result=runner(task,execution,config,previous,attempt_cap)
+        if not isinstance(result,Outcome) or result.cost>attempt_cap:
+            raise RuntimeError("runner violated cost/outcome contract; stop")
+        spent+=result.cost
+        artifact=result.artifact
+        events.append(Event(kind,execution,config,attempt_cap,result))
+        if i+1==max_calls:
+            return Run(tuple(events),spent,"call_limit",artifact)
+        if budget-spent<decision_cap:
+            return Run(tuple(events),spent,"budget",artifact)
+        action,fee=policy(config,result,decision_cap)
+        money(fee)
+        if fee>decision_cap or not isinstance(action,Action):
+            raise RuntimeError("policy violated cost/action contract; stop")
+        spent+=fee
+        if action.kind=="stop":
+            return Run(tuple(events),spent,"policy_stop",artifact)
+        if action.kind=="continue":
+            if action.target!=config or result.status!="running":
+                raise ValueError("continue requires live same-config state")
+            previous=artifact
+        else:
+            if action.kind!=action_kind((config.model,config.harness),
+                                        (action.target.model,action.target.harness)):
+                raise ValueError("action does not match target")
+            # Every restart starts clean: no cross-harness session migration.
+            execution=f"{run_id}:{i+1}"
+            previous=None
+        config=action.target
+        kind=action.kind
+    raise AssertionError("unreachable")

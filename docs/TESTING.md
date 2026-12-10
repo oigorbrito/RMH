@@ -23,3 +23,5 @@ Offline replay tests (`tests/test_offline_replay.py`) exercise cost accounting, 
 Historical Jev probe is separate from canonical unittest discovery. CI `jev-offline-contract` installs dependencies, then runs upstream mock tests plus RMH probes with external network removed. No keys or paid calls. Check exact run conclusion before claiming verification.
 
 `tests/test_policy_eval.py` checks observable-signal restart, false escalation, lost successes, exact accounting and economic action selection. Historical Jev contract run 48467528419 passed 51 tests on 54e930b; no current model compatibility or real economic benefit implied.
+
+`tests/test_candidate_runtime.py` runs synthetic five-action orchestration, budget reservation, stop, invalid transitions, overrun and unknown-spend failures. G4 canonical CI 48467839528 passed 26 tests; Jev 48467839689 passed on 531f3fd. New runtime tests must be observed on their exact commit.
