@@ -1,0 +1,968 @@
+{
+  "harnessmark": {
+    "source": "https://fariszr.com/benchmarks/data/harnessmark-2026-11.json",
+    "sha256": "c18fca8df11160ac1e6f74c95903d6e165667f691611372177b42cc4d49d4c53",
+    "eligible_rows": 560,
+    "strategy_count": 798,
+    "oracle_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "deepseek-v4p1-flash",
+            "pi"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 46,
+        "scenarios": 60,
+        "cost": "112056489/12500000",
+        "cpa": "112056489/575000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "harness",
+          [
+            "deepseek-v4p1-flash",
+            "pi"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          "oracle"
+        ],
+        "successes": 57,
+        "scenarios": 60,
+        "cost": "1445873547/125000000",
+        "cpa": "481957849/2375000000",
+        "escalations": 14
+      },
+      {
+        "strategy": [
+          "retry",
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          "oracle"
+        ],
+        "successes": 60,
+        "scenarios": 60,
+        "cost": "6266800917/500000000",
+        "cpa": "2088933639/10000000000",
+        "escalations": 12
+      }
+    ],
+    "observed_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "deepseek-v4p1-flash",
+            "pi"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 46,
+        "scenarios": 60,
+        "cost": "112056489/12500000",
+        "cpa": "112056489/575000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "fixed",
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          "fixed"
+        ],
+        "successes": 48,
+        "scenarios": 60,
+        "cost": "2602121379/250000000",
+        "cpa": "867373793/4000000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "retry",
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          "elapsed900"
+        ],
+        "successes": 51,
+        "scenarios": 60,
+        "cost": "375879339/20000000",
+        "cpa": "125293113/340000000",
+        "escalations": 42,
+        "tp": 10,
+        "fp": 32,
+        "fn": 2,
+        "tn": 16,
+        "recovered": 10,
+        "lost": 7
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "gpt-6.2-sol",
+            "pi"
+          ],
+          [
+            "deepseek-v4p1-flash",
+            "opencode-v2"
+          ],
+          "elapsed900"
+        ],
+        "successes": 53,
+        "scenarios": 60,
+        "cost": "44833042871/500000000",
+        "cpa": "44833042871/26500000000",
+        "escalations": 38,
+        "tp": 10,
+        "fp": 28,
+        "fn": 0,
+        "tn": 22,
+        "recovered": 8,
+        "lost": 5
+      }
+    ]
+  },
+  "shootout_strict": {
+    "source_revision": "89f10a8fb7cea3d547bac0315a67dbacdf05a78c",
+    "source_rows": 6530,
+    "sources": {
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s01/trials.jsonl": "16e89da08a8eaf1979d947c37e9ac5adc1ad00b26e1cc484097d51fd567ad3a3",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s02/trials.jsonl": "4487260f686ea4b78db1de104398aa0cea63700f28c48906b1da94cd549729c7",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s03/trials.jsonl": "8f8e753dc3750ad4bdc39c3cf1e66bd505656ea778a190db22a6fa75befdd301",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s04/trials.jsonl": "fcb04d9f73cf4d79b3dcbcac4f9ab48f48c1e6e7d9cea4aeb0acf911edb57f2b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s05/trials.jsonl": "8d64bfd6a4dbed581e57785849c579dfa9089535bd4f74de4a248dbf1ab8e33b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s06/trials.jsonl": "9425607a8b0757e0bf2a7d59e42a87fcd713661e92deb14621e45587a3fb3589",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s07/trials.jsonl": "c09bd6c826e5512005b39e8624aefabd616d672543e0f6a05a867c5c2ef22116",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s08/trials.jsonl": "5f2a779956641c516bde6e8b4b9ff2986daa5b04cbec77c084c1455e195801dc",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s09/trials.jsonl": "e2af9fb9f7c599e58a1dfb3bca8a04ef1721c6c238139db67cd1434215f3345f",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s10/trials.jsonl": "c4374b3c0c2ab2d7d9f0d24992f0474c0a84bba8ae1f09b8194c360653791e20",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s11/trials.jsonl": "62e9354a0ef67e0e807ed73c0aeb1100de775f8b9a45b5b2dbfb8f6f25b6ba30",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s12/trials.jsonl": "70488d6d23ff598ff380c41e32f89362ce9dd7da54e770cf2af7f07aad01015d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s13/trials.jsonl": "7c07cbe923f344564f182550a6e985b8533c1fa76ae952346a08b0f6e8ce4930",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s14/trials.jsonl": "a62565a455010a10156e9474f3e77dfa448024caf64af51dfb85c5d347ec7d0c",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s15/trials.jsonl": "daaaff120697b647c613cfff7ae2c24d8ea31145fe291d5a246369935e3d8b3b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s16/trials.jsonl": "63f146db2ed617f1ec4387716612e36d4e24f3beee70c955352d5d99fc9a3e20",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s17/trials.jsonl": "1c67da7680c9c0bdabdc74224b707e87951a345e5234e00c490f125f2ad6e790",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s18/trials.jsonl": "69febaa90ff27868c4bb40e488ebb608efcea64c2b6e8ae172b21f51e104678a",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s19/trials.jsonl": "ac558171681956a3955dccaf1c8206aff32a3b4f65fc3e8f1fb45be0ba0b6864",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s20/trials.jsonl": "0e9f792d23de621346e4b3aa835c158f743a8022abe1cbee419346f6d25dff4d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s21/trials.jsonl": "a5e91d8bc4fd302f780dc39e751da0881d14784ba93cb6aee5fb3eadd5a6f893",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s22/trials.jsonl": "8ac7552eab273b7915d54136b9891a4ee16eb906527741995899b4bb1fd804a2",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s23/trials.jsonl": "2f24c88bdd24dd54e3eb42b60ab9e63d309357b0b93a8a1948c525be9d13d57c",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s24/trials.jsonl": "e244a5b5001e6875ea055e6610eea2cff3e3bb77c3de6bb046b3bb1a330af697",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s25/trials.jsonl": "b919306874d20f4c31696d0ec3de4448362f24c7f4905530cbfb381fedf54fb0",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s26/trials.jsonl": "6a9eea87d1bd4856acc0ea27f63d5a78fb8c520e6e50cbbcd0bebacf003155b9",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s27/trials.jsonl": "97054571a8c394ce41e59613a5ffc0c88841426a37f5898aec13929f9c5679af",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s28/trials.jsonl": "9e5314d86d65fa3f8f76d378dc3554e7d226c7c6d145130f8267893f10827062",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s29/trials.jsonl": "47bde04f3395f1baaeefa0135b44aadade4e96a6b4bec904523943c1bf4e56e2",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s30/trials.jsonl": "54096ca7b5876e1be2636e5e9a67e1d8174337c46361ab8f17c367d68f312dd5",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s31/trials.jsonl": "0377f62d770cacf194df3fa3b6eb368d0d70811b81f29c1330cdecdf44d5f7c4",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s32/trials.jsonl": "3477d173f96aaf71b64bec986d0642df52e9e17acca8427ff71c49c0adcaf880",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s33/trials.jsonl": "7f223d1c60abafda0a3a3546d87bbfaa461d4e2485ad0dd64d80100c6c8cf856",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s34/trials.jsonl": "1bbeb2ff3fc0d5e74201888c029ee4553c6834a593eedbdf26bcbc1c69df9494",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s35/trials.jsonl": "997d324c7bd820d7b5888ab61390ba4b62b31f869cb403401f4dfda16b9e2798",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s36/trials.jsonl": "c02ff708622c78b647af8281ce89f08ff036e923128bbc809186a2522cdaa94a",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s37/trials.jsonl": "b3541cda81e7b925fd8ec535454aad6375e8512b893ce2e7b39844df50147f0d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s38/trials.jsonl": "df67b17512d22d0dee4cd3a387fd3e7f1d6f356a4753d3eeaca1c589257261ad",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s39/trials.jsonl": "f7e85101f8c802af48c4cbbda89be31287973b1c489dcb58a0aab0fa6885f913",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s40/trials.jsonl": "1c5af489766270f65b465f28ba4a400931c7161c26116ae7012807fea5e6130f"
+    },
+    "charged_sensitivity": false,
+    "excluded": {
+      "carbon-hermes": [
+        "unknown or reserved cost",
+        "unscored termination"
+      ],
+      "carbon-openclaw": [
+        "unknown or reserved cost"
+      ],
+      "carbon-pi": [
+        "unknown or reserved cost"
+      ],
+      "carbon-gemini-cli": [
+        "unknown or reserved cost"
+      ],
+      "fable-hermes": [
+        "unknown or reserved cost"
+      ],
+      "astra-codex": [
+        "unknown or reserved cost"
+      ],
+      "astra-hermes": [
+        "unknown or reserved cost"
+      ],
+      "astra-openclaw": [
+        "unknown or reserved cost"
+      ],
+      "sol-hermes": [
+        "unknown or reserved cost"
+      ],
+      "grok-grok-build": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-hermes": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-openclaw": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-pi": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-muse-code": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-hermes": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-pi": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "hydrogen-openclaw": [
+        "unknown or reserved cost"
+      ],
+      "hydrogen-pi": [
+        "unknown or reserved cost"
+      ],
+      "deepseek-hermes": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "deepseek-pi": [
+        "unknown or reserved cost"
+      ],
+      "kimi-openclaw": [
+        "unknown or reserved cost"
+      ],
+      "kimi-pi": [
+        "unknown or reserved cost"
+      ],
+      "glm-openclaw": [
+        "unknown or reserved cost",
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "glm-pi": [
+        "unknown or reserved cost"
+      ]
+    },
+    "eligible_rows": 1716,
+    "strategy_count": 495,
+    "oracle_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sonnet",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 252,
+        "scenarios": 312,
+        "cost": "22658984599999999971/500000000000000000",
+        "cpa": "7552994866666666657/42000000000000000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 291,
+        "scenarios": 312,
+        "cost": "465972290624999997/7812500000000000",
+        "cpa": "155324096874999999/757812500000000000",
+        "escalations": 60
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sol",
+            "pi"
+          ],
+          [
+            "opus",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 296,
+        "scenarios": 312,
+        "cost": "8394198400000000347/100000000000000000",
+        "cpa": "8394198400000000347/29600000000000000000",
+        "escalations": 46
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "sol",
+            "pi"
+          ],
+          [
+            "opus",
+            "claude-code"
+          ],
+          "oracle"
+        ],
+        "successes": 299,
+        "scenarios": 312,
+        "cost": "4281382930000000121/50000000000000000",
+        "cpa": "4281382930000000121/14950000000000000000",
+        "escalations": 46
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "opus",
+            "claude-code"
+          ],
+          [
+            "astra",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 300,
+        "scenarios": 312,
+        "cost": "127176718500000001651/500000000000000000",
+        "cpa": "127176718500000001651/150000000000000000000",
+        "escalations": 48
+      }
+    ],
+    "observed_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sonnet",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 252,
+        "scenarios": 312,
+        "cost": "22658984599999999971/500000000000000000",
+        "cpa": "7552994866666666657/42000000000000000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 270,
+        "scenarios": 312,
+        "cost": "6682564287499999949/125000000000000000",
+        "cpa": "6682564287499999949/33750000000000000000",
+        "escalations": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 36,
+        "tn": 252,
+        "recovered": 18,
+        "lost": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "elapsed900"
+        ],
+        "successes": 271,
+        "scenarios": 312,
+        "cost": "7490819449999999969/125000000000000000",
+        "cpa": "7490819449999999969/33875000000000000000",
+        "escalations": 50,
+        "tp": 26,
+        "fp": 24,
+        "fn": 34,
+        "tn": 228,
+        "recovered": 20,
+        "lost": 1
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "opus",
+            "claude-code"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 290,
+        "scenarios": 312,
+        "cost": "87629693250000000671/500000000000000000",
+        "cpa": "87629693250000000671/145000000000000000000",
+        "escalations": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 14,
+        "tn": 264,
+        "recovered": 26,
+        "lost": 0
+      }
+    ]
+  },
+  "shootout_charged": {
+    "source_revision": "89f10a8fb7cea3d547bac0315a67dbacdf05a78c",
+    "source_rows": 6530,
+    "sources": {
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s01/trials.jsonl": "16e89da08a8eaf1979d947c37e9ac5adc1ad00b26e1cc484097d51fd567ad3a3",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s02/trials.jsonl": "4487260f686ea4b78db1de104398aa0cea63700f28c48906b1da94cd549729c7",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s03/trials.jsonl": "8f8e753dc3750ad4bdc39c3cf1e66bd505656ea778a190db22a6fa75befdd301",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s04/trials.jsonl": "fcb04d9f73cf4d79b3dcbcac4f9ab48f48c1e6e7d9cea4aeb0acf911edb57f2b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s05/trials.jsonl": "8d64bfd6a4dbed581e57785849c579dfa9089535bd4f74de4a248dbf1ab8e33b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s06/trials.jsonl": "9425607a8b0757e0bf2a7d59e42a87fcd713661e92deb14621e45587a3fb3589",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s07/trials.jsonl": "c09bd6c826e5512005b39e8624aefabd616d672543e0f6a05a867c5c2ef22116",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s08/trials.jsonl": "5f2a779956641c516bde6e8b4b9ff2986daa5b04cbec77c084c1455e195801dc",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s09/trials.jsonl": "e2af9fb9f7c599e58a1dfb3bca8a04ef1721c6c238139db67cd1434215f3345f",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s10/trials.jsonl": "c4374b3c0c2ab2d7d9f0d24992f0474c0a84bba8ae1f09b8194c360653791e20",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s11/trials.jsonl": "62e9354a0ef67e0e807ed73c0aeb1100de775f8b9a45b5b2dbfb8f6f25b6ba30",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s12/trials.jsonl": "70488d6d23ff598ff380c41e32f89362ce9dd7da54e770cf2af7f07aad01015d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s13/trials.jsonl": "7c07cbe923f344564f182550a6e985b8533c1fa76ae952346a08b0f6e8ce4930",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s14/trials.jsonl": "a62565a455010a10156e9474f3e77dfa448024caf64af51dfb85c5d347ec7d0c",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s15/trials.jsonl": "daaaff120697b647c613cfff7ae2c24d8ea31145fe291d5a246369935e3d8b3b",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s16/trials.jsonl": "63f146db2ed617f1ec4387716612e36d4e24f3beee70c955352d5d99fc9a3e20",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s17/trials.jsonl": "1c67da7680c9c0bdabdc74224b707e87951a345e5234e00c490f125f2ad6e790",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s18/trials.jsonl": "69febaa90ff27868c4bb40e488ebb608efcea64c2b6e8ae172b21f51e104678a",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s19/trials.jsonl": "ac558171681956a3955dccaf1c8206aff32a3b4f65fc3e8f1fb45be0ba0b6864",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s20/trials.jsonl": "0e9f792d23de621346e4b3aa835c158f743a8022abe1cbee419346f6d25dff4d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s21/trials.jsonl": "a5e91d8bc4fd302f780dc39e751da0881d14784ba93cb6aee5fb3eadd5a6f893",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s22/trials.jsonl": "8ac7552eab273b7915d54136b9891a4ee16eb906527741995899b4bb1fd804a2",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s23/trials.jsonl": "2f24c88bdd24dd54e3eb42b60ab9e63d309357b0b93a8a1948c525be9d13d57c",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s24/trials.jsonl": "e244a5b5001e6875ea055e6610eea2cff3e3bb77c3de6bb046b3bb1a330af697",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s25/trials.jsonl": "b919306874d20f4c31696d0ec3de4448362f24c7f4905530cbfb381fedf54fb0",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s26/trials.jsonl": "6a9eea87d1bd4856acc0ea27f63d5a78fb8c520e6e50cbbcd0bebacf003155b9",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s27/trials.jsonl": "97054571a8c394ce41e59613a5ffc0c88841426a37f5898aec13929f9c5679af",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s28/trials.jsonl": "9e5314d86d65fa3f8f76d378dc3554e7d226c7c6d145130f8267893f10827062",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s29/trials.jsonl": "47bde04f3395f1baaeefa0135b44aadade4e96a6b4bec904523943c1bf4e56e2",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s30/trials.jsonl": "54096ca7b5876e1be2636e5e9a67e1d8174337c46361ab8f17c367d68f312dd5",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s31/trials.jsonl": "0377f62d770cacf194df3fa3b6eb368d0d70811b81f29c1330cdecdf44d5f7c4",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s32/trials.jsonl": "3477d173f96aaf71b64bec986d0642df52e9e17acca8427ff71c49c0adcaf880",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s33/trials.jsonl": "7f223d1c60abafda0a3a3546d87bbfaa461d4e2485ad0dd64d80100c6c8cf856",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s34/trials.jsonl": "1bbeb2ff3fc0d5e74201888c029ee4553c6834a593eedbdf26bcbc1c69df9494",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s35/trials.jsonl": "997d324c7bd820d7b5888ab61390ba4b62b31f869cb403401f4dfda16b9e2798",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s36/trials.jsonl": "c02ff708622c78b647af8281ce89f08ff036e923128bbc809186a2522cdaa94a",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s37/trials.jsonl": "b3541cda81e7b925fd8ec535454aad6375e8512b893ce2e7b39844df50147f0d",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s38/trials.jsonl": "df67b17512d22d0dee4cd3a387fd3e7f1d6f356a4753d3eeaca1c589257261ad",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s39/trials.jsonl": "f7e85101f8c802af48c4cbbda89be31287973b1c489dcb58a0aab0fa6885f913",
+      "docs/benchmarks/2026-11-16-frontier-shootout/results/shards/s40/trials.jsonl": "1c5af489766270f65b465f28ba4a400931c7161c26116ae7012807fea5e6130f"
+    },
+    "charged_sensitivity": true,
+    "excluded": {
+      "carbon-hermes": [
+        "unscored termination"
+      ],
+      "grok-grok-build": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-hermes": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-openclaw": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "grok-pi": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-muse-code": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-hermes": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "muse-pi": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "deepseek-hermes": [
+        "unknown verdict",
+        "unscored termination"
+      ],
+      "glm-openclaw": [
+        "unknown verdict",
+        "unscored termination"
+      ]
+    },
+    "eligible_rows": 3900,
+    "strategy_count": 2525,
+    "oracle_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "deepseek",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 230,
+        "scenarios": 312,
+        "cost": "104303868359999995817/5000000000000000000",
+        "cpa": "104303868359999995817/1150000000000000000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "retry",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "deepseek",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 266,
+        "scenarios": 312,
+        "cost": "265458713519999990461/10000000000000000000",
+        "cpa": "265458713519999990461/2660000000000000000000",
+        "escalations": 82
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "sonnet",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 283,
+        "scenarios": 312,
+        "cost": "41396909589999998663/1250000000000000000",
+        "cpa": "41396909589999998663/353750000000000000000",
+        "escalations": 82
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 291,
+        "scenarios": 312,
+        "cost": "47026494339999998403/1250000000000000000",
+        "cpa": "15675498113333332801/121250000000000000000",
+        "escalations": 82
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "sol",
+            "hermes"
+          ],
+          "oracle"
+        ],
+        "successes": 293,
+        "scenarios": 312,
+        "cost": "305435421359999983477/5000000000000000000",
+        "cpa": "305435421359999983477/1465000000000000000000",
+        "escalations": 82
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sol",
+            "pi"
+          ],
+          [
+            "kimi",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 294,
+        "scenarios": 312,
+        "cost": "14035689600000000103/200000000000000000",
+        "cpa": "14035689600000000103/58800000000000000000",
+        "escalations": 46
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sol",
+            "pi"
+          ],
+          [
+            "opus",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 296,
+        "scenarios": 312,
+        "cost": "8394198400000000347/100000000000000000",
+        "cpa": "8394198400000000347/29600000000000000000",
+        "escalations": 46
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "sol",
+            "pi"
+          ],
+          [
+            "opus",
+            "claude-code"
+          ],
+          "oracle"
+        ],
+        "successes": 299,
+        "scenarios": 312,
+        "cost": "4281382930000000121/50000000000000000",
+        "cpa": "4281382930000000121/14950000000000000000",
+        "escalations": 46
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "opus",
+            "claude-code"
+          ],
+          [
+            "astra",
+            "pi"
+          ],
+          "oracle"
+        ],
+        "successes": 300,
+        "scenarios": 312,
+        "cost": "127176718500000001651/500000000000000000",
+        "cpa": "127176718500000001651/150000000000000000000",
+        "escalations": 48
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "opus",
+            "claude-code"
+          ],
+          [
+            "astra",
+            "hermes"
+          ],
+          "oracle"
+        ],
+        "successes": 302,
+        "scenarios": 312,
+        "cost": "163746088750000010181/500000000000000000",
+        "cpa": "163746088750000010181/151000000000000000000",
+        "escalations": 48
+      }
+    ],
+    "observed_frontier": [
+      {
+        "strategy": [
+          "fixed",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "deepseek",
+            "pi"
+          ],
+          "fixed"
+        ],
+        "successes": 230,
+        "scenarios": 312,
+        "cost": "104303868359999995817/5000000000000000000",
+        "cpa": "104303868359999995817/1150000000000000000000",
+        "escalations": 0
+      },
+      {
+        "strategy": [
+          "retry",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "deepseek",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 238,
+        "scenarios": 312,
+        "cost": "121249413119999994947/5000000000000000000",
+        "cpa": "121249413119999994947/1190000000000000000000",
+        "escalations": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 48,
+        "tn": 230,
+        "recovered": 8,
+        "lost": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 258,
+        "scenarios": 312,
+        "cost": "75125907679999996611/2500000000000000000",
+        "cpa": "582371377364341059/5000000000000000000",
+        "escalations": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 48,
+        "tn": 230,
+        "recovered": 28,
+        "lost": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "deepseek",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "elapsed900"
+        ],
+        "successes": 259,
+        "scenarios": 312,
+        "cost": "109913813929999998911/2500000000000000000",
+        "cpa": "109913813929999998911/647500000000000000000",
+        "escalations": 86,
+        "tp": 42,
+        "fp": 44,
+        "fn": 40,
+        "tn": 186,
+        "recovered": 34,
+        "lost": 5
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "deepseek",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 262,
+        "scenarios": 312,
+        "cost": "595786280449999999/12500000000000000",
+        "cpa": "595786280449999999/3275000000000000000",
+        "escalations": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 36,
+        "tn": 252,
+        "recovered": 10,
+        "lost": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 270,
+        "scenarios": 312,
+        "cost": "6682564287499999949/125000000000000000",
+        "cpa": "6682564287499999949/33750000000000000000",
+        "escalations": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 36,
+        "tn": 252,
+        "recovered": 18,
+        "lost": 0
+      },
+      {
+        "strategy": [
+          "model",
+          [
+            "sonnet",
+            "pi"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "elapsed900"
+        ],
+        "successes": 271,
+        "scenarios": 312,
+        "cost": "7490819449999999969/125000000000000000",
+        "cpa": "7490819449999999969/33875000000000000000",
+        "escalations": 50,
+        "tp": 26,
+        "fp": 24,
+        "fn": 34,
+        "tn": 228,
+        "recovered": 20,
+        "lost": 1
+      },
+      {
+        "strategy": [
+          "joint",
+          [
+            "opus",
+            "claude-code"
+          ],
+          [
+            "sol",
+            "pi"
+          ],
+          "exception"
+        ],
+        "successes": 290,
+        "scenarios": 312,
+        "cost": "87629693250000000671/500000000000000000",
+        "cpa": "87629693250000000671/145000000000000000000",
+        "escalations": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 14,
+        "tn": 264,
+        "recovered": 26,
+        "lost": 0
+      }
+    ]
+  }
+}

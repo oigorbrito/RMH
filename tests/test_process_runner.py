@@ -45,6 +45,14 @@ class ProcessTests(unittest.TestCase):
                    F(1),F(1,4),ledger=self.ledger)
         self.assertEqual(r.spent,F(1,5))
         self.assertEqual(len(list((self.root/"work").iterdir())),1)
+    def test_continuation_rejects_mismatched_identity(self):
+        runner=ProcessRunner(self.root/"work",{self.a:self.cmd,self.b:self.cmd})
+        initial=runner("task","cont:0",self.a,None,F(1))
+        for args in [("task",self.a,"wrong"),("different",self.a,initial.artifact),
+                     ("task",self.b,initial.artifact)]:
+            with self.assertRaises(ValueError):
+                runner(args[0],"cont:0",args[1],args[2],F(1))
+
     def test_timeout_preserves_reservation(self):
         runner=ProcessRunner(self.root/"work",{self.a:(sys.executable,"-c","import time; time.sleep(5)")},.1)
         with self.assertRaises(TimeoutError):

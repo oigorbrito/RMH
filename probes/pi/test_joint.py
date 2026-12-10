@@ -53,3 +53,24 @@ def test_pi_adapter_direct_diagnostics(tmp_path):
     assert json.loads(result.stdout)["artifact"]=="answer.txt"
     assert (tmp_path/"answer.txt").read_text()=="correct"
 
+
+def test_pi_native_session_resume(tmp_path):
+    """Resume a real persisted Pi session at a completed turn, across processes."""
+    a=Config(MODELS[0],HARNESSES[1])
+    commands={a:(os.environ["RMH_NODE"],str(Path(__file__).with_name("adapter.mjs").resolve()))}
+    runner=ProcessRunner(tmp_path/"work",commands,timeout=60)
+    ledger=Ledger(tmp_path/"cost.db")
+    try:
+        result=run_task("Continuation fixture","resume",a,runner,
+            lambda *args:(Action("continue",a),F(0)),F(1),F(1,4),ledger=ledger)
+        assert [e.execution for e in result.events]==["resume:0","resume:0"]
+        assert result.events[0].outcome.status=="running"
+        assert result.events[1].outcome.status=="completed"
+        workspace=tmp_path/"work/resume_0"
+        assert (workspace/"answer.txt").read_text()=="correct"
+        import json
+        msgs=json.loads((workspace/"trajectory.json").read_text())
+        assert sum(m["role"]=="user" for m in msgs)==2
+        assert ledger.totals("resume")== (F(1,5),F(0),0)
+        assert len(list((tmp_path/"work").iterdir()))==1
+    finally: ledger.close()

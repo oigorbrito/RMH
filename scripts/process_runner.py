@@ -36,6 +36,11 @@ class ProcessRunner:
         else:
             if not workspace.is_dir() or not (workspace/"state.json").is_file():
                 raise ValueError("missing continuation state")
+            state=json.loads((workspace/"state.json").read_text())
+            expected={"artifact":previous,"task":task,"model":config.model,
+                      "harness":config.harness,"status":"running"}
+            if state!=expected:
+                raise ValueError("continuation identity mismatch")
         request={"task":task,"execution":execution,"model":config.model,
                  "harness":config.harness,"previous":previous,"cap":str(cap)}
         env={"PATH":"/usr/bin:/bin","HOME":str(workspace),"LANG":"C.UTF-8"}
@@ -58,5 +63,6 @@ class ProcessRunner:
         except (ValueError,TypeError,KeyError,ZeroDivisionError) as e:
             raise RuntimeError("invalid external outcome; spend unknown") from e
         # Persist only the opaque handle; no claim that task artifacts are isolated.
-        (workspace/"state.json").write_text(json.dumps({"artifact":result.artifact}))
+        (workspace/"state.json").write_text(json.dumps({"artifact":result.artifact,"task":task,"model":config.model,
+            "harness":config.harness,"status":result.status}))
         return result
