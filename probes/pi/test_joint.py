@@ -107,3 +107,28 @@ def test_verified_conditional_joint_cascade(tmp_path,initial_model):
             assert r.events[1].kind=="joint"
     finally:
         ledger.close()
+
+@pytest.mark.parametrize("initial_model",MODELS)
+def test_mvp_configured_cli_end_to_end(tmp_path,initial_model):
+    import json, subprocess
+    settings={"task":"Create answer.txt",
+      "initial":{"model":initial_model,"harness":HARNESSES[0]},
+      "fallback":{"model":MODELS[1],"harness":HARNESSES[1]},
+      "budget":"1","attempt_cap":"1/4","verification_cap":"1/100"}
+    conf=tmp_path/"config.json"
+    conf.write_text(json.dumps(settings))
+    project=Path(__file__).resolve().parents[2]
+    result=subprocess.run([sys.executable,"-m","scripts.mvp","--config",str(conf),
+      "--run-id","demo","--work-dir",str(tmp_path/"mvp"),"--node",os.environ["RMH_NODE"]],
+      cwd=project,env={"PATH":"/usr/bin:/bin","HOME":str(tmp_path),"LANG":"C.UTF-8",
+                       "PYTHONPATH":str(project)},text=True,capture_output=True,timeout=120)
+    assert result.returncode==0,result.stderr[-4000:]
+    data=json.loads(result.stdout)
+    assert data["verified"] is True
+    count=2 if initial_model==MODELS[0] else 1
+    assert len(data["attempts"])==count
+    assert data["spent"]==str(F(count,10))
+    assert data["ledger"]=={"settled":str(F(count,10)),"unsettled":"0","pending":0}
+    if count==2:
+        assert data["attempts"][0]["verified"] is False
+        assert data["attempts"][1]["action"]=="joint"

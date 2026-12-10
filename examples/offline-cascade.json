@@ -1,0 +1,8 @@
+{
+  "task": "Create answer.txt",
+  "initial": {"model": "fixture-cheap", "harness": "mini-swe-agent@2.4.6"},
+  "fallback": {"model": "fixture-strong", "harness": "pi@1.8.0"},
+  "budget": "1",
+  "attempt_cap": "1/4",
+  "verification_cap": "1/100"
+}
