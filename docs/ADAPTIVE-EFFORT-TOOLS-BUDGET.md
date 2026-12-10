@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Adaptive effort, tool retrieval and evaluation budgets
 
 Date: 2026-12-09. Evidence: published results and repository landing-page inspection only; no execution, training or paid API. No architecture selected.

@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Budget, stopping and harness Pareto screening
 
 Date: 2026-12-09. Published evidence and aggregate arithmetic, not independent benchmark execution.

@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Model cascade ceiling control
 
 2026-12-09. Source https://github.com/latitude-dev/coding-agent-benchmark/blob/main/results/results.jsonl blob c8dadddf750e9068ca4aa5aa53935bc799db5792. Retrieved 847 records. README: common TypeScript harness, four tools, 24 steps, pristine test grading, small JavaScript projects with planted bugs; cost from models.dev token prices including cache reads, not infrastructure. Default effort settings, no controlled equal reasoning budgets. No new inference.

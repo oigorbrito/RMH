@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # HarnessMark and retry control
 
 2026-12-09. Published aggregate matrix: https://fariszr.com/benchmarks/ (Nov 29, audited Dec 1). 560 trials, 10 DeepSWE v1.1 tasks, four harnesses and six models. Three repeats for DeepSeek, GLM, Luna, Sol; one for Haiku and Opus. Authors recommend within-model comparisons. Different hosting, effort and concurrency confound cross-model inference. Costs API-equivalent, some incomplete usage, excludes superseded attempts. No new inference.

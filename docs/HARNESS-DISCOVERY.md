@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Harness discovery
 - https://alloevil.github.io/agent-harness-evals/ reports 7514 records, 94 benchmarks, 50 harnesses; aggregate source, not controlled causal evidence.
 - https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md lists 20 harnesses, matched models and reasoning effort, three attempts and public trajectories. Candidates Hermes Agent, Reasonix, oh-my-pi, fx, ZCode, Mistral Vibe, Grok Build, Antigravity CLI. Also ForgeCode, Meta-Harness, TongAgents, SageAgent, CodeBrain, Codelia from TB2 catalogs. Individual implementation availability pending.

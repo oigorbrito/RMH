@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Joint model/harness cascade: aggregate bounds
 
 2026-12-09. Source https://github.com/garrytan/g-harness-evals/blob/main/docs/benchmarks/2026-11-16-frontier-shootout/results/analysis/analysis.json blob 0fa572f056494dece0ed548dcd40a7dabd928c65. Retrieved and parsed via GitHub connector. 6530 records reported across study; only aggregate cells accessible here. Restrict Terminal-Bench 2.1 cells to 156 scored trials (52 tasks x 3); excluded incomplete cells. Historical listed token prices, not total infrastructure costs. Published aggregates, not raw pairing or new benchmark.

@@ -22,3 +22,7 @@ Before modifying code or documentation:
 8. Do not add any security, release, architecture, or compliance claim without versioned or externally verifiable supporting evidence.
 9. Prefer the smallest change that closes a documented gap. Do not add controls for appearance only.
 10. After material project changes, rerun the harness and tests.
+
+## RMH-specific scope
+
+Read `docs/RMH-RESEARCH.md` and `docs/ECONOMIC-ELIMINATION-GATE.md` before research changes. The research plan is the sole current direction; historical evidence records do not prescribe next steps. Do not select mandatory providers, models or harnesses without comparative evidence. No paid inference, training or merge without explicit authorization.

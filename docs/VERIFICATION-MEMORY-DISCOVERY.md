@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** Dated observations, CI status, limitations and former next steps are preserved for provenance. See [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md) for current decisions.
+
 # Verification, memory and collaboration discovery
 Screening of public reported experiments; not independent reproduction.
 - https://github.com/zkjzou/SWE-Verifier — MiniMax M2.7 75.47 -> 77.20% at 1.09x cost; DeepSeek V4 Flash 72.60 -> 74.27% at 1.13x cost. Verifies <4% steps. Code/model/data claimed available.

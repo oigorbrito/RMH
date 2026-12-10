@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Paired harness cascade replay
 
 2026-12-09. Source: https://github.com/KonghaYao/frontier-harness-eval/blob/main/results/eval-data.json, Git blob SHA 00ce29e31de583bfdaf7d1e222f9ca30802b66f4; generated_at 2026-08-22T16:04:57.538734+00:00. Kimi K3, 30 tasks (21 Terminal-Bench, 9 DeepSWE), 12 configurations, 360 records. Downloaded via GitHub connector and parsed directly. Source README https://github.com/KonghaYao/frontier-harness-eval. No model calls. Historical, selection on evaluation data, not independently executed cascade.

@@ -1,29 +1,49 @@
-# RMH — research gate (2026-12-09)
-Goal: minimize total cost per correctly solved programming task subject to an explicit resolution floor. No architecture selected. Pi is the baseline. One provider at a time; no paid inference or training without authorization.
-## Evidence ledger
-The following are inherited reported results from the conversation, not independently reproduced in this repository. Revalidate source, versions, task IDs, repetitions, effort, tokens/cache, latency and costs before using for a final decision. Missing fields remain unknown.
-| Study | Reported observation | Source |
-|---|---|---|
-| HarnessTax | Pi Luna 76.7%, $0.063/acerto vs Codex 72.2%, $0.093 | https://harnesstax.github.io/ |
-| FreeHand | Astra FreeHand 57.1%, $5.85 vs Pi 51.1%, $7.95 | primary source pending |
-| Jev | Pi cascade 56.76%, $0.747 vs strong 52.70%, $1.168; cheap baseline missing | https://jevagentharness.github.io/data/tb2.json |
-| Switchyard | GLM fixed 74.16%, relative CPA 49.8%; classifier 79.4%, 71.2% | https://docs.nvidia.com/nemo/switchyard/evaluate-and-tune/benchmarks |
-| TwinRouterBench | trained UncommonRoute 75%, $0.342 vs Opus 74%, $0.740; cheap baselines missing | https://github.com/CommonstackAI/TwinRouterBench |
-| Relay-Router | Luna 67.6%, relative execution cost 5%; Relay 73.8%, 50%; Sol 75.5%, 100% | https://arxiv.org/abs/2612.10269 |
-| Kaiserauer | Sonnet $0.099/acerto vs Haiku $0.239 and router $0.129 | https://akaiserauer.com/research/model-routing |
-| jev-router | Luna fixed 32/36 vs tuned router 30/36; external judge | https://github.com/FrancoisChastel/jev-router |
-| ACRouter | updated GPT-5.4 75%, $0.311 vs router 62.5%, $0.482; noncontemporaneous | https://github.com/mdwoicke/llm-agent-as-a-router |
-| RouteMatrix | CARROT 74%, $0.05/task vs Sol 82%, $0.09/task; retrospective | https://arxiv.org/abs/2612.09311 |
-| Finding the Right Fit | harness ranking varies by model; paired data pending | https://github.com/liyix/finding-the-right-fit |
-| HM-Router | quality routing; monetary implementation unconfirmed | https://github.com/hmarkc/HM-Router |
-| Switchyard OpenAI | DeepSWE Luna 212/339; strong-plan/cheap-execute 235/339; Astra 245/339 | https://docs.nvidia.com/nemo/switchyard/evaluate-and-tune/benchmarks |
-Other candidates: Switchcraft, FrugalGPT, LLM Routing Engine, Cascade Routing ETH, The Trinity, CodeRouter, OptiFlume. Full provenance and raw data pending.
-## Offline gate
-1. Pin upstream Switchyard commit and inspect its actual test commands and CI; do not assume a version tag.
-2. Run upstream tests without provider credentials; use loopback mock endpoints, block external inference. Record commit, commands, exit status and logs.
-3. Verify single-provider configuration, streaming/tool-call fidelity, session isolation, handoff, cache accounting, unknown cost handling and failure escalation. Test both provider protocols independently.
-4. Compare Jev and fixed Pi; no custom router implementation.
-5. Keep economic tests separate from integration tests. Synthetic fixtures cannot establish real resolution or savings.
-Resolution floor remains undecided; report Pareto frontier. No merge without explicit approval.
-## Status
-Upstream compilation, mock integration and paired dataset analysis not executed. No operational approval. Repository canonical harness and unittest must run before readiness claims.
+# RMH — current research plan and evidence index
+
+Status: exploration, 2026-12-10. This is the sole normative research direction; AGENTS.md governs repository evidence and safety. No provider, model, harness or router is mandatory. Prefer the simplest economically defensible configuration; a single provider is a simplifying candidate, not a constraint. Neither Pi nor any other agent is a mandatory baseline. No arbitrary resolution floor: report the cost/resolution frontier and compare at equal resolution or budget. No paid inference, training or merge without authorization.
+
+## Current gate
+
+Compare (1) fixed configuration, (2) same-configuration retry or recovery, (3) model-only cascade, (4) harness-only cascade, (5) joint cascade. Same tasks, verifier, versions, effort, attempt budget and cost accounting. A more complex strategy must offer incremental economic or quality value over simpler alternatives; do not globally eliminate a point-dominated harness without examining complementarity. Measure adapter code, dependencies, runtime, state transfer, maintenance and classifier overhead; LOC is not sufficient. Prefer external process or SDK, no mandatory fork, third stage, session migration, initial router or multiple classifiers.
+
+Use historical list prices for observed costs, and separately reprice input/cache/output under uniform within-provider tariffs as a sensitivity scenario. Equal token prices do not imply equal run costs. Do not infer independence of failures, add gains across studies, treat oracle replay as deployment, or treat classifier AUC as success rate. Bootstrap by task and evaluate policies on held-out tasks when possible. Include failed attempts and report missing data explicitly.
+
+## Defensible findings
+
+- [Economic elimination gate](ECONOMIC-ELIMINATION-GATE.md): all 20 historical paired harness cascades, only 1 improves its first-stage CPA (Codex -> Exo, 20 to 22/30; CPA 3.4683 to 3.4385; overhead ceiling 0.02187/task). Pi -> Exo matches fixed Codex at 20/30 with 22.45% lower CPA. No repeated-run control; 1/20 is a sample count, not a probability.
+- [Model replay](PAIRED-CASCADE-REPLAY.md): Haiku -> Opus 395/500 vs Opus 384/500; CPA 0.859 vs 0.982. GPT mini -> GPT-5.2 383/500 vs 364/500; CPA 0.414 vs 0.651. Oracle restart only, historical tariffs, not comparable directly to harness replay.
+- [Jev paired results](STATIC-COMPARISON.md): external dynamic routing, economic gains in reported arms; mini-SWE loses two successes, Terminus-2 timeout confound, no cheap-only control in the inspected CSVs. No claim of classifier confusion matrix.
+- [Same-model recovery](RETRACE-RECOVERY-ECONOMICS.md): published RETRACE approximate CPA improvements with rounded costs; same-model recovery is a required competitor.
+- [Verifier economics](VERIFIER-ECONOMIC-GATE.md): theoretical imperfect detection and replacement model; StopLoss early stopping evidence not a validated recovery policy.
+- [Joint bounds](JOINT-CASCADE-AGGREGATE-BOUNDS.md): aggregate limits only. No joint switch verified.
+- [Integration](ECONOMIC-ELIMINATION-GATE.md): FrontierHarness v1.1 generic 91-line adapter plus Harbor and config; does not implement dynamic switching. Raw v1.1 records not recovered, not a blocker.
+
+## Evidence index (historical, not directives)
+
+- [ADAPTIVE-EFFORT-TOOLS-BUDGET](ADAPTIVE-EFFORT-TOOLS-BUDGET.md)
+- [BUDGET-STOPPING-HARNESS-PARETO](BUDGET-STOPPING-HARNESS-PARETO.md)
+- [CONTROLLED-HARNESS-ECONOMICS](CONTROLLED-HARNESS-ECONOMICS.md)
+- [EXPANDED-CANDIDATES](EXPANDED-CANDIDATES.md)
+- [HANDOFF-ROUTING-DECISION-AUDIT](HANDOFF-ROUTING-DECISION-AUDIT.md)
+- [HARNESS-DISCOVERY](HARNESS-DISCOVERY.md)
+- [HARNESSMARK-AND-RETRY-CONTROL](HARNESSMARK-AND-RETRY-CONTROL.md)
+- [JOINT-CASCADE-AGGREGATE-BOUNDS](JOINT-CASCADE-AGGREGATE-BOUNDS.md)
+- [MODEL-CASCADE-CEILING-CONTROL](MODEL-CASCADE-CEILING-CONTROL.md)
+- [OPEN-VERIFIER-CANDIDATES](OPEN-VERIFIER-CANDIDATES.md)
+- [PAIRED-CASCADE-REPLAY](PAIRED-CASCADE-REPLAY.md)
+- [PAIRED-HARNESS-CASCADE-REPLAY](PAIRED-HARNESS-CASCADE-REPLAY.md)
+- [RETRACE-RECOVERY-ECONOMICS](RETRACE-RECOVERY-ECONOMICS.md)
+- [ROUTER-BASELINE-ECONOMIC-GATE](ROUTER-BASELINE-ECONOMIC-GATE.md)
+- [ROUTER-CASCADE-FOCUSED-EVIDENCE](ROUTER-CASCADE-FOCUSED-EVIDENCE.md)
+- [STATIC-COMPARISON](STATIC-COMPARISON.md)
+- [STRATEGY-DISCOVERY](STRATEGY-DISCOVERY.md)
+- [SWEBENCH-CATALOG](SWEBENCH-CATALOG.md)
+- [TERMINAL-REBENCH-DISCOVERY](TERMINAL-REBENCH-DISCOVERY.md)
+- [VERIFICATION-MEMORY-DISCOVERY](VERIFICATION-MEMORY-DISCOVERY.md)
+- [VERIFIER-ECONOMIC-GATE](VERIFIER-ECONOMIC-GATE.md)
+
+## Next actions
+
+Recover matched repeated trials from any eligible public source; compare retry vs switch with identical budgets; estimate actionable recovery probability, false escalation, overhead and destination quality. Prioritize model-only and same-model recovery evidence, keep harness-only and joint alternatives contingent on gain. Audit upstream interfaces only for economically viable candidates. No benchmark source is mandatory. Report blockers without stopping independent fronts. No implementation winner or production readiness.
+
+Previous plan is preserved in Git history at commit c3601c29c922b305c260550a8bb0a368ee7746c3 (Pi mandatory baseline and old integration sequence are superseded). Dated CI results in evidence records apply only to their exact commits; check PR #1 head for current CI.

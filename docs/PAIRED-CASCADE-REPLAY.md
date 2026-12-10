@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Paired cascade replay
 Source tree https://github.com/SWE-bench/experiments/tree/main/evaluation/verified ; tree fcc2f1f12f0299b330de3e18688bfa29a0a902c5 previously enumerated. Read eight 20260217_mini-v2.0.0_* per_instance_details.json files via raw GitHub. Join by task ID; 500 matched tasks per pair. Cost = sum first attempt plus second independent attempt only where first resolved=false. Success = union. Perfect failure oracle, not deployable policy, no verifier cost, no context reuse, no new inference.
 | First | Second | Both | First only | Second only | Neither | Replay USD | CPA |

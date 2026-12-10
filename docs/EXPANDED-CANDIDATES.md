@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Expanded candidate discovery — 2026-12-09
 Discovery only, not operational approval. Published claims require provenance, execution/replay distinction, comparable baselines, raw artifacts and CI audit.
 - Agent Cost Optimizer: https://huggingface.co/narcolepticchicken/agent-cost-optimizer/blob/29c4a800a2959471fca85da87edb095ecc089474/README.md — 416/500 $86.33 cascade, 391/500 $158.34 frontier, 420/500 $196.77 frontier retry. Verify oracle/replay assumptions first.

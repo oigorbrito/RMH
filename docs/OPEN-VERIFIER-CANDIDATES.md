@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # Open verifier candidates
 Static inspection, not execution. Pinned repository trees:
 - FujitsuResearch/kozuchi-mini-swe-agent b6a1a1dcec904383648827a0eb8413ad8ce8fbf6: 15 test modules, no .github/workflows entries found. Read kozuchi_agent/tts_xcheck_selector.py and tests/test_tts.py. JSON stdin/stdout, standard library, weighted F2P/P2P rates (defaults .3/.7), shortest patch tie-break. Missing evidence can fall back to shortest patch; integration merge_predictions supports xcheck_allow_fallback=False and test for skipping unscored instance. Selector ranks existing evidence, not a verifier producing evidence. Test files not executed. https://blog-en.fltech.dev/entry/2026/04/07/swebench reports 374/500 with Qwen3.5-27B TTS@8, no fine-tuning; total cost unknown, selector contribution not isolated. Cross-test generation and execution cost must count.

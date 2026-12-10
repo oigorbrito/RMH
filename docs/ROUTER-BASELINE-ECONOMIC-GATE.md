@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** Dated observations, CI status, limitations and former next steps are preserved for provenance. See [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md) for current decisions.
+
 # Router baseline economic gate
 
 2026-12-09. Published evidence and arithmetic only. No new benchmark, paid API, training or merge. Pi is not a mandatory baseline. Compare against fixed models and simple policies on identical tasks and provider-eligible pools.

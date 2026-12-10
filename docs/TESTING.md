@@ -9,7 +9,7 @@ python -m unittest discover -s tests -v
 
 ## Current test scope
 
-This template tests only the harness itself. Add your stack-specific tests and verification commands (e.g., `pytest`, `npm test`, `go test`, `dotnet test`, `cargo test`) as implementation emerges.
+The repository tests its verification harness and synthetic economic arithmetic (`tests/test_economic_gate.py`). These checks do not establish empirical resolution, cost savings or deployed routing. The separate Switchyard offline workflow checks pinned upstream code when executed; verify its exact run before making claims. No paid inference is required for canonical checks.
 
 ## Maturity trigger
 

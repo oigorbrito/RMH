@@ -6,15 +6,15 @@ This file starts intentionally small. It must describe the observed architecture
 
 ## Purpose
 
-TBD.
+Research and offline economic evaluation of model/harness decision strategies.
 
 ## System boundary
 
-TBD.
+Current repository contains research records, arithmetic tests and repository verification infrastructure. No production router, agent runtime, provider integration or migration mechanism is established.
 
 ## Components
 
-None established yet.
+Repository verification scripts, synthetic economic tests, research ledger and an upstream Switchyard offline-test workflow (execution status must be checked separately).
 
 ## External interfaces
 
@@ -36,3 +36,5 @@ Not yet established.
 ## Decision log
 
 Record material architectural decisions in version control, here or in dedicated ADR files when the number/complexity of decisions warrants it.
+
+Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagrams and external components are not implemented architecture.

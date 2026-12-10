@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** Dated observations, CI status, limitations and former next steps are preserved for provenance. See [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md) for current decisions.
+
 # Router and cascade focused evidence
 
 2026-12-09. Scope: router and/or cascade economics, not harness ranking. Pi is one possible integration environment, not mandatory baseline. Fixed model configurations on identical tasks are economic controls. No architecture selected.

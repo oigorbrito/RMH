@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** Dated observations, CI status, limitations and former next steps are preserved for provenance. See [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md) for current decisions.
+
 # SWE-bench catalog discovery
 Source https://github.com/SWE-bench/experiments/tree/main/evaluation/verified ; tree SHA fcc2f1f12f0299b330de3e18688bfa29a0a902c5 contains 182 entries. Not 182 unique projects.
 Candidates: Live-SWE-agent, Salesforce SAGE, SWE-Fixer, Lingma Agent, R2E-Agent, Co-PatcheR, MCTS-Refine, Learn by Interact, Skywork-SWE, AgentScope, Prometheus, AppMap Navie, Composio SWEKit, Refact Agent, Sonar Foundation Agent. Submission existence only; individual audit pending.

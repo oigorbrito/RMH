@@ -1,3 +1,5 @@
+> **Evidence record — not current instructions.** Dated observations, CI status, limitations and former next steps are preserved for provenance. See [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md) for current decisions.
+
 # Verifier economic gate
 Paired SWE-bench data from previous replay. Uniform conditional detection r and false escalation f; second attempt replaces first. Expected successes S+r*T-f*E; cost A+r*C+f*D+500*v. A first total; C second costs on first failures; D second costs on first successes; T second-only successes; E first-only successes. Haiku/Opus A=165.46221805 C=173.90758425 D=203.04641425 S=333 T=62 E=11; GPT mini/5.2 A=23.60060955 C=134.94234495 D=101.8411639 S=281 T=102 E=19. At r=.9 f=.1 expected success 387.7/500 and 370.9/500, CPA .882857 and .418530, verifier budget per task .076605 and .172078 vs fixed strong. Uniformity is hypothetical, not measured. No early termination savings included.
 ## StopLoss

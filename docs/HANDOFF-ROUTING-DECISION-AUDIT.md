@@ -1,6 +1,8 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
 # RMH technical handoff — routing decision audit
 
-2026-12-09 (Brazil). Supersedes prior scope and metric interpretations, preserves historical ledgers. Objective: empirically minimize cost per correctly resolved coding task using model and/or harness routing/cascades. Fixed configurations are controls; Pi is not mandatory. No architecture selected, no arbitrary resolution floor. No paid inference, training, merge or new operational benchmark. IMPLEMENTED != EXECUTED, EXECUTED != VERIFIED.
+2026-12-09 (Brazil). Historical handoff; does not supersede the current research plan. Objective: empirically minimize cost per correctly resolved coding task using model and/or harness routing/cascades. Fixed configurations are controls; No provider, model or harness is mandatory. No architecture selected, no arbitrary resolution floor. No paid inference, training, merge or new operational benchmark. IMPLEMENTED != EXECUTED, EXECUTED != VERIFIED.
 
 ## Repository
 PR #1 confirmed open, draft, mergeable, unmerged; pre-handoff head 62a8f0ffac85cce0aeaf6e1f45006249bab2f67b, 23 commits. PR CI run 48443690573 success. AGENTS.md and required state/maturity/architecture/testing documents read. New commit CI and local canonical checks not verified. CI does not establish economic validity.
