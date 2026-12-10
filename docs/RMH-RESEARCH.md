@@ -96,3 +96,5 @@ Codemode CI 48489916363 failed at ESM import because the 1.9 Tool Search depends
 
 ### G4 observable historical decision screen
 See [OBSERVABLE-DECISION-SCREEN.md](OBSERVABLE-DECISION-SCREEN.md): deterministic post-attempt controls on pinned FrontierHarness and Jev data, no oracle input. Exception recall differs from conditional recovery; actual Jev routed arms remain direct controls. Results exploratory, no winner selected. Expanded Pi/mini clean-restart matrix; CI pending on new commit. Continuation through actual SDKs remains GAP.
+
+G4/G3 update: 2d90449 CI all four green; native Pi upstream example locally exercised unchanged with scripted registry (initial complexity classification, edit-triggered phase change, fallback). See observable decision screen. Native/external policy economics still not comparable without matched real trajectories.

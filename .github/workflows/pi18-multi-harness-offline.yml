@@ -44,6 +44,9 @@ jobs:
       - name: Test Codemode replacement without external network
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin "$4" probes/pi/test-codemode-backport.mjs' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$(command -v node)"
+      - name: Test upstream native Jev policy without external network
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin "$4" --experimental-strip-types probes/pi/test_native_router.mjs' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$(command -v node)"
       - name: Execute both upstream agents without external network
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1" RMH_NODE="$5" "$4" -m pytest -q probes/pi/test_joint.py' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"
