@@ -1,0 +1,155 @@
+name: pi18-multi-harness-offline
+on:
+  pull_request:
+    paths:
+      - 'probes/**'
+      - 'scripts/**'
+      - 'requirements/**'
+      - '.github/workflows/pi18-multi-harness-offline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: Install pinned packages
+        run: |
+          node --version
+          node -e '
+            if (Number(process.versions.node.split(".")[0]) < 22)
+              process.exit(1)'
+          npm ci --prefix probes/pi --no-audit --no-fund
+          python -m venv "$RUNNER_TEMP/agents"
+          "$RUNNER_TEMP/agents/bin/python" -m pip install \
+            --require-hashes --only-binary=:all: -r requirements/mini.lock
+          npm ls --prefix probes/pi --depth=0
+          "$RUNNER_TEMP/agents/bin/python" -m pip freeze
+      - name: Test Pi 1.9 MCP regressions without external network
+        run: |
+          sudo unshare --net -- bash -c '
+            set -eu
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin \
+              "$4" probes/pi/test-mcp-backports.mjs
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" \
+            "$(command -v node)"
+      - name: Test Pi 1.9 Codemode regressions without external network
+        run: |
+          sudo unshare --net -- bash -c '
+            set -eu
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin \
+              "$4" probes/pi/test-codemode-backport.mjs
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" \
+            "$(command -v node)"
+      - name: Test upstream native Jev policy without external network
+        run: |
+          sudo unshare --net -- bash -c '
+            set -eu
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin \
+              "$4" --experimental-strip-types probes/pi/test_native_router.mjs
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" \
+            "$(command -v node)"
+      - name: Execute both upstream agents without external network
+        run: |
+          sudo unshare --net -- bash -c '
+            set -eu
+            ip link set lo up
+            cd "$1"
+            exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin \
+              PYTHONPATH="$1" RMH_NODE="$5" "$4" -m pytest -q \
+              probes/pi/test_joint.py
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" \
+            "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"
+      - name: Run configured offline MVP entrypoint without external network
+        run: |
+          sudo unshare --net -- bash -c '
+            set -eu
+            ip link set lo up
+            cd "$1"
+            runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin \
+              PYTHONPATH="$1" "$4" -m scripts.mvp \
+              --config examples/offline-cascade.json --run-id mvp-ci \
+              --work-dir "$3/rmh-mvp" --node "$5" > "$3/rmh-mvp.json"
+          ' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" \
+            "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"
+      - name: Check MVP result
+        run: |
+          "$RUNNER_TEMP/agents/bin/python" - "$RUNNER_TEMP/rmh-mvp.json" <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          attempts = [(a["model"], a["harness"]) for a in r["attempts"]]
+          assert r["verified"] is True
+          assert r["spent"] == "1/5"
+          assert attempts == [
+              ("fixture-cheap", "mini-swe-agent@2.4.6"),
+              ("fixture-strong", "pi@1.9.0"),
+          ]
+          assert r["ledger"]["pending"] == 0
+          PY
+  windows-mvp:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install hash-locked Windows fixture dependencies
+        run: |
+          python -m venv "$env:RUNNER_TEMP\agents"
+          $python = "$env:RUNNER_TEMP\agents\Scripts\python.exe"
+          python --version
+          & $python -m pip install --require-hashes --only-binary=:all: `
+            -r requirements/mini-windows.lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm ci --prefix probes/pi --no-audit --no-fund
+      - name: Run repository tests on Windows
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          $python = "$env:RUNNER_TEMP\agents\Scripts\python.exe"
+          & $python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run offline mini-to-Pi MVP smoke
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          $python = "$env:RUNNER_TEMP\agents\Scripts\python.exe"
+          $work = Join-Path $env:RUNNER_TEMP 'rmh-mvp'
+          $resultFile = Join-Path $env:RUNNER_TEMP 'rmh-mvp-result.json'
+          $node = (Get-Command node).Source
+          & $python -m scripts.mvp `
+            --config examples/offline-cascade.json `
+            --run-id windows-ci --work-dir $work --node $node > $resultFile
+          if ($LASTEXITCODE -ne 0) { throw "MVP smoke exited $LASTEXITCODE" }
+          $result = Get-Content -Raw $resultFile | ConvertFrom-Json
+          $a = $result.attempts
+          $ok = $result.verified -eq $true -and $result.spent -eq '1/5' `
+            -and $a.Count -eq 2 `
+            -and $a[0].model -eq 'fixture-cheap' `
+            -and $a[0].harness -eq 'mini-swe-agent@2.4.6' `
+            -and $a[1].model -eq 'fixture-strong' `
+            -and $a[1].harness -eq 'pi@1.9.0' `
+            -and $result.ledger.pending -eq 0
+          if (-not $ok) {
+            throw ('MVP smoke did not match the expected two fixture ' +
+              'attempts, spend, verification, and ledger state')
+          }

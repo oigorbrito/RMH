@@ -1,0 +1,13 @@
+# RMH configured offline cascade
+
+A single entry point accepts a configuration, runs the original mini-SWE and Pi fixture adapters, independently checks each completed answer and decides whether to stop or restart once. It prints JSON with attempt identities, model/harness, verification, observed fixture costs and ledger totals. `examples/offline-cascade.json` configures fixed, retry, model-only, harness-only and joint alternatives and uses `choose_action` / `expected_incremental_value` with explicitly synthetic, fixture-only estimates. The policy sees only the completed attempt and its independent verification; it does not read the benchmark's hidden final label. Missing estimates conservatively mean stop. An already-correct first attempt stops.
+
+After installing the exact locked SDK dependencies (Pi 1.9.0, no source patches) as in .github/workflows/pi18-multi-harness-offline.yml:
+
+```bash
+PYTHONPATH="$PWD" python -m scripts.mvp --config examples/offline-cascade.json --run-id demo1 --work-dir /tmp/rmh-demo --node "$(command -v node)"
+```
+
+Use a unique run ID per workspace: the durable ledger rejects duplicate IDs. Exit 0 means the final fixture output passed independent verification, 2 means no verified success, 1 means invalid configuration or execution failure. A timeout or malformed result can leave unknown spend reserved; do not retry automatically. Fixture costs are not API invoices. Fixture mode does not load credentials. The simulator-only mode sends only a synthetic bearer to the local loopback server; it never loads or sends a real key.
+
+Fixture-only mode accepts `Create answer.txt` and the two fixture model IDs. The optional `provider_simulation` mode accepts the same task, numeric-loopback HTTP only, and the two dated OpenRouter profile IDs; it invokes the pinned SDKs but cannot reach the real provider. Details and current gaps are in [OPENROUTER-SIMULATOR-VALIDATION.md](OPENROUTER-SIMULATOR-VALIDATION.md). The configured incremental success deltas and costs are synthetic placeholders chosen to exercise economic selection, not measured probabilities or estimates of real recovery. The fixture verifier compares a file with its known answer and must be replaced by an independently configured task evaluator for real workloads. ProcessRunner is not a sandbox and does not enforce actual provider spending. No live provider adapter, real economic benefit or CPA claim, or production readiness is established. The generic candidate runtime supports continuation only when an injected runner reports a live state; current Mini/Pi adapters are clean-restart-only and reject continuation configuration. Any real provider run requires further human authorization. This smoke verifies wiring, not model quality.

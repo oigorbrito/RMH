@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-10",
+  "scope": "published latest GitHub releases, not global candidate inventory or installed binary attestations",
+  "harnesses": [
+    {
+      "name": "Pi",
+      "version": "1.9.0",
+      "historical": "1.4.0",
+      "release": "https://github.com/earendil-works/pi/releases/tag/v1.9.0",
+      "manifest_blob": "cb3276fdf47093d0e46c7487040d5820cef7a7ae",
+      "status": "release verified; no binary probe",
+      "integration_baseline": "1.9.0",
+      "baseline_manifest_blob": "cb3276fdf47093d0e46c7487040d5820cef7a7ae",
+      "superseded_integration_baseline": "1.8.0",
+      "superseded_baseline_manifest_blob": "78fda0b03a2ae3a51fdaa6b9d861989aff52f2af"
+    },
+    {
+      "name": "mini-SWE-agent",
+      "version": "2.4.6",
+      "historical": "2.0.0",
+      "release": "https://github.com/SWE-agent/mini-swe-agent/releases/tag/v2.4.6",
+      "version_blob": "8dbc904c36c3ed31b3c7d9697e44dbf0cf6c0e87",
+      "agent_blob": "ca310e37d7c61888c576f73f5e1790ac769407b1",
+      "status": "release verified; SDK probe added"
+    },
+    {
+      "name": "Codex",
+      "version": "0.175.0",
+      "historical": "0.164.0",
+      "release": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "status": "release verified; no binary probe"
+    }
+  ],
+  "models": [],
+  "pending": [
+    "remaining candidates",
+    "package digests and model IDs/snapshots",
+    "current provider tariffs",
+    "second actual harness adapter"
+  ]
+}

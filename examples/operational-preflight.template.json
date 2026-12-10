@@ -1,0 +1,50 @@
+{
+  "status": "NOT_AUTHORIZED",
+  "execution_enabled": false,
+  "provider": {
+    "name": null,
+    "endpoint": null,
+    "credential_env_var": null
+  },
+  "model": {
+    "id": null,
+    "snapshot": null,
+    "tariffs_per_million_tokens": {
+      "input": null,
+      "cached_input": null,
+      "output": null
+    },
+    "currency": "USD",
+    "tariff_source": null,
+    "tariff_checked_at": null
+  },
+  "limits": {
+    "per_attempt_usd": null,
+    "total_usd": null,
+    "provider_enforced_total_cap": false,
+    "max_input_tokens_per_call": null,
+    "max_output_tokens_per_call": null,
+    "timeout_seconds": null,
+    "max_concurrency": null,
+    "max_attempts_per_task": null
+  },
+  "task_set": {
+    "manifest": null,
+    "revision_or_digest": null,
+    "task_ids": []
+  },
+  "isolation": {
+    "runner": null,
+    "image_digests": [],
+    "network_allowlist": [],
+    "independent_verifier": null,
+    "artifact_retention": null,
+    "kill_and_timeout_evidence": null
+  },
+  "approval": {
+    "maintainer": null,
+    "record": null,
+    "approved_at": null,
+    "paid_inference_authorized": false
+  }
+}

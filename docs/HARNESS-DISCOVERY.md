@@ -1,0 +1,8 @@
+> **Evidence record — not current instructions.** The observations, dated CI status, limitations and former next steps below are preserved for provenance. For the sole current direction and updated status, see [RMH research plan](RMH-RESEARCH.md) and [economic gate](ECONOMIC-ELIMINATION-GATE.md).
+
+# Harness discovery
+- https://alloevil.github.io/agent-harness-evals/ reports 7514 records, 94 benchmarks, 50 harnesses; aggregate source, not controlled causal evidence.
+- https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md lists 20 harnesses, matched models and reasoning effort, three attempts and public trajectories. Candidates Hermes Agent, Reasonix, oh-my-pi, fx, ZCode, Mistral Vibe, Grok Build, Antigravity CLI. Also ForgeCode, Meta-Harness, TongAgents, SageAgent, CodeBrain, Codelia from TB2 catalogs. Individual implementation availability pending.
+- https://github.com/elvinagam/coding-harness-benchmark/tree/bb237ca33bdab2903d3d4dcdb83820db16974169 : inspected tree and BENCHMARK_RESULTS.md. README short GLM-5.2 suite: Pi 8/8 $0.3345, OpenCode 8/8 $0.5711, OpenHands 8/8 $1.2489. Freight Sonnet 4.6 single vs multi: Pi 4/9 vs 6/9 criteria, OpenHands 6/9 vs 6/9. Multi-agent >=21–22M tokens vs 2–3M single. Partial criteria not task success. Public runner tests for provider ledger, streaming, usage, cache calibration, diff metrics; no GitHub workflow found in inspected tree. Raw records not independently audited.
+- LemonHarness and Polaris TB2 multi-model entries have no cost on official leaderboard https://www.tbench.ai/?version=2.0 ; not economic evidence.
+No new operational tests, paid inference, training or merge. Next inspect Harness Leaderboard raw data and identify open implementations; retain unknowns.
