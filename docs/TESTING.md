@@ -34,6 +34,8 @@ Ledger tests cover persistence, duplicate identities, unknown spend and recorded
 
 `mini-upstream-offline` workflow installs exact published mini-SWE-agent 2.4.6, logs dependencies and executes the actual agent loop using deterministic model responses inside a network namespace. Checks independent file result, trajectory and ledger. Verify workflow before claiming executed.
 
+`pi18-multi-harness-offline` also runs the configured `scripts.mvp` CLI against the mini/Pi fixtures in a network namespace and asserts a verified two-attempt result with no unsettled ledger entries. This CI step is not locally verified until its workflow run is observed.
+
 `pi18-multi-harness-offline` installs exact Pi 1.8.0 and mini 2.4.6 and tests joint restart with actual tool execution under loopback-only namespace. Verify CI before claiming execution.
 
 Pi joint CI 48487522277 passed two tests; canonical 48487522225 passed 42. New MCP regression probe must be verified on its own head.

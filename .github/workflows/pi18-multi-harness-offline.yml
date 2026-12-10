@@ -52,3 +52,6 @@ jobs:
       - name: Execute both upstream agents without external network
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1" RMH_NODE="$5" "$4" -m pytest -q probes/pi/test_joint.py' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"
+      - name: Run configured offline MVP entrypoint without external network
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1" "$4" -m scripts.mvp --config examples/offline-cascade.json --run-id mvp-ci --work-dir "$3/rmh-mvp" --node "$5" > "$3/rmh-mvp.json"; "$4" -c '\''import json,sys; r=json.load(open(sys.argv[1])); assert r["verified"] is True and len(r["attempts"]) == 2 and r["ledger"]["pending"] == 0'\'' "$3/rmh-mvp.json"' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"
