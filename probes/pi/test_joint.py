@@ -2,7 +2,7 @@ import os,sys
 import pytest
 from pathlib import Path
 from fractions import Fraction as F
-from scripts.candidate_runtime import Config,Action,run_task
+from scripts.candidate_runtime import Config,Action,Verification,run_task
 from scripts.process_runner import ProcessRunner
 from scripts.cost_ledger import Ledger
 
@@ -74,3 +74,36 @@ def test_pi_native_session_resume(tmp_path):
         assert ledger.totals("resume")== (F(1,5),F(0),0)
         assert len(list((tmp_path/"work").iterdir()))==1
     finally: ledger.close()
+
+@pytest.mark.parametrize("initial_model",[MODELS[0],MODELS[1]])
+def test_verified_conditional_joint_cascade(tmp_path,initial_model):
+    first=Config(initial_model,HARNESSES[0])
+    second=Config(MODELS[1],HARNESSES[1])
+    base=Path(__file__).resolve().parents[1]
+    commands={first:(sys.executable,str(base/"mini/adapter.py")),
+              second:(os.environ["RMH_NODE"],str(base/"pi/adapter.mjs"))}
+    runner=ProcessRunner(tmp_path/"work",commands,timeout=60)
+    ledger=Ledger(tmp_path/"cost.db")
+    calls=[]
+    def verifier(task,execution,config,outcome,cap):
+        # Fixture-only independent check of produced file; no model-provided verdict.
+        assert outcome.artifact=="answer.txt"
+        path=tmp_path/"work"/execution.replace(":","_")/"answer.txt"
+        calls.append(execution)
+        return Verification(path.read_text()=="correct",F(1,100))
+    def policy(config,outcome,verdict,cap):
+        return (Action("stop") if verdict.passed else Action("joint",second),F(0))
+    try:
+        r=run_task("Create answer.txt","verified",first,runner,policy,F(1),F(1,4),
+                   ledger=ledger,verifier=verifier,verification_cap=F(1,100))
+        count=1 if initial_model==MODELS[1] else 2
+        assert len(r.events)==count
+        assert len(calls)==count
+        assert r.events[-1].verification.passed
+        assert r.spent==F(11*count,100)
+        assert ledger.totals("verified")== (r.spent,F(0),0)
+        if count==2:
+            assert not r.events[0].verification.passed
+            assert r.events[1].kind=="joint"
+    finally:
+        ledger.close()

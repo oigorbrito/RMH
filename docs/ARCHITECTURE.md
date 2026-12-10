@@ -67,3 +67,5 @@ Ledger reservation now also refuses all subsequent reservations for a run with a
 Pi SDK fixture installation uses a committed npm lockfile; 1.9 backport archive hashes are verified before extraction. This pins the npm fixture graph and downloaded archives, not a supported upstream hybrid distribution or a full Python/environment lock.
 
 Mini and Jev offline probes share hash-verified Python wheel locks in requirements/ (mini lock also feeds Pi joint workflow), scoped to Linux x86_64 and CPython 3.12.16. This does not pin the GitHub runner image or establish provider budget enforcement.
+
+Candidate runtime optionally invokes an injected independent verifier on every completed attempt, including the last; its boolean verdict and cost are recorded on the event. The decision policy receives that verdict and may stop or request a transition. The ledger reserves and settles verifier fees separately. A verifier exception leaves unknown spend pending; inadequate verification budget returns an explicit unverified result. Verifier trust, isolation and provider-side hard caps remain external responsibilities.
