@@ -7,6 +7,8 @@ python scripts/harness.py
 python -m unittest discover -s tests -v
 ```
 
+SQLite tests must explicitly close read connections; the connection context manager only commits or rolls back. This matters on Windows, where an open handle prevents temporary database cleanup.
+
 ## Current test scope
 
 The repository tests its verification harness and synthetic economic arithmetic (`tests/test_economic_gate.py`). These checks do not establish empirical resolution, cost savings or deployed routing. The separate Switchyard offline workflow checks pinned upstream code when executed; verify its exact run before making claims. No paid inference is required for canonical checks.

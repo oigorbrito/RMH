@@ -1,5 +1,6 @@
 import sqlite3
 import tempfile
+from contextlib import closing
 import unittest
 from pathlib import Path
 from fractions import Fraction as F
@@ -17,7 +18,9 @@ class LedgerTests(unittest.TestCase):
         r=run_task("t","r",Config("m","h"),lambda *a:Outcome("x",F(1),"completed"),
                    lambda *a:(Action("retry",Config("m","h")),F(1,10)),
                    F(5),F(2),2,F(1,10),self.l)
-        with sqlite3.connect(self.path) as db:
+        # sqlite3's connection context manager commits/rolls back but does not close it.
+        # Close explicitly so TemporaryDirectory cleanup works on Windows too.
+        with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(db.execute("SELECT count(*) FROM calls").fetchone()[0],3)
         other=Ledger(self.path)
         try: self.assertEqual(other.totals("r"),(r.spent,F(0),0))
