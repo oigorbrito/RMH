@@ -1,0 +1,87 @@
+{
+ "total": 16,
+ "passed": 16,
+ "failed": [],
+ "results": [
+  {
+   "name": "E1 simple task routes to router haiku (physical, api pi-router)",
+   "pass": true,
+   "detail": "claude-haiku-5-5/pi-router"
+  },
+  {
+   "name": "E1b haiku channel is anthropic",
+   "pass": true,
+   "detail": "[\"anthropic\"]"
+  },
+  {
+   "name": "E2 hard task routes to router/claude-sonnet-5-5",
+   "pass": true,
+   "detail": "undefined/claude-sonnet-5-5"
+  },
+  {
+   "name": "E3 classifier error -> cheap baseline + persisted classifierFailure=error",
+   "pass": true,
+   "detail": "error"
+  },
+  {
+   "name": "E3b warning text is jev/auto",
+   "pass": true,
+   "detail": "jev/auto: classificador com falha; tarefa usa a baseline explícita (cheap)."
+  },
+  {
+   "name": "E4 cheap start + 3 cognitive failures escalate to router/gpt-6.1-terra",
+   "pass": true,
+   "detail": "gpt-6.1-terra"
+  },
+  {
+   "name": "E4b escalation reason persisted in state",
+   "pass": true,
+   "detail": "3 falhas cognitivas consecutivas da mesma ferramenta (classificação cheap)"
+  },
+  {
+   "name": "E4c terra channel is openai-codex",
+   "pass": true,
+   "detail": "[\"openai-codex\"]"
+  },
+  {
+   "name": "E4d mid start + 2 cognitive failures escalate to router/claude-sonnet-5-5 once",
+   "pass": true,
+   "detail": "claude-sonnet-5-5"
+  },
+  {
+   "name": "E4e no second escalation within the same task (sonnet is top level)",
+   "pass": true,
+   "detail": "claude-sonnet-5-5"
+  },
+  {
+   "name": "E5 operational failures do not escalate from mid (negative control)",
+   "pass": true,
+   "detail": "gpt-6.1-terra"
+  },
+  {
+   "name": "E6 retry after transport failure keeps level (sonnet)",
+   "pass": true,
+   "detail": "claude-sonnet-5-5"
+  },
+  {
+   "name": "E7 direct request uses cheap baseline and returns no state",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E8 legacy v1 session state migrates to new task",
+   "pass": true,
+   "detail": "{\"level\":\"cheap\",\"difficulty\":\"cheap\",\"taskId\":2,\"escalated\":false,\"warned\":false,\"classifierFailure\":null}"
+  },
+  {
+   "name": "N1 missing router model throws instead of silent fallback",
+   "pass": true,
+   "detail": "Model router/claude-haiku-5-5 is not in the catalog"
+  },
+  {
+   "name": "N2 composed route never reaches pi-virtual api",
+   "pass": true,
+   "detail": "pi-router"
+  }
+ ]
+}

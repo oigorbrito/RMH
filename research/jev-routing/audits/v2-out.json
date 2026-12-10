@@ -1,0 +1,122 @@
+{
+ "total": 22,
+ "passed": 22,
+ "failed": [],
+ "results": [
+  {
+   "name": "V1 simple -> Haiku (cheap)",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V2 moderate -> Terra (mid)",
+   "pass": true,
+   "detail": "openai-codex/gpt-6.1-terra"
+  },
+  {
+   "name": "V3 hard -> Sonnet (strong)",
+   "pass": true,
+   "detail": "anthropic/claude-sonnet-5-5"
+  },
+  {
+   "name": "V3b tie keeps lower level (cheap)",
+   "pass": true,
+   "detail": "cheap"
+  },
+  {
+   "name": "V4 classifier error -> cheap baseline, warning emitted",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5 notify=1"
+  },
+  {
+   "name": "V4b warning not repeated on next task",
+   "pass": true,
+   "detail": "notify=1"
+  },
+  {
+   "name": "V5 classifier absent -> cheap, classify not called, warning",
+   "pass": true,
+   "detail": "classify=0 notify=1"
+  },
+  {
+   "name": "V6 operational failure keeps Sonnet, no classifier call",
+   "pass": true,
+   "detail": "anthropic/claude-sonnet-5-5"
+  },
+  {
+   "name": "V6b operational retry with 3 tool errors still does not escalate on retry path",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V7 easy task: 2 same-tool failures do NOT escalate (needs 3)",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V8 moderate task + 2 same-tool failures -> escalate to Terra once",
+   "pass": true,
+   "detail": "openai-codex/gpt-6.1-terra"
+  },
+  {
+   "name": "V9 no repeated escalation in same task (stays Terra)",
+   "pass": true,
+   "detail": "openai-codex/gpt-6.1-terra"
+  },
+  {
+   "name": "V10 failures then success: no escalation (trailing run=0)",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V11 alternating failing tools do not count as stuck",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V12 same task keeps Sonnet, no classifier call",
+   "pass": true,
+   "detail": "anthropic/claude-sonnet-5-5"
+  },
+  {
+   "name": "V13 new task, confident simple (0.95) -> downshift to Haiku",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V14 new task, low-confidence simple (0.6) keeps Terra (cache protection)",
+   "pass": true,
+   "detail": "openai-codex/gpt-6.1-terra"
+  },
+  {
+   "name": "V15 new task, hard (0.6) upshifts to Sonnet and escalated resets",
+   "pass": true,
+   "detail": "anthropic/claude-sonnet-5-5"
+  },
+  {
+   "name": "V16 direct -> Haiku, state undefined, no classify",
+   "pass": true,
+   "detail": "anthropic/claude-haiku-5-5"
+  },
+  {
+   "name": "V17a foreign thinking signature NOT carried to Haiku",
+   "pass": true,
+   "detail": {
+    "thinkingKept": false
+   }
+  },
+  {
+   "name": "V17b tool call id normalized and tool result id kept consistent",
+   "pass": true,
+   "detail": {
+    "call": "call_abc_fc_1",
+    "result": "call_abc_fc_1"
+   }
+  },
+  {
+   "name": "V17c tool name and arguments preserved",
+   "pass": true,
+   "detail": "edit"
+  }
+ ]
+}

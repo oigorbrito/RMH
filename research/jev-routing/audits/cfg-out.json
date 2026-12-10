@@ -1,0 +1,47 @@
+{
+ "total": 8,
+ "passed": 8,
+ "failed": [],
+ "results": [
+  {
+   "name": "P1 three router levels created",
+   "pass": true,
+   "detail": "auto,claude-haiku-5-5,gpt-6.1-terra,claude-sonnet-5-5"
+  },
+  {
+   "name": "P2 mirror models are physical router models (api pi-router)",
+   "pass": true,
+   "detail": "pi-router,pi-router,pi-router,pi-router"
+  },
+  {
+   "name": "P3 no virtual model is used as a channel",
+   "pass": true,
+   "detail": "[[\"anthropic\"],[\"openai-codex\"],[\"anthropic\"]]"
+  },
+  {
+   "name": "P4 claude-haiku-5-5 channel order follows configuration (manual, no price)",
+   "pass": true,
+   "detail": "[\"anthropic\"]"
+  },
+  {
+   "name": "P4 gpt-6.1-terra channel order follows configuration (manual, no price)",
+   "pass": true,
+   "detail": "[\"openai-codex\"]"
+  },
+  {
+   "name": "P4 claude-sonnet-5-5 channel order follows configuration (manual, no price)",
+   "pass": true,
+   "detail": "[\"anthropic\"]"
+  },
+  {
+   "name": "C1 composed: jev level resolves to physical router/<id> model",
+   "pass": true,
+   "detail": "router/claude-haiku-5-5:pi-router"
+  },
+  {
+   "name": "C2 composed: no virtual model reached (api != pi-virtual)",
+   "pass": true,
+   "detail": "pi-router"
+  }
+ ]
+}
