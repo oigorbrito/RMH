@@ -36,6 +36,8 @@ Ledger tests cover persistence, duplicate identities, unknown spend and recorded
 
 `pi18-multi-harness-offline` also runs the configured `scripts.mvp` CLI against the mini/Pi fixtures in a network namespace and asserts a verified two-attempt result with no unsettled ledger entries. This CI step is not locally verified until its workflow run is observed.
 
+Windows reproduction attempt on HEAD `99b909d`: the example `scripts.mvp` command returned `RMH: external process failed; spend unknown`. Directly invoking `probes/mini/adapter.py` identified the child error as `ModuleNotFoundError: No module named 'minisweagent'`. Installing `requirements/mini.lock` into a fresh Windows venv with the workflow's `--require-hashes --only-binary=:all:` flags stopped because the lock does not pin the Windows-only transitive `tzdata` requirement. We did not bypass hash checking or install an unpinned dependency. The checked-out workflow is Linux-specific (`unshare --net` and Linux x86_64/CPython 3.12.16 locks), and Pi's Node dependencies were not installed locally; therefore the full mini-to-Pi smoke is not verified on native Windows. No model inference or paid call was made.
+
 `pi18-multi-harness-offline` installs exact Pi 1.8.0 and mini 2.4.6 and tests joint restart with actual tool execution under loopback-only namespace. Verify CI before claiming execution.
 
 Pi joint CI 48487522277 passed two tests; canonical 48487522225 passed 42. New MCP regression probe must be verified on its own head.
