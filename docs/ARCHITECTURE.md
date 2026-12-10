@@ -52,3 +52,5 @@ External-process boundary `scripts/process_runner.py` invokes trusted registered
 Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls the upstream agent loop with its own deterministic test model and local environment, via ProcessRunner. Only fixture models and fixed commands accepted; no real provider adapter or multi-harness execution claim.
 
 Pi 1.8.0 SDK offline adapter is a second candidate agent; its built-in faux provider supplies scripted responses, real write tool executes in per-attempt workspace. Native routing policy not selected. Joint restart probe connects two upstream agents with no shared state.
+
+Pi 1.8 joint integration verified on 28cd9fd. Selective MCP dependency patches applied at CI install time; no new MCP subsystem or change to router. See PI-BASELINE.md; MCP not enabled by agent fixture.

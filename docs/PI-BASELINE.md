@@ -18,3 +18,6 @@ Virtual model test blob identical 3650c2ccd44e26fba03bfa0f45190fa5fcc09f61. Nati
 - Native Jev routing policy: explicitly undecided, not copied or activated.
 
 No source backport accepted yet; no unsupported claim that patches are applied. Use pinned unmodified 1.8.0 and upstream SDK for offline agent integration; only add proven minimal changes. No fork, paid inference or merge.
+
+### First selective source backports
+The prior Pi 1.8 joint probe passed 2 tests in 2.16s on 28cd9fd (run 48487522277), canonical 42 tests (48487522225). Adopt exactly the two small 1.9 MCP changes using guarded in-place patching of installed 1.8 dependency, not a parallel MCP implementation. Source OAuth callback e58b47650cab0ff433687365c423ac7f646432f2 -> cb0dc1ce728a697574ad2c797d715f91974c6694; stdio f26c118bb9803630e908b3bd4b423d648ce175e9 -> c1179fc4c499f33112e52fabba8cac44b3b29ca0. Tests exercise malformed callback and valid callback, and spontaneous wrapper exit with helper process. Pending CI. SDK probe keeps MCP disabled; full bundled CLI not patched. No fork. Codemode changes 41579bb, 4d1a0f0, 3b30863 span discovery library and host extensions; cannot use only a package version override to activate the shorter prompt. Defer full host change until a tested replacement of the old extension is available. No parallel tool discovery implementation.
