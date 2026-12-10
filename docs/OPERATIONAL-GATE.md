@@ -22,14 +22,17 @@ User selected Pi 1.8.0 as integration baseline, not economic winner. Selective 1
 
 ## Current operational decision
 
-**NO-GO for provider-backed use or claims of real economic benefit.** Offline policy wiring and fixture checks do not authorize or validate external execution. The adaptive replay estimates are synthetic code-path inputs; historical replay and fixture charges are not operational measurements.
+**NO-GO for provider-backed use or claims of real economic benefit.** Offline policy wiring, fixture checks and public task-grader controls do not authorize external execution. The adaptive replay estimates remain synthetic code-path inputs; historical replay and fixture charges are not operational measurements.
+
+The offline close and reproducible task-grader control results are recorded in [OFFLINE-ECONOMIC-VALIDATION.md](OFFLINE-ECONOMIC-VALIDATION.md). `examples/operational-preflight.template.json` is a human checklist only; it is not loaded by the MVP and does not enable execution.
 
 Unclosed preflight items:
+
 - Provider and endpoint are not selected; current model IDs, snapshots, tariff categories and billing rules are not frozen.
 - No provider credentials are authorized or configured. No independent provider-side financial cap, retry ceiling or concurrency limit has been established; the local ledger cannot guarantee a hard spend cap, especially for unknown billing.
-- No task-isolation sandbox, network allowlist, artifact-custody control or independently evidenced process-kill boundary exists. `ProcessRunner` only manages local child processes and is not a sandbox.
-- The current verifier checks a known fixture answer, not an independent evaluator validated against representative real tasks. Evaluator error rates and adjudication procedure remain unmeasured.
-- No preregistered economic validation protocol exists for task sampling, fixed/retry/model-only/harness-only/joint/adaptive matched-budget comparisons, independent repeats, confidence intervals, and success definition. No real recovery probabilities or decision-cost estimates are established.
+- Official task verifier workers passed the selected public-task controls, but no whole-agent deployment sandbox, network allowlist, artifact-custody control or end-to-end process-kill boundary is established. `ProcessRunner` only manages local child processes and is not a sandbox. Harbor features were reviewed statically; Harbor Trial was not integrated or executed.
+- The selected verifiers passed reference-solution and untouched-starter controls. Their population error rates, representativeness and independent adjudication procedure remain unmeasured; the fixture verifier is not a real-task evaluator.
+- An offline matched-budget protocol now exists, but no specific task sample, approved spend budget, provider configuration, confirmatory preregistration or operational recovery estimate exists.
 - Cost reconciliation, logs and unknown-billing treatment need validation against provider invoices before any economic conclusion.
 
-Human authorization is required before selecting a provider/endpoint, supplying credentials, approving models and tariffs, setting an independent total-spend cap and concurrency/timeout limits, or running any paid inference. Select and commit a project license only with maintainer authorization. No merge is authorized by this status. Reassess the economic gate after operational controls and a preregistered validation protocol have evidence; do not promote synthetic estimates to measured evidence.
+Human authorization is required before selecting a provider/endpoint, supplying credentials, approving models and tariffs, setting an independent total-spend cap and concurrency/timeout limits, approving task subset, sandbox and verifier, or running any paid inference. Select and commit a project license only with maintainer authorization. No merge is authorized by this status. Reassess the economic gate after operational controls and a preregistered validation protocol have evidence; do not promote synthetic estimates to measured evidence.

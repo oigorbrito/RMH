@@ -80,3 +80,13 @@ class MVPValidationTests(unittest.TestCase):
             settings["unknown_field"]="not allowed"
             with self.assertRaisesRegex(ValueError,"invalid settings"):
                 execute(settings,"r",str(Path(tmp)/"workspace"))
+
+    def test_reject_external_provider_config_before_workspace_creation(self):
+        settings={"task":"Create answer.txt","initial":{"model":"fixture-cheap","harness":"pi@1.8.0"},
+          "fallback":{"model":"fixture-strong","harness":"pi@1.8.0"},"budget":"1","attempt_cap":"1/4","verification_cap":"1/100",
+          "provider":"external","endpoint":"https://provider.invalid","credential_env_var":"RMH_TEST_KEY"}
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace=Path(tmp)/"workspace"
+            with self.assertRaisesRegex(ValueError,"invalid settings"):
+                execute(settings,"r",str(workspace))
+            self.assertFalse(workspace.exists())
