@@ -20,7 +20,6 @@ Path('marker').write_text(r['model'])
 print(json.dumps({'artifact':r['model']+':'+r['harness'],'cost':'1/10','status':'running'}))
 """
 
-@unittest.skipUnless(os.name=="posix","POSIX process-group contract")
 class ProcessTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
@@ -53,6 +52,7 @@ class ProcessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner(args[0],"cont:0",args[1],args[2],F(1))
 
+    @unittest.skipIf(os.name=="nt","Windows process-tree timeout cleanup is not implemented")
     def test_timeout_preserves_reservation(self):
         runner=ProcessRunner(self.root/"work",{self.a:(sys.executable,"-c","import time; time.sleep(5)")},.1)
         with self.assertRaises(TimeoutError):
