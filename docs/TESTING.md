@@ -19,3 +19,5 @@ The repository tests its verification harness and synthetic economic arithmetic 
 The harness does not claim that a repository is at Level 2/3 merely because this file exists.
 
 Offline replay tests (`tests/test_offline_replay.py`) exercise cost accounting, oracle semantics, invalid input, action classification and point dominance. Synthetic fixtures are not empirical results. Version freshness applies to current integration tests, not historical arithmetic fixtures.
+
+Historical Jev probe is separate from canonical unittest discovery. CI `jev-offline-contract` installs dependencies, then runs upstream mock tests plus RMH probes with external network removed. No keys or paid calls. Check exact run conclusion before claiming verification.

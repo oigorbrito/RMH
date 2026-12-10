@@ -38,3 +38,5 @@ Not yet established.
 Record material architectural decisions in version control, here or in dedicated ADR files when the number/complexity of decisions warrants it.
 
 Current research direction: [RMH-RESEARCH.md](RMH-RESEARCH.md). Candidate diagrams and external components are not implemented architecture.
+
+A historical Jev contract probe (`probes/jev/test_contract.py`) uses upstream imports without vendoring or forking. It characterizes session identity and validates probability distributions before routing. Not an integrated runtime.
