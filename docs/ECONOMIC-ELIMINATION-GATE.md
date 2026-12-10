@@ -43,3 +43,23 @@ FrontierHarness v1.1 report https://frontierharness.org/leaderboard/v1.1/ and us
 
 ## Next gate
 Seek matched repeats from any suitable public source (not mandatory v1.1). Evaluate identical retry and selective escalation against all fixed and cascade controls, with task-cluster bootstrap and held-out policy selection where available. For a candidate action with expected incremental success probability q, incremental cost k, compare k/q to marginal acceptable cost per additional success; include decision overhead and risk of losing existing successes. Report resolution, CPA, paired uncertainty, integration cost, and sensitivity to prices. Do not select definitive architecture until evidence supports incremental benefit. No API paid, training, new benchmark, or merge in this audit.
+
+
+## Comparative interpretation audit — 2026-12-10
+Recomputed from SWEBENCH-CATALOG, PAIRED-CASCADE-REPLAY, STATIC-COMPARISON, RETRACE-RECOVERY-ECONOMICS and VERIFIER-ECONOMIC-GATE; arithmetic audit of existing evidence, not fresh external execution. Do not use different comparators to rank strategy classes.
+
+| Model cascade | CPA reduction vs second fixed | CPA increase vs first fixed |
+|---|---:|---:|
+| Haiku -> Sonnet |10.38%|66.20%|
+| Haiku -> Opus |12.48%|72.91%|
+| GPT mini -> GPT-5.2 |36.36%|392.87%|
+| MiniMax -> Kimi |24.87%|60.84%|
+| MiniMax -> Gemini |54.03%|123.27%|
+
+None of these five reduces first-stage CPA. Their value is in purchasing additional resolution, sometimes more cheaply than a stronger fixed alternative. Among all recorded fixed and these five model replay points, the sample cross-provider CPA/resolution frontier is GPT-5 mini (281/.083988), MiniMax M2.5 (379/.096689), MiniMax->Kimi (395/.155513), MiniMax->Gemini (407/.215876). This is a point frontier with historical tariffs, not a provider-normalized or deployment result; cross-provider pools are optional, and more unexamined cascades may change the frontier. Harness replay point frontier remains Exo, Pi, Pi->Exo, Codex->Exo; do not infer harness switching is intrinsically inferior.
+
+Jev external routed vs fixed: Pi CPA reduction 36.01%, resolution +4.05pp, exact two-sided McNemar p=.6291; mini-SWE 62.20%, -2.70pp, p=.8145; DeepSeek 27.78%, 0pp, p=1; Codex 6.52%, 0pp, p=1; Terminus-2 17.86%, +14.86pp, p=.0192 (timeout confound, unadjusted for multiple comparisons). Non-significance is not equivalence or noninferiority. Cost uncertainty not computed from this aggregate table; missing cheap-only control prevents optimality claims. RETRACE approximate CPA reductions 23.78% and 31.81%, rounded paper costs; reusable implementation and independent reproduction unverified.
+
+For replacement-policy model S'=S+rT-fE, equal strong-fixed resolution requires r >= (R-S+fE)/T. Haiku/Opus at f=0/.1: r>=.82258/.84032; GPT mini/5.2: .81373/.83235. At r=.9,f=.1, overhead ceilings vs strong fixed .076605 and .172078 USD/task. Hypothetical uniform conditional errors, not measured detector performance. AUROC alone does not establish feasibility at these operating points.
+
+Decision: no architecture winner, no hard restriction to one harness or two models, no mathematical elimination of joint switching from missing data. First compare simple fixed, repeat, timeout and same-model recovery with actual model-routing candidates, and add harness/joint switches if incremental value survives matched comparisons, decision error, costs and uncertainty. Simple starting scope is an engineering hypothesis, not an empirical finding. No paid inference or merge.
