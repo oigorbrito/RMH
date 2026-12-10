@@ -17,6 +17,7 @@ class HistoricalReplayTests(unittest.TestCase):
         results.update({a+" -> "+b:oracle_restart(x,y) for a,x in arms.items() for b,y in arms.items() if a!=b})
         self.assertEqual(len(results),25)
         self.assertEqual(set(pareto(results)),{"exo","pi-responses","pi-responses -> exo","codex -> exo"})
-        self.assertEqual(results["pi-responses -> exo"].cost,F("53.7930726"))
+        # Published totals rounded to seven decimal places; preserve exact fixture costs.
+        self.assertLess(abs(results["pi-responses -> exo"].cost-F("53.7930726")), F("0.00000005"))
         self.assertEqual(results["codex -> exo"].successes,22)
-        self.assertEqual(results["codex -> exo"].cost,F("75.6465345"))
+        self.assertLess(abs(results["codex -> exo"].cost-F("75.6465345")), F("0.00000005"))
