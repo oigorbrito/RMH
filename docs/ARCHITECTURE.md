@@ -65,3 +65,5 @@ Pi fixture adapter now uses native SessionManager.create/open for a completed-tu
 Ledger reservation now also refuses all subsequent reservations for a run with any previously settled per-call cap violation, even if the overall budget remains positive. The decision is derived from the persisted actual and cap, so it survives process restarts and needs no schema migration. It remains a bookkeeping gate; it cannot enforce an external provider's spend.
 
 Pi SDK fixture installation uses a committed npm lockfile; 1.9 backport archive hashes are verified before extraction. This pins the npm fixture graph and downloaded archives, not a supported upstream hybrid distribution or a full Python/environment lock.
+
+Mini and Jev offline probes share hash-verified Python wheel locks in requirements/ (mini lock also feeds Pi joint workflow), scoped to Linux x86_64 and CPython 3.12.16. This does not pin the GitHub runner image or establish provider budget enforcement.

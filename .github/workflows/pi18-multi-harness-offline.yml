@@ -4,6 +4,7 @@ on:
     paths:
       - 'probes/**'
       - 'scripts/**'
+      - 'requirements/**'
       - '.github/workflows/pi18-multi-harness-offline.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Install pinned packages
         run: |
           node --version
@@ -35,7 +36,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-codemode-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-codemode" --strip-components=1
           node probes/pi/apply-codemode-backport.mjs "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode" "$RUNNER_TEMP/pi19-mcp"
           python -m venv "$RUNNER_TEMP/agents"
-          "$RUNNER_TEMP/agents/bin/python" -m pip install 'mini-swe-agent==2.4.6' 'pytest>=8,<9'
+          "$RUNNER_TEMP/agents/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements/mini.lock
           npm ls --prefix probes/pi --depth=0
           # Mixed upstream dependency is deliberate; the host remains 1.8.0.
           "$RUNNER_TEMP/agents/bin/python" -m pip freeze

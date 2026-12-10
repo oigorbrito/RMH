@@ -48,3 +48,5 @@ DecisionGym-Shift historical prediction audit: `python -m scripts.agentdecision_
 Ledger regression covers a settled per-call overrun while total budget remains, and verifies that reopening the database still blocks a further reservation. This does not establish a provider-enforced limit.
 
 Pi integration now installs the committed npm lock with npm ci, which verifies package integrity, and verifies SHA-256 of all three 1.9 backport archives before extraction. Local test exercised a modified archive as a negative control and ran the original backport and joint SDK probes. Python transitive dependencies and Jev probe remain separately unpinned; current CI must be checked on the new commit.
+
+Python SDK probes install Linux x86_64 CPython 3.12 locked wheels with pip --require-hashes --only-binary, using requirements/mini.lock and requirements/jev.lock; direct inputs are in the corresponding .in files. All three affected workflows select Python 3.12.16. Local fresh-environment verification: Jev upstream/contract 52 passed, mini upstream 1 passed, Pi/mini 12 passed, canonical 49 passed. Check CI on the exact new HEAD.
