@@ -25,12 +25,14 @@ jobs:
           node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
           npm install --prefix probes/pi --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.8.0 @earendil-works/pi-ai@1.8.0 @earendil-works/pi-mcp@1.8.0
           node probes/pi/apply-mcp-backports.mjs
-          mkdir -p "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode"
+          mkdir -p "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode" "$RUNNER_TEMP/pi19-mcp"
           npm pack @earendil-works/pi-coding-agent@1.9.0 --pack-destination "$RUNNER_TEMP"
           npm pack @earendil-works/pi-codemode@1.9.0 --pack-destination "$RUNNER_TEMP"
+          npm pack @earendil-works/pi-mcp@1.9.0 --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/earendil-works-pi-mcp-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-mcp" --strip-components=1
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-coding-agent-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-host" --strip-components=1
           tar -xzf "$RUNNER_TEMP/earendil-works-pi-codemode-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-codemode" --strip-components=1
-          node probes/pi/apply-codemode-backport.mjs "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode"
+          node probes/pi/apply-codemode-backport.mjs "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode" "$RUNNER_TEMP/pi19-mcp"
           python -m venv "$RUNNER_TEMP/agents"
           "$RUNNER_TEMP/agents/bin/python" -m pip install 'mini-swe-agent==2.4.6' 'pytest>=8,<9'
           npm ls --prefix probes/pi --depth=0

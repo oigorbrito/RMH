@@ -4,11 +4,16 @@ import {readFileSync,writeFileSync,copyFileSync,cpSync,rmSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname,join} from "node:path";
 const root=dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent")));
-const source=process.argv[2], library=process.argv[3];
+const source=process.argv[2], library=process.argv[3], mcpSource=process.argv[4];
 assert.equal(JSON.parse(readFileSync(join(root,"../package.json"))).version,"1.8.0");
 assert.equal(JSON.parse(readFileSync(join(source,"package.json"))).version,"1.9.0");
 assert.equal(JSON.parse(readFileSync(join(library,"package.json"))).version,"1.9.0");
 // npm's hoisted sibling is resolved by the actual host, not an extra copy.
+assert.equal(JSON.parse(readFileSync(join(mcpSource,"package.json"))).version,"1.9.0");
+const mcp=dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-mcp")));
+assert.equal(JSON.parse(readFileSync(join(mcp,"../package.json"))).version,"1.8.0");
+// Exact upstream module and export change; retain the already validated MCP lifecycle patches.
+for(const name of ["input-schema.js","input-schema.d.ts","index.js","index.d.ts"])copyFileSync(join(mcpSource,"dist",name),join(mcp,name));
 const installed=dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-codemode")));
 const dest=join(installed,"..");
 assert.equal(JSON.parse(readFileSync(join(dest,"package.json"))).version,"1.8.0");
