@@ -19,9 +19,11 @@ const fixture=(pi)=>pi.registerTool({name:"fixture_echo",label:"Echo",descriptio
 const resourceLoader=new DefaultResourceLoader({cwd,agentDir,settingsManager,noExtensions:true,noSkills:true,noPromptTemplates:true,noThemes:true,extensionFactories:[createCodemodeExtension({models:false}),createToolSearchExtension(),fixture]});
 await resourceLoader.reload();
 assert.deepEqual(resourceLoader.getExtensions().errors,[]);
-const {session}=await createAgentSession({cwd,agentDir,modelRuntime:runtime,model:runtime.getModel("faux","fixture"),sessionManager:SessionManager.inMemory(cwd),settingsManager,resourceLoader,tools:["codemode"],thinkingLevel:"off"});
+const {session}=await createAgentSession({cwd,agentDir,modelRuntime:runtime,model:runtime.getModel("faux","fixture"),sessionManager:SessionManager.inMemory(cwd),settingsManager,resourceLoader,tools:["codemode","fixture_echo"],thinkingLevel:"off"});
 try{
  session.setActiveToolsByName(["codemode"]);
+ assert.ok(session.getAllTools().some(tool=>tool.name==="fixture_echo"),"fixture must be registered");
+ assert.ok(session.getCallableToolNames().includes("fixture_echo"),"fixture must remain callable but not directly declared");
  faux.setResponses([fauxAssistantMessage(fauxToolCall("codemode",{code:'text(await api("fixture")); text(await tools.fixture_echo({text:"RMH_CODEMODE_OK"}));'}),{stopReason:"toolUse"}),fauxAssistantMessage("Submitted")]);
  await session.prompt("Discover and invoke the fixture tool.");
  const results=session.messages.filter(m=>m.role==="toolResult"&&m.toolName==="codemode");
