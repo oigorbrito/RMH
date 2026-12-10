@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+process.env.PI_OFFLINE="1";
+const {createAgentSession,createCodemodeExtension,createToolSearchExtension,ModelRuntime,SessionManager,SettingsManager,DefaultResourceLoader}=await import("@earendil-works/pi-coding-agent");
+const {fauxProvider,fauxAssistantMessage,fauxToolCall,InMemoryModelsStore}=await import("@earendil-works/pi-ai");
+const {Type}=await import("typebox");
+const cwd=mkdtempSync(join(tmpdir(),"rmh-codemode-")),agentDir=join(cwd,".pi");
+const runtime=await ModelRuntime.create({authPath:join(agentDir,"auth.json"),modelsPath:null,modelsStore:new InMemoryModelsStore(),allowModelNetwork:false});
+const faux=fauxProvider({models:[{id:"fixture"}]});
+runtime.registerNativeProvider(faux.provider);
+await runtime.refresh({allowNetwork:false});
+const settingsManager=SettingsManager.inMemory();
+const fixture=(pi)=>pi.registerTool({name:"fixture_echo",label:"Echo",description:"Echo a fixture value.",parameters:Type.Object({text:Type.String()}),exposure:"codemode",namespace:{name:"fixture",description:"Fixture tools"},execute:async(_id,{text})=>({content:[{type:"text",text}],details:{}})});
+const resourceLoader=new DefaultResourceLoader({cwd,agentDir,settingsManager,noExtensions:true,noSkills:true,noPromptTemplates:true,noThemes:true,extensionFactories:[createCodemodeExtension({models:false}),createToolSearchExtension(),fixture]});
+await resourceLoader.reload();
+assert.deepEqual(resourceLoader.getExtensions().errors,[]);
+const {session}=await createAgentSession({cwd,agentDir,modelRuntime:runtime,model:runtime.getModel("faux","fixture"),sessionManager:SessionManager.inMemory(cwd),settingsManager,resourceLoader,tools:["codemode"],thinkingLevel:"off"});
+try{
+ session.setActiveToolsByName(["codemode"]);
+ faux.setResponses([fauxAssistantMessage(fauxToolCall("codemode",{code:'text(await api("fixture")); text(await tools.fixture_echo({text:"RMH_CODEMODE_OK"}));'}),{stopReason:"toolUse"}),fauxAssistantMessage("Submitted")]);
+ await session.prompt("Discover and invoke the fixture tool.");
+ const results=session.messages.filter(m=>m.role==="toolResult"&&m.toolName==="codemode");
+ assert.equal(results.length,1);
+ const output=JSON.stringify(results[0]);
+ assert.ok(output.includes("Script completed"),output);
+ assert.ok(output.includes("fixture_echo"),output);
+ assert.ok(output.includes("RMH_CODEMODE_OK"),output);
+ assert.equal(faux.state.callCount,2);
+ assert.ok(session.systemPrompt.includes("fixture"));
+ console.log("Pi 1.9 shared discovery and nested tool execution passed on 1.8 SDK");
+}finally{session.dispose();rmSync(cwd,{recursive:true,force:true});}

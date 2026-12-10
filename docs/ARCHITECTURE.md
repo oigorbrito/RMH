@@ -54,3 +54,6 @@ Current mini-SWE-agent 2.4.6 offline SDK probe (`probes/mini/adapter.py`) calls 
 Pi 1.8.0 SDK offline adapter is a second candidate agent; its built-in faux provider supplies scripted responses, real write tool executes in per-attempt workspace. Native routing policy not selected. Joint restart probe connects two upstream agents with no shared state.
 
 Pi 1.8 joint integration verified on 28cd9fd. Selective MCP dependency patches applied at CI install time; no new MCP subsystem or change to router. See PI-BASELINE.md; MCP not enabled by agent fixture.
+
+### Codemode selective replacement
+MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 48488621548 all green. Adopt published 1.9 Codemode library and matched Codemode/Tool Search host modules in place of 1.8 counterparts; patch outputSchema and inlineBudget only in 1.8 core. No independent discovery implementation or router. Probe enables upstream SDK extension and invokes api() then a real nested fixture tool with scripted model. Pending CI. MCP host extension compatibility, bundled CLI, published-package integrity lock and live token/cost effect are not established; MCP remains disabled in fixture. Mixed package versions intentional, not a supported upstream release.

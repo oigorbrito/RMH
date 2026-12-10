@@ -25,13 +25,23 @@ jobs:
           node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
           npm install --prefix probes/pi --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.8.0 @earendil-works/pi-ai@1.8.0 @earendil-works/pi-mcp@1.8.0
           node probes/pi/apply-mcp-backports.mjs
+          mkdir -p "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode"
+          npm pack @earendil-works/pi-coding-agent@1.9.0 --pack-destination "$RUNNER_TEMP"
+          npm pack @earendil-works/pi-codemode@1.9.0 --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/earendil-works-pi-coding-agent-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-host" --strip-components=1
+          tar -xzf "$RUNNER_TEMP/earendil-works-pi-codemode-1.9.0.tgz" -C "$RUNNER_TEMP/pi19-codemode" --strip-components=1
+          node probes/pi/apply-codemode-backport.mjs "$RUNNER_TEMP/pi19-host" "$RUNNER_TEMP/pi19-codemode"
           python -m venv "$RUNNER_TEMP/agents"
           "$RUNNER_TEMP/agents/bin/python" -m pip install 'mini-swe-agent==2.4.6' 'pytest>=8,<9'
           npm ls --prefix probes/pi --depth=0
+          # Mixed upstream dependency is deliberate; the host remains 1.8.0.
           "$RUNNER_TEMP/agents/bin/python" -m pip freeze
       - name: Test backported MCP fixes without external network
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin "$4" probes/pi/test-mcp-backports.mjs' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$(command -v node)"
+      - name: Test Codemode replacement without external network
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin "$4" probes/pi/test-codemode-backport.mjs' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$(command -v node)"
       - name: Execute both upstream agents without external network
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; cd "$1"; exec runuser -u "$2" -- env -i HOME="$3" PATH=/usr/bin:/bin PYTHONPATH="$1" RMH_NODE="$5" "$4" -m pytest -q probes/pi/test_joint.py' _ "$GITHUB_WORKSPACE" "$(id -un)" "$RUNNER_TEMP" "$RUNNER_TEMP/agents/bin/python" "$(command -v node)"

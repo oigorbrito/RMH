@@ -35,3 +35,6 @@ Ledger tests cover persistence, duplicate identities, unknown spend and recorded
 `pi18-multi-harness-offline` installs exact Pi 1.8.0 and mini 2.4.6 and tests joint restart with actual tool execution under loopback-only namespace. Verify CI before claiming execution.
 
 Pi joint CI 48487522277 passed two tests; canonical 48487522225 passed 42. New MCP regression probe must be verified on its own head.
+
+### Codemode selective replacement
+MCP fixes verified at dbc5adf: 48488621601, 48488621556, 48488621632, 48488621548 all green. Adopt published 1.9 Codemode library and matched Codemode/Tool Search host modules in place of 1.8 counterparts; patch outputSchema and inlineBudget only in 1.8 core. No independent discovery implementation or router. Probe enables upstream SDK extension and invokes api() then a real nested fixture tool with scripted model. Pending CI. MCP host extension compatibility, bundled CLI, published-package integrity lock and live token/cost effect are not established; MCP remains disabled in fixture. Mixed package versions intentional, not a supported upstream release.
