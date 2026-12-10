@@ -4,6 +4,8 @@ Status: exploration, 2026-12-10. This is the sole normative research direction; 
 
 ## Current gate
 
+The offline closing block is documented in [OFFLINE-ECONOMIC-VALIDATION.md](OFFLINE-ECONOMIC-VALIDATION.md): CPA arithmetic, matched-budget protocol, Harbor reuse assessment, two public verifier control runs, fail-closed MVP boundary, external preflight template and recovery-estimate sourcing. This closes offline preparation only; G5 operational readiness remains NO-GO. Do not start provider-backed tests or further open-ended discovery without the human approvals and falsifiable decision-changing hypothesis recorded there.
+
 Compare (1) fixed configuration, (2) same-configuration retry or recovery, (3) model-only cascade, (4) harness-only cascade, (5) joint cascade. Same tasks, verifier, versions, effort, attempt budget and cost accounting. A more complex strategy must offer incremental economic or quality value over simpler alternatives; do not globally eliminate a point-dominated harness without examining complementarity. Measure adapter code, dependencies, runtime, state transfer, maintenance and classifier overhead; LOC is not sufficient. Prefer external process or SDK, no mandatory fork, third stage, session migration, initial router or multiple classifiers.
 
 Use historical list prices for observed costs, and separately reprice input/cache/output under uniform within-provider tariffs as a sensitivity scenario. Equal token prices do not imply equal run costs. Do not infer independence of failures, add gains across studies, treat oracle replay as deployment, or treat classifier AUC as success rate. Bootstrap by task and evaluate policies on held-out tasks when possible. Include failed attempts and report missing data explicitly.
