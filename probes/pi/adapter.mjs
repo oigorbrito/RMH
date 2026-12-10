@@ -2,10 +2,9 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 process.env.PI_OFFLINE="1";
-const require=createRequire(import.meta.url);
-const entry=require.resolve("@earendil-works/pi-coding-agent");
+const entry=fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent"));
 const manifest=JSON.parse(readFileSync(join(entry,"../../package.json"),"utf8"));
 assert.equal(manifest.version,"1.8.0");
 const {createAgentSession,ModelRuntime,SessionManager,SettingsManager,DefaultResourceLoader}=await import("@earendil-works/pi-coding-agent");

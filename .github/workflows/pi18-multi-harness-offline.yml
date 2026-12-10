@@ -22,6 +22,7 @@ jobs:
       - name: Install pinned packages
         run: |
           node --version
+          node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'
           npm install --prefix probes/pi --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.8.0 @earendil-works/pi-ai@1.8.0
           python -m venv "$RUNNER_TEMP/agents"
           "$RUNNER_TEMP/agents/bin/python" -m pip install 'mini-swe-agent==2.4.6' 'pytest>=8,<9'

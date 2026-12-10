@@ -22,3 +22,15 @@ def test_two_actual_harnesses_joint_restart(tmp_path):
         assert result.events[1].kind=="joint"
         assert ledger.totals("joint")== (F(1,5),F(0),0)
     finally: ledger.close()
+
+def test_pi_adapter_direct_diagnostics(tmp_path):
+    import json, subprocess
+    adapter=Path(__file__).with_name("adapter.mjs").resolve()
+    request={"task":"Create answer.txt","execution":"direct:0","model":"fixture-strong","harness":"pi@1.8.0","previous":None,"cap":"1/4"}
+    result=subprocess.run([os.environ["RMH_NODE"],str(adapter)],cwd=tmp_path,
+        env={"HOME":str(tmp_path),"PATH":"/usr/bin:/bin","LANG":"C.UTF-8"},
+        input=json.dumps(request),text=True,capture_output=True,timeout=60)
+    assert result.returncode==0, result.stderr[-4000:]
+    assert json.loads(result.stdout)["artifact"]=="answer.txt"
+    assert (tmp_path/"answer.txt").read_text()=="correct"
+
